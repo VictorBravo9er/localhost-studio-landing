@@ -1,0 +1,338 @@
+"use client";
+
+import React, { useState } from "react";
+import { submitInboundIntakeAction } from "@/lib/actions/inbound";
+import { InboundIntakeInput } from "@/lib/validations/schemas";
+import { CheckCircle2, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
+
+export default function InboundIntakeForm() {
+  const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const [formData, setFormData] = useState<InboundIntakeInput>({
+    name: "",
+    email: "",
+    phone: "",
+    company_name: "",
+    website: "",
+    business_type: "Restaurant / Hospitality",
+    project_type: "upgrade_redesign",
+    budget_range: "$5k-$10k",
+    target_timeline: "Within 1-2 months",
+    scope_details: "",
+  });
+
+  const updateField = (key: keyof InboundIntakeInput, value: string) => {
+    setFormData((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleNext = () => {
+    if (step === 1) {
+      if (!formData.company_name || !formData.name || !formData.email) {
+        setErrorMsg("Please provide your business name, contact name, and a valid email.");
+        return;
+      }
+    }
+    setErrorMsg("");
+    setStep((s) => s + 1);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (formData.scope_details.trim().length < 15) {
+      setErrorMsg("Please describe your requirements in a little more detail (at least 15 characters).");
+      return;
+    }
+
+    setLoading(true);
+    setErrorMsg("");
+
+    const res = await submitInboundIntakeAction(formData);
+    setLoading(false);
+
+    if (res.success) {
+      setSubmitted(true);
+    } else {
+      setErrorMsg(res.error || "Something went wrong. Please try again.");
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-8 text-center shadow-sm">
+        <CheckCircle2 className="mx-auto h-12 w-12 text-[#9C9583]" />
+        <h3 className="mt-4 text-2xl font-serif font-bold text-[var(--text-primary)]">
+          Inquiry Successfully Dispatched
+        </h3>
+        <p className="mt-2 text-sm text-[var(--text-secondary)] max-w-md mx-auto">
+          Thank you! RickSnap & VictorBravo9er have received your project details. We will inspect your requirements and send a technical review & proposal to <strong>{formData.email}</strong>.
+        </p>
+        <button
+          onClick={() => {
+            setSubmitted(false);
+            setStep(1);
+          }}
+          className="mt-6 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity"
+        >
+          Submit Another Request
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 md:p-8 shadow-sm">
+      <div className="mb-6 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+        <div>
+          <span className="text-xs font-mono font-medium uppercase tracking-widest text-[var(--text-secondary)]">
+            Step {step} of 3
+          </span>
+          <h3 className="text-lg font-serif font-bold text-[var(--text-primary)]">
+            {step === 1 && "Business & Contact Info"}
+            {step === 2 && "Project Category & Goals"}
+            {step === 3 && "Timeline & Scope Details"}
+          </h3>
+        </div>
+        <div className="flex gap-1.5">
+          {[1, 2, 3].map((s) => (
+            <div
+              key={s}
+              className={`h-2 w-6 rounded-full transition-colors ${
+                s <= step ? "bg-[var(--text-primary)]" : "bg-[var(--border-subtle)]"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {errorMsg && (
+        <div className="mb-4 rounded-md border border-red-300 bg-red-50/70 p-3 text-xs text-red-700">
+          {errorMsg}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {step === 1 && (
+          <div className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                Company / Business Name *
+              </label>
+              <input
+                type="text"
+                required
+                placeholder="e.g. Bella Tavola Ristorante"
+                value={formData.company_name}
+                onChange={(e) => updateField("company_name", e.target.value)}
+                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                  Contact Person Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Marco Rossi"
+                  value={formData.name}
+                  onChange={(e) => updateField("name", e.target.value)}
+                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  required
+                  placeholder="marco@bellatavola.com"
+                  value={formData.email}
+                  onChange={(e) => updateField("email", e.target.value)}
+                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                  Phone (Optional)
+                </label>
+                <input
+                  type="tel"
+                  placeholder="+1 (555) 234-5678"
+                  value={formData.phone}
+                  onChange={(e) => updateField("phone", e.target.value)}
+                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                  Current Website (If any)
+                </label>
+                <input
+                  type="text"
+                  placeholder="https://..."
+                  value={formData.website}
+                  onChange={(e) => updateField("website", e.target.value)}
+                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                Industry / Business Sector
+              </label>
+              <select
+                value={formData.business_type}
+                onChange={(e) => updateField("business_type", e.target.value)}
+                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none"
+              >
+                <option value="Restaurant / Hospitality">Restaurant / Hospitality / Cafe</option>
+                <option value="Healthcare & Dental">Medical / Dental / Wellness Clinic</option>
+                <option value="Boutique Retail">Boutique & Specialty Retail</option>
+                <option value="Trade & Professional Services">Trade / Contracting / Legal Services</option>
+                <option value="Real Estate & Franchise">Real Estate & Regional Franchise</option>
+                <option value="Other Commercial">Other Local Commercial</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+                Project Classification
+              </label>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {[
+                  { id: "new_app", title: "New Custom Web App", desc: "Built from scratch: booking, ordering, or client portal." },
+                  { id: "upgrade_redesign", title: "Modernization & Redesign", desc: "Revamp slow WordPress or legacy site into modern Next.js." },
+                  { id: "landing_optimization", title: "Landing & Upkeep", desc: "High-converting single-page experience with monthly maintenance." },
+                ].map((opt) => (
+                  <div
+                    key={opt.id}
+                    onClick={() => updateField("project_type", opt.id)}
+                    className={`cursor-pointer rounded-lg border p-3.5 transition-all ${
+                      formData.project_type === opt.id
+                        ? "border-[var(--text-primary)] bg-[var(--bg-surface)]"
+                        : "border-[var(--border-subtle)] hover:border-[var(--border-line)]"
+                    }`}
+                  >
+                    <div className="text-xs font-bold text-[var(--text-primary)]">{opt.title}</div>
+                    <div className="mt-1 text-[11px] text-[var(--text-secondary)]">{opt.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+                Budget Allocation
+              </label>
+              <div className="grid grid-cols-3 gap-3">
+                {["$2k-$5k", "$5k-$10k", "$10k+"].map((b) => (
+                  <button
+                    key={b}
+                    type="button"
+                    onClick={() => updateField("budget_range", b)}
+                    className={`rounded-md border py-2 text-xs font-semibold transition-all ${
+                      formData.budget_range === b
+                        ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-canvas)]"
+                        : "border-[var(--border-line)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
+                    }`}
+                  >
+                    {b}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {step === 3 && (
+          <div className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                Target Launch Timeline
+              </label>
+              <select
+                value={formData.target_timeline}
+                onChange={(e) => updateField("target_timeline", e.target.value)}
+                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none"
+              >
+                <option value="Urgent (Within 2-3 weeks)">Urgent (Within 2-3 weeks)</option>
+                <option value="Within 1-2 months">Standard (Within 1-2 months)</option>
+                <option value="Flexible / Exploring (Q2/Q3)">Flexible / Exploratory</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                Project Scope & Pain Points *
+              </label>
+              <textarea
+                required
+                rows={4}
+                placeholder="What challenges are you looking to solve? (e.g. mobile conversion, sluggish loading, automated bookings, refreshed brand look...)"
+                value={formData.scope_details}
+                onChange={(e) => updateField("scope_details", e.target.value)}
+                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between pt-4 border-t border-[var(--border-subtle)]">
+          {step > 1 ? (
+            <button
+              type="button"
+              onClick={() => setStep((s) => s - 1)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Back
+            </button>
+          ) : (
+            <div />
+          )}
+
+          {step < 3 ? (
+            <button
+              type="button"
+              onClick={handleNext}
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity"
+            >
+              Continue <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity disabled:opacity-50"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" /> Submitting...
+                </>
+              ) : (
+                <>
+                  Dispatch Inquiry <ArrowRight className="h-3.5 w-3.5" />
+                </>
+              )}
+            </button>
+          )}
+        </div>
+      </form>
+    </div>
+  );
+}

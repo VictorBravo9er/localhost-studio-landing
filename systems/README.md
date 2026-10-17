@@ -13,6 +13,6 @@ This directory contains system architectures, integration patterns, and data con
 
 | Document | Topic | Description | Last Updated |
 | :--- | :--- | :--- | :--- |
-| *(Pending)* | Architecture Overview | High-level system topology, tech stack, and data flows | - |
-| *(Pending)* | Database Schema & Models | Supabase PostgreSQL schema, RLS policies, and tables | - |
-| *(Pending)* | Autonomous Intake Pipeline | Resend, GitHub Octokit, and intake automation flow | - |
+| [Architecture Overview](file:///home/victor/antigravity/R&V/systems/architecture-overview.md) | Architecture Overview | High-level system topology, tech stack, and data flows | 2026-10-17 |
+| [Database Schema & Models](file:///home/victor/antigravity/R&V/systems/database-schema.md) | Database Schema & Models | Supabase PostgreSQL schema, RLS policies, and tables | 2026-10-17 |
+| [Autonomous Pipelines](file:///home/victor/antigravity/R&V/systems/autonomous-pipelines.md) | Autonomous Intake & Outreach | Inbound review loop and Outbound Agentic LLM Pitch Engine | 2026-10-17 |
