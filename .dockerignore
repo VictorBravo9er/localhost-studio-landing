@@ -1,0 +1,12 @@
+.git
+.next
+node_modules
+.env
+.env*.local
+plans
+systems
+schema
+*.md
+.turbo
+volumes
+docker
