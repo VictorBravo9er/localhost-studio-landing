@@ -194,12 +194,13 @@ CREATE TABLE automation_audit_logs (
 
 | Component | Technology | Role |
 | :--- | :--- | :--- |
-| **Web Framework** | Next.js (App Router, TypeScript) | Portfolio website, client intake form, server actions, and admin/review UI. |
-| **Styling** | Tailwind CSS | Sleek, modern, responsive UI styling. |
-| **Database** | Supabase (PostgreSQL) | Persistence for inbound inquiries, outbound CSV leads, audit logs, and pitch drafts. |
-| **Email Delivery** | Resend SDK (`resend`) | Developer alerts, inbound review replies to clients, outbound cold pitch emails. |
-| **Outbound CSV Ingestion** | PapaParse / Node CSV parser | CLI script / Admin route to parse structured manual lead CSVs into Supabase. |
-| **Agentic LLM Service** | Google Gemini SDK / LangChain / OpenAI SDK | Context-aware pitch generation based on website status, business type, location, and pain points. |
+| **Web Framework** | Vite (React 19, React Router v7, TypeScript) | Portfolio SPA, client intake form, admin/review UI, and direct Supabase queries. |
+| **Serverless Edge Layer** | Supabase Edge Functions (Deno) | Backend operations with secret keys (`inbound-intake`, `send-dev-reply`, `generate-pitch`, `dispatch-pitch`). |
+| **Styling** | Tailwind CSS v4 (`@tailwindcss/vite`) | Warm stone & obsidian taupe design tokens, responsive UI styling. |
+| **Database** | Supabase (PostgreSQL) | Persistence for inbound inquiries, outbound CSV leads, audit logs, and pitch drafts via Envoy gateway. |
+| **Email Delivery** | Resend API (`resend`) | Developer alerts, inbound review replies to clients, outbound cold pitch emails via Edge Functions. |
+| **Outbound CSV Ingestion** | PapaParse + Zod | Client-side parsing and validation of structured manual lead CSVs into Supabase. |
+| **Agentic LLM Service** | Google Gemini 2.5 Flash API | Context-aware pitch generation executed via Supabase Edge Function with deterministic fallback. |
 
 ---
 

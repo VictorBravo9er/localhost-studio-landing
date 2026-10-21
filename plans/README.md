@@ -30,17 +30,18 @@ This file tracks all architectural specifications, technical proposals, and impl
 - **Design Tokens**: Warm stone/parchment light theme (`#F2E7CB`, `#C9C0A9`, `#9C9583`, `#787265`, `#4F4B42`) and complimentary obsidian taupe dark theme (`#1A1917`, `#282622`).
 - **Milestones**:
   - [x] **Phase 1: Architecture & Data Layer (VictorBravo9er)**
-    - [x] Project scaffolding (Next.js, TypeScript, Tailwind CSS, custom React components)
+    - [x] Project scaffolding (Vite 6, React 19, React Router v7, TypeScript, Tailwind CSS v4)
     - [x] PostgreSQL / Supabase migration (`clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `automation_audit_logs`)
     - [x] Shared Zod intake and booking schemas
   - [x] **Phase 2: Frontend & UI/UX (RickSnap)**
     - [x] Hero, services showcase, case study grid, team bio
     - [x] Multi-step interactive client intake form with warm stone & obsidian taupe design tokens
     - [x] Admin Dev Control Room & Dev proposal email dispatch UI
-  - [x] **Phase 3: SDK Automation Services (Joint)**
-    - [x] Supabase storage & database client configuration
-    - [x] Resend integration (Inbound alert & Dev proposal dispatch)
-    - [x] Scene 2 CSV Ingestion & Agentic LLM Pitch Engine (Google Gemini 2.5 Flash + fallback)
+  - [x] **Phase 3: SDK Automation & Serverless Edge Services (Joint)**
+    - [x] Supabase storage & database client configuration with Vite client envs
+    - [x] Resend integration via Supabase Edge Functions (`inbound-intake`, `send-dev-reply`)
+    - [x] Scene 2 CSV Ingestion & Agentic LLM Pitch Engine via Edge Functions (`generate-pitch`, `dispatch-pitch`)
   - [ ] **Phase 4: Optimization, SEO & Launch**
+    - [x] Migrated from Next.js to pure Vite React SPA + Nginx production container
     - [ ] Lighthouse audit (target 95+) & local business SEO metadata
     - [ ] Production deployment verification
