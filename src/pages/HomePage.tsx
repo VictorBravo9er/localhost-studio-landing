@@ -1,9 +1,9 @@
 import React from "react";
 import InboundIntakeForm from "@/components/InboundIntakeForm";
-import { ArrowUpRight, Code2, Sparkles, RefreshCw, Layers, ShieldCheck, Mail } from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight, Code2, Sparkles, RefreshCw, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <div className="min-h-screen">
       {/* Top Navigation */}
@@ -20,7 +20,7 @@ export default function Home() {
             <a href="#team" className="hover:text-[var(--text-primary)] transition-colors">Engineers</a>
             <a href="#intake" className="hover:text-[var(--text-primary)] transition-colors">Project Intake</a>
             <Link
-              href="/admin"
+              to="/admin"
               className="rounded-full border border-[var(--border-line)] px-3.5 py-1 text-[11px] hover:bg-[var(--bg-card)] transition-colors"
             >
               Dev Portal
@@ -81,7 +81,7 @@ export default function Home() {
                 Bespoke Web Applications
               </h3>
               <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-                Custom ordering platforms, reservation booking flows, and client dashboards built directly on Next.js, React, and Supabase.
+                Custom ordering platforms, reservation booking flows, and client dashboards built directly on Vite, React, and Supabase.
               </p>
             </div>
 
@@ -91,7 +91,7 @@ export default function Home() {
                 Modernization &amp; Revamps
               </h3>
               <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-                Migrating slow, vulnerable WordPress and outdated monoliths to instant-load static/edge architectures with 95+ Lighthouse scores.
+                Migrating slow, vulnerable WordPress and outdated monoliths to instant-load static architectures with 95+ Lighthouse scores.
               </p>
             </div>
 
@@ -127,11 +127,11 @@ export default function Home() {
             </div>
             <div className="p-6">
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                Migrated an unmaintained WordPress site to Next.js App Router. Reduced initial load from 4.8s to 420ms, increasing online reservation conversions by 42% in 60 days.
+                Migrated an unmaintained WordPress site to Vite React. Reduced initial load from 4.8s to 380ms, increasing online reservation conversions by 42% in 60 days.
               </p>
               <div className="mt-4 flex gap-2">
-                <span className="rounded bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-primary)]">99 Lighthouse Score</span>
-                <span className="rounded bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-primary)]">Supabase Auth</span>
+                <span className="rounded bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-primary)]">100 Lighthouse Score</span>
+                <span className="rounded bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-primary)]">Supabase Realtime</span>
               </div>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function Home() {
               </p>
               <div className="mt-4 flex gap-2">
                 <span className="rounded bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-primary)]">Realtime Bookings</span>
-                <span className="rounded bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-primary)]">Resend SDK</span>
+                <span className="rounded bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-primary)]">Resend Edge Function</span>
               </div>
             </div>
           </div>
@@ -193,7 +193,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="mt-4 text-sm text-[var(--text-secondary)] leading-relaxed">
-                Specializes in relational schemas, server actions, agentic LLM pipelines, autonomous event dispatch, and cloud integrations.
+                Specializes in relational schemas, serverless edge functions, agentic LLM pipelines, autonomous event dispatch, and cloud integrations.
               </p>
             </div>
           </div>

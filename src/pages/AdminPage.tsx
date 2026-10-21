@@ -1,16 +1,14 @@
-"use client";
-
 import React, { useState, useEffect } from "react";
 import {
   parseAndIngestCsvAction,
   generatePitchForLeadAction,
   dispatchOutboundPitchAction,
   getOutboundLeadsAction,
-} from "@/lib/actions/outbound";
+} from "@/lib/services/outbound";
 import {
   sendDevReplyAction,
   getInboundInquiriesAction,
-} from "@/lib/actions/inbound";
+} from "@/lib/services/inbound";
 import {
   Upload,
   Sparkles,
@@ -20,9 +18,8 @@ import {
   Mail,
   Loader2,
   Inbox,
-  AlertCircle,
 } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 interface InquiryRecord {
   id: string;
@@ -70,7 +67,7 @@ interface OutboundLeadRecord {
 const SAMPLE_CSV_TEMPLATE = `company_name,owner_name,contact_email,contact_phone,has_website,current_website_url,business_type,location,notes_and_pain_points
 `;
 
-export default function AdminPortal() {
+export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<"scene1" | "scene2">("scene1");
 
   // Scene 1: Inbound Inquiries state
@@ -120,7 +117,7 @@ export default function AdminPortal() {
     setReplyInquiryId(inq.id);
     setReplySubject(`R&V Studio Technical Proposal: ${company} Web Project`);
     setReplyBody(
-      `Hi ${clientName},\n\nThank you for reaching out to R&V Studio. RickSnap and VictorBravo9er have reviewed your requirements for ${company}.\n\nBased on your project scope, we recommend an optimized Next.js architecture with clean mobile responsiveness and streamlined client capture.\n\nWe would be glad to share an interactive architecture diagram and proposal roadmap with you. Are you available for a brief 15-minute call this week?\n\nBest regards,\nRickSnap & VictorBravo9er\nR&V Studio (rvstudio.site)`
+      `Hi ${clientName},\n\nThank you for reaching out to R&V Studio. RickSnap and VictorBravo9er have reviewed your requirements for ${company}.\n\nBased on your project scope, we recommend an optimized Vite & React architecture with clean mobile responsiveness and streamlined client capture.\n\nWe would be glad to share an interactive architecture diagram and proposal roadmap with you. Are you available for a brief 15-minute call this week?\n\nBest regards,\nRickSnap & VictorBravo9er\nR&V Studio (rvstudio.site)`
     );
   };
 
@@ -219,7 +216,7 @@ export default function AdminPortal() {
               <RefreshCw className="h-3.5 w-3.5" /> Refresh Data
             </button>
             <Link
-              href="/"
+              to="/"
               className="rounded-md border border-[var(--border-line)] bg-[var(--bg-card)] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition-colors"
             >
               &larr; View Client Portfolio

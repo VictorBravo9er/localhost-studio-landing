@@ -19,6 +19,13 @@
 
 # production
 /build
+/dist
+
+# local supabase / docker persistence
+volumes/db/data/
+volumes/storage/*
+!volumes/storage/.gitkeep
+
 
 # misc
 .DS_Store

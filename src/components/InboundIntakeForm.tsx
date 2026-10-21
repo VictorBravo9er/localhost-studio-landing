@@ -1,7 +1,5 @@
-"use client";
-
 import React, { useState } from "react";
-import { submitInboundIntakeAction } from "@/lib/actions/inbound";
+import { submitInboundIntakeAction } from "@/lib/services/inbound";
 import { InboundIntakeInput } from "@/lib/validations/schemas";
 import { CheckCircle2, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 
