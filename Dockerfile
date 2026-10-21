@@ -32,6 +32,6 @@ COPY --from=builder /app/dist .
 # Copy custom Nginx configuration
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 3000
+EXPOSE 3000 8000
 
 CMD ["nginx", "-g", "daemon off;"]

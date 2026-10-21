@@ -43,5 +43,6 @@ This file tracks all architectural specifications, technical proposals, and impl
     - [x] Scene 2 CSV Ingestion & Agentic LLM Pitch Engine via Edge Functions (`generate-pitch`, `dispatch-pitch`)
   - [ ] **Phase 4: Optimization, SEO & Launch**
     - [x] Migrated from Next.js to pure Vite React SPA + Nginx production container
+    - [x] Isolated Docker backend modules from host network; routed Supabase Studio & API through Nginx reverse proxy
     - [ ] Lighthouse audit (target 95+) & local business SEO metadata
     - [ ] Production deployment verification

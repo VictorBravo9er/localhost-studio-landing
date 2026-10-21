@@ -54,19 +54,24 @@ flowchart TD
 2. **Scene 2 (Outbound CSV & Agentic LLM Pitch Engine)**: Ingestion of structured local business CSV $\rightarrow$ validated via PapaParse & Zod and stored in `outbound_leads` $\rightarrow$ `generate-pitch` Edge Function prompts Gemini 2.5 Flash context-aware pitch based on whether business has website, business type, location, and observed pain points $\rightarrow$ stored in `outbound_pitches` $\rightarrow$ dev review and dispatch via `dispatch-pitch` Edge Function.
 
 ## 4. Containerization & Orchestration
-The application is containerized using multi-stage Docker builds and orchestrated with Docker Compose:
-- **`webapp`**: Multi-stage Docker image built using `node:24-alpine` + `pnpm` (builder) and `nginx:alpine` (runner). Nginx serves the compiled Vite SPA on port `3000` with SPA routing (`try_files $uri $uri/ /index.html`) and gzip compression. Exposes port `3000` (host-configurable via `WEBAPP_PORT`).
+The application is containerized using multi-stage Docker builds and orchestrated with Docker Compose with strict internal network isolation:
+- **`webapp` (`rv-studio-webapp:latest`)**: Multi-stage Docker image built using `node:24-alpine` + `pnpm` (builder) and `nginx:alpine` (runner). Nginx acts as the **single ingress reverse proxy** exposed outside the Docker network:
+  - **Port 3000** (`WEBAPP_PORT`): Serves the compiled Vite React SPA with client-side SPA routing (`try_files $uri $uri/ /index.html`), gzip compression, and proxies Supabase API paths (`/auth/`, `/rest/`, `/storage/`, `/functions/`, `/realtime/`) directly to the internal Envoy gateway (`http://api-gw:8000`).
+  - **Port 8000** (`API_GW_HTTP_PORT` / `STUDIO_PORT`): Reverse proxies the official Supabase Studio dashboard interface (`http://studio:3000`) and routes Supabase backend API calls (`/rest/`, `/auth/`, `/storage/`, `/realtime/`, `/functions/`) to Envoy (`http://api-gw:8000`), with WebSocket upgrade support, large header buffer allocations (`large_client_header_buffers 4 32k`), and extended timeouts.
+- **Strict Internal Network Isolation**:
+  - All other services (`api-gw`, `supavisor`, `db`, `auth`, `rest`, `realtime`, `storage`, `imgproxy`, `meta`, `functions`, `studio`) expose **no host ports** outside the Docker bridge network.
+  - They are reachable exclusively inside the Docker network by the `webapp` (Nginx) reverse proxy.
 - **`functions`**: Supabase Edge Runtime (`supabase/edge-runtime:v1.77.4`) executing Deno serverless edge functions mounted from `volumes/functions`. Handles secret-backed operations for Resend and Gemini.
-- **`studio`**: Official Supabase Studio image (`supabase/studio:latest`) providing visual schema inspection, table editors, and query execution for local or connected Supabase instances. Exposes port `3000` internally, mapped to host port `8000` (host-configurable via `STUDIO_PORT`).
-- **Network**: Shared bridge network `rv-network` connecting the services.
+- **`studio`**: Official Supabase Studio image (`supabase/studio:2026.10.12-sha-3699278`) providing visual schema inspection, table editors, and query execution for local or connected Supabase instances. Runs on internal port `3000`, reverse-proxied through Nginx.
+- **Network**: Shared bridge network connecting the services.
 
 ### Self-Hosted Supabase Backend Stack (Official Docker Compose)
-The local backend deploys the official Supabase self-hosted Docker specification with the Vite `webapp` integrated:
-- **`db`** (`supabase/postgres:17.6.1.136`): PostgreSQL 17 database instance configured with the full official Supabase schema/migrations suite (`volumes/db/*.sql`) and custom application tables mounted to `/docker-entrypoint-initdb.d/migrations/99-app-schema.sql:ro`.
-- **`api-gw`** (`envoyproxy/envoy:v1.39.1`): Unified API gateway listening at port `8000` with network aliases `envoy` and `kong` routing `/`, `/rest/v1`, `/auth/v1`, `/storage/v1`, and `/functions/v1`. Translates modern opaque keys (`sb_secret_...` and `sb_publishable_...`) into asymmetric ES256 tokens for downstream services, with legacy HS256 tokens rejected.
-- **`studio`** (`supabase/studio:2026.10.12-sha-3699278`): Official dashboard accessible through the API gateway.
-- **`rest`** (`postgrest/postgrest:v14.18`): RESTful API layer configured to verify requests strictly using asymmetric ES256 JWKS (`JWT_JWKS`), eliminating shared symmetric secret vulnerability.
-- **`auth`** (`supabase/gotrue:v2.189.0`): User management and JWT issuance.
-- **`supavisor`** (`supabase/supavisor:2.9.13`): High-throughput connection pooler mapped to port `5432` / `6543`.
-- **`realtime`**, **`storage`**, **`imgproxy`**, **`meta`**, **`functions`**: Official microservices suite for real-time WebSocket subscriptions, S3/blob asset handling, metadata inspection, and edge runtime.
-- **`webapp`** (`rv-studio-webapp:latest`): Vite React SPA service listening on port `3000` connected to `api-gw` and Supabase backend.
+The local backend deploys the official Supabase self-hosted Docker specification with the Vite `webapp` integrated as the ingress proxy:
+- **`db`** (`supabase/postgres:17.6.1.136`): PostgreSQL 17 database instance configured with the full official Supabase schema/migrations suite (`volumes/db/*.sql`) and custom application tables mounted to `/docker-entrypoint-initdb.d/migrations/99-app-schema.sql:ro` (internal only).
+- **`api-gw`** (`envoyproxy/envoy:v1.39.1`): Internal unified API gateway listening at port `8000` with network aliases `envoy` and `kong` routing `/`, `/rest/v1`, `/auth/v1`, `/storage/v1`, and `/functions/v1`. Translates modern opaque keys (`sb_secret_...` and `sb_publishable_...`) into asymmetric ES256 tokens for downstream services, with legacy HS256 tokens rejected (internal only).
+- **`studio`** (`supabase/studio:2026.10.12-sha-3699278`): Official dashboard accessible through the Nginx reverse proxy.
+- **`rest`** (`postgrest/postgrest:v14.18`): RESTful API layer configured to verify requests strictly using asymmetric ES256 JWKS (`JWT_JWKS`), eliminating shared symmetric secret vulnerability (internal only).
+- **`auth`** (`supabase/gotrue:v2.189.0`): User management and JWT issuance (internal only).
+- **`supavisor`** (`supabase/supavisor:2.9.13`): High-throughput connection pooler (internal only).
+- **`realtime`**, **`storage`**, **`imgproxy`**, **`meta`**, **`functions`**: Official microservices suite for real-time WebSocket subscriptions, S3/blob asset handling, metadata inspection, and edge runtime (internal only).
+- **`webapp`** (`rv-studio-webapp:latest`): The sole public ingress gateway serving the Vite React SPA and reverse proxying Supabase Studio and APIs.
