@@ -6,7 +6,7 @@ R&V Studio is an agency web application and autonomous client outreach platform 
 
 ```mermaid
 flowchart TD
-    subgraph ClientFacing["Client Facing Vite SPA (rvstudio.site / rvstudio.net)"]
+    subgraph ClientFacing["Client Facing Vite SPA (Vercel: rvstudio.site / rvstudio.net)"]
         Hero["Portfolio, Services, Case Studies & Team"]
         InboundForm["Interactive Inbound Intake Form (Zod + React)"]
         ReviewPortal["Admin Dev Control Room & Proposal Dispatch UI"]
@@ -19,8 +19,8 @@ flowchart TD
         PitchDispatchFn["dispatch-pitch (/functions/v1/dispatch-pitch)"]
     end
 
-    subgraph DataAndIntegrations["Persistence & External Services"]
-        Supabase[("Supabase PostgreSQL DB via Envoy API Gateway")]
+    subgraph DataAndIntegrations["Persistence & External Services (Supabase Cloud & APIs)"]
+        Supabase[("Supabase Cloud PostgreSQL DB")]
         Resend["Resend API (Email Alerts & Outreach Dispatch)"]
         Gemini["Google Gemini 2.5 Flash API (Outbound Pitch Engine)"]
     end
@@ -40,12 +40,12 @@ flowchart TD
 ```
 
 ## 2. Tech Stack Specification
-- **Frontend & App Framework**: Vite 6+ with React 19, React Router v7, and TypeScript
+- **Frontend & App Framework**: Vite 6+ with React 19, React Router v7, and TypeScript (hosted on Vercel)
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) with custom R&V design tokens (warm stone `#F2E7CB`, `#C9C0A9`, `#9C9583`, `#787265`, `#4F4B42` and obsidian taupe `#1A1917`, `#282622`)
 - **Icons & Visuals**: Lucide React
 - **Validation & Parsing**: Zod & PapaParse
-- **Database & Backend**: Supabase PostgreSQL (`clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `automation_audit_logs`) via Envoy API Gateway with modern opaque keys (`sb_publishable_...` and `sb_secret_...`) and pure asymmetric ES256 verification.
-- **Serverless Edge Layer**: Supabase Edge Functions (`volumes/functions/`) running on Deno Edge Runtime for secret-backed operations (Resend email delivery, Google Gemini LLM generation).
+- **Database & Backend**: Hosted Supabase PostgreSQL (`clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `automation_audit_logs`) with modern opaque keys and ES256 verification.
+- **Serverless Edge Layer**: Supabase Edge Functions ([`supabase/functions/`](file:///home/victor/antigravity/R&V/supabase/functions)) running on Deno Edge Runtime for secret-backed operations (Resend email delivery, Google Gemini LLM generation).
 - **Email Delivery**: Resend API (`https://api.resend.com/emails`) with deterministic graceful simulation fallback when key is unconfigured.
 - **LLM Engine**: Google Gemini 2.5 Flash API with deterministic local template fallback when key is unconfigured.
 
@@ -53,25 +53,26 @@ flowchart TD
 1. **Scene 1 (Inbound Intake & Human-in-the-Loop Review)**: Client inquiry submission from Vite SPA $\rightarrow$ validated and stored in Supabase via `inbound-intake` Edge Function $\rightarrow$ alert emailed to RickSnap & VictorBravo9er via Resend $\rightarrow$ developers inspect in Vite Admin UI $\rightarrow$ developer replies with tailored proposal directly to client via `send-dev-reply` Edge Function.
 2. **Scene 2 (Outbound CSV & Agentic LLM Pitch Engine)**: Ingestion of structured local business CSV $\rightarrow$ validated via PapaParse & Zod and stored in `outbound_leads` $\rightarrow$ `generate-pitch` Edge Function prompts Gemini 2.5 Flash context-aware pitch based on whether business has website, business type, location, and observed pain points $\rightarrow$ stored in `outbound_pitches` $\rightarrow$ dev review and dispatch via `dispatch-pitch` Edge Function.
 
-## 4. Containerization & Orchestration
-The application is containerized using multi-stage Docker builds and orchestrated with Docker Compose with strict internal network isolation:
-- **`webapp` (`rv-studio-webapp:latest`)**: Multi-stage Docker image built using `node:24-alpine` + `pnpm` (builder) and `nginx:alpine` (runner). Nginx acts as the **single ingress reverse proxy** exposed outside the Docker network:
-  - **Port 3000** (`WEBAPP_PORT`): Serves the compiled Vite React SPA with client-side SPA routing (`try_files $uri $uri/ /index.html`), gzip compression, and proxies Supabase API paths (`/auth/`, `/rest/`, `/storage/`, `/functions/`, `/realtime/`) directly to the internal Envoy gateway (`http://api-gw:8000`).
-  - **Port 8000** (`API_GW_HTTP_PORT` / `STUDIO_PORT`): Reverse proxies the official Supabase Studio dashboard interface (`http://studio:3000`) and routes Supabase backend API calls (`/rest/`, `/auth/`, `/storage/`, `/realtime/`, `/functions/`) to Envoy (`http://api-gw:8000`), with WebSocket upgrade support, large header buffer allocations (`large_client_header_buffers 4 32k`), and extended timeouts.
-- **Strict Internal Network Isolation**:
-  - All other services (`api-gw`, `supavisor`, `db`, `auth`, `rest`, `realtime`, `storage`, `imgproxy`, `meta`, `functions`, `studio`) expose **no host ports** outside the Docker bridge network.
-  - They are reachable exclusively inside the Docker network by the `webapp` (Nginx) reverse proxy.
-- **`functions`**: Supabase Edge Runtime (`supabase/edge-runtime:v1.77.4`) executing Deno serverless edge functions mounted from `volumes/functions`. Handles secret-backed operations for Resend and Gemini.
-- **`studio`**: Official Supabase Studio image (`supabase/studio:2026.10.12-sha-3699278`) providing visual schema inspection, table editors, and query execution for local or connected Supabase instances. Runs on internal port `3000`, reverse-proxied through Nginx.
-- **Network**: Shared bridge network connecting the services.
+## 4. Production Deployment & Local Workflow
 
-### Self-Hosted Supabase Backend Stack (Official Docker Compose)
-The local backend deploys the official Supabase self-hosted Docker specification with the Vite `webapp` integrated as the ingress proxy:
-- **`db`** (`supabase/postgres:17.6.1.136`): PostgreSQL 17 database instance configured with the full official Supabase schema/migrations suite (`volumes/db/*.sql`) and custom application tables mounted to `/docker-entrypoint-initdb.d/migrations/99-app-schema.sql:ro` (internal only).
-- **`api-gw`** (`envoyproxy/envoy:v1.39.1`): Internal unified API gateway listening at port `8000` with network aliases `envoy` and `kong` routing `/`, `/rest/v1`, `/auth/v1`, `/storage/v1`, and `/functions/v1`. Translates modern opaque keys (`sb_secret_...` and `sb_publishable_...`) into asymmetric ES256 tokens for downstream services, with legacy HS256 tokens rejected (internal only).
-- **`studio`** (`supabase/studio:2026.10.12-sha-3699278`): Official dashboard accessible through the Nginx reverse proxy.
-- **`rest`** (`postgrest/postgrest:v14.18`): RESTful API layer configured to verify requests strictly using asymmetric ES256 JWKS (`JWT_JWKS`), eliminating shared symmetric secret vulnerability (internal only).
-- **`auth`** (`supabase/gotrue:v2.189.0`): User management and JWT issuance (internal only).
-- **`supavisor`** (`supabase/supavisor:2.9.13`): High-throughput connection pooler (internal only).
-- **`realtime`**, **`storage`**, **`imgproxy`**, **`meta`**, **`functions`**: Official microservices suite for real-time WebSocket subscriptions, S3/blob asset handling, metadata inspection, and edge runtime (internal only).
-- **`webapp`** (`rv-studio-webapp:latest`): The sole public ingress gateway serving the Vite React SPA and reverse proxying Supabase Studio and APIs.
+### Production Architecture (Vercel + Hosted Supabase)
+The application architecture is completely serverless and requires no container orchestration or Docker infrastructure:
+- **Frontend Hosting (Vercel)**:
+  - The Vite React SPA is deployed directly on **Vercel** (`rvstudio.site` / `rvstudio.net`).
+  - Configured via [`vercel.json`](file:///home/victor/antigravity/R&V/vercel.json) with client-side SPA rewrite rules (`/(.*) -> /index.html`) to ensure seamless deep linking and client routing for `/` and `/admin`.
+  - Build command: `tsc && vite build` outputting to `dist/`.
+- **Backend & Database (Hosted Supabase)**:
+  - Connected via the **Vercel Supabase Integration Marketplace**, which automatically provisions and manages:
+    - `SUPABASE_URL` / `VITE_SUPABASE_URL`
+    - `SUPABASE_ANON_KEY` / `VITE_SUPABASE_PUBLISHABLE_KEY`
+  - In [`vite.config.ts`](file:///home/victor/antigravity/R&V/vite.config.ts), `envPrefix: ["VITE_", "SUPABASE_"]` ensures both standard Vite and Vercel marketplace variables are safely accessible in the client bundle.
+  - Supabase Edge Functions ([`supabase/functions/`](file:///home/victor/antigravity/R&V/supabase/functions)) deploy directly to the Supabase Cloud project (`inbound-intake`, `send-dev-reply`, `generate-pitch`, `dispatch-pitch`).
+  - Database migrations in [`schema/migrations/`](file:///home/victor/antigravity/R&V/schema/migrations/) define the schema for the cloud database.
+
+### Local Development Workflow
+Run Vite directly on your machine without Docker:
+```bash
+pnpm run dev
+```
+- Listens at `http://localhost:3000` with instant Hot Module Replacement (HMR).
+- Connects directly to the hosted Supabase project via environment variables in `.env.local` (or Vercel CLI `vercel env pull`).

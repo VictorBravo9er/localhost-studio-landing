@@ -42,7 +42,8 @@ This file tracks all architectural specifications, technical proposals, and impl
     - [x] Resend integration via Supabase Edge Functions (`inbound-intake`, `send-dev-reply`)
     - [x] Scene 2 CSV Ingestion & Agentic LLM Pitch Engine via Edge Functions (`generate-pitch`, `dispatch-pitch`)
   - [ ] **Phase 4: Optimization, SEO & Launch**
-    - [x] Migrated from Next.js to pure Vite React SPA + Nginx production container
-    - [x] Isolated Docker backend modules from host network; routed Supabase Studio & API through Nginx reverse proxy
+    - [x] Configured project for Vercel deployment ([`vercel.json`](file:///home/victor/antigravity/R&V/vercel.json) SPA routing rewrite)
+    - [x] Enabled Vercel Supabase Marketplace environment variable compatibility (`envPrefix` in `vite.config.ts` and `src/lib/supabase/client.ts`)
+    - [x] Streamlined codebase for Vercel + hosted Supabase; removed all Docker container infrastructure and migrated Edge Functions to [`supabase/functions/`](file:///home/victor/antigravity/R&V/supabase/functions)
     - [ ] Lighthouse audit (target 95+) & local business SEO metadata
     - [ ] Production deployment verification
