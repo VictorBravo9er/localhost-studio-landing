@@ -1,7 +1,7 @@
 # Database Schema & Data Models Specification
 
 This document details the PostgreSQL schema implemented in Supabase for **R&V Studio**.
-The authoritative migration files are tracked under [`schema/migrations/`](file:///home/victor/antigravity/R&V/schema/migrations), starting with the initial migration [`20261017000001_initial_schema.sql`](file:///home/victor/antigravity/R&V/schema/migrations/20261017000001_initial_schema.sql).
+The authoritative migration files are tracked under [`supabase/migrations/`](file:///home/victor/antigravity/R&V/supabase/migrations), starting with the initial migration [`20261017000001_initial_schema.sql`](file:///home/victor/antigravity/R&V/supabase/migrations/20261017000001_initial_schema.sql).
 
 ## 1. Relational Entity Relationship Diagram
 

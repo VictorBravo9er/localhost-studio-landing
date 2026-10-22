@@ -67,7 +67,7 @@ The application architecture is completely serverless and requires no container 
     - `SUPABASE_ANON_KEY` / `VITE_SUPABASE_PUBLISHABLE_KEY`
   - In [`vite.config.ts`](file:///home/victor/antigravity/R&V/vite.config.ts), `envPrefix: ["VITE_", "SUPABASE_"]` ensures both standard Vite and Vercel marketplace variables are safely accessible in the client bundle.
   - Supabase Edge Functions ([`supabase/functions/`](file:///home/victor/antigravity/R&V/supabase/functions)) deploy directly to the Supabase Cloud project (`inbound-intake`, `send-dev-reply`, `generate-pitch`, `dispatch-pitch`).
-  - Database migrations in [`schema/migrations/`](file:///home/victor/antigravity/R&V/schema/migrations/) define the schema for the cloud database.
+  - Database migrations in [`supabase/migrations/`](file:///home/victor/antigravity/R&V/supabase/migrations/) define the schema for the cloud database.
 
 ### Local Development Workflow
 Run Vite directly on your machine without Docker:
