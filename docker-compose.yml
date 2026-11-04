@@ -1,0 +1,25 @@
+# Production Docker Compose Configuration
+# Usage: docker compose up -d
+
+services:
+  # ==========================================
+  # Frontend Web Service (Nginx — Vite SPA)
+  # ==========================================
+  frontend:
+    image: rv-frontend
+    container_name: rv-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: prod
+      args:
+        # Vite requires these at build-time to bake them into the static bundle
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY}
+    ports:
+      # Expose the SPA to the host
+      - "${HOST_PORT:-3000}:${FRONTEND_PORT:-3000}"
+    environment:
+      # Used by Nginx at runtime to substitute variables in default.conf.template
+      - FRONTEND_PORT=${FRONTEND_PORT:-3000}
+    restart: unless-stopped
