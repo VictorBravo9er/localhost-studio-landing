@@ -70,9 +70,65 @@ The application architecture is completely serverless and requires no container 
   - Database migrations in [`supabase/migrations/`](file:///home/victor/antigravity/R&V/supabase/migrations/) define the schema for the cloud database.
 
 ### Local Development Workflow
-Run Vite directly on your machine without Docker:
+
+Two modes are available:
+
+#### Mode A — Direct (no Docker, connects to hosted Supabase)
 ```bash
-pnpm run dev
+pnpm run dev          # Vite HMR at http://localhost:3000
+# or
+make dev
 ```
-- Listens at `http://localhost:3000` with instant Hot Module Replacement (HMR).
-- Connects directly to the hosted Supabase project via environment variables in `.env.local` (or Vercel CLI `vercel env pull`).
+Requires `.env.local` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
+(obtain via `vercel env pull .env.local` if linked to Vercel, or copy from the
+Supabase dashboard).
+
+#### Mode B — Docker Dev Stack (local Supabase + Vite HMR)
+Spins up the full local development harness: a Supabase lifecycle container (Postgres
+`:54322`, Studio `:54323`, API `:54321`) plus a containerised Vite dev server.
+
+```bash
+make docker-dev
+# equivalent to:
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+```
+
+The local Supabase stack uses the **default dev JWT keys** (baked into
+[`docker-compose.dev.yml`](file:///home/victor/antigravity/R&V/docker-compose.dev.yml))
+so no `.env` setup is required for local-only work.
+
+| Service | URL |
+|---|---|
+| Vite SPA (HMR) | `http://localhost:3000` |
+| Supabase REST API | `http://localhost:54321` |
+| Supabase Studio | `http://localhost:54323` |
+| PostgreSQL | `localhost:54322` |
+
+---
+
+## 5. Database Management Harness
+
+The [`scripts/`](file:///home/victor/antigravity/R&V/scripts/) directory provides a
+Python-based DB management CLI, mirroring the Didactiq pattern. All scripts use the
+Supabase CLI via `npx` and require no additional Python dependencies beyond the standard
+library (optionally `python-dotenv` for `.env` loading).
+
+| Script | Purpose |
+|---|---|
+| [`scripts/_env_helper.py`](file:///home/victor/antigravity/R&V/scripts/_env_helper.py) | Loads env vars, resolves `POSTGRES_URI` and `SUPABASE_PROJECT_REF` |
+| [`scripts/migrate.py`](file:///home/victor/antigravity/R&V/scripts/migrate.py) | Applies incremental migrations, regenerates TypeScript types |
+| [`scripts/db_dump.py`](file:///home/victor/antigravity/R&V/scripts/db_dump.py) | Dumps DDL schema to `supabase/schemas/` and data to `supabase/seed.sql` |
+| [`scripts/deploy_edge_functions.py`](file:///home/victor/antigravity/R&V/scripts/deploy_edge_functions.py) | Incremental Edge Function deployment with drift detection |
+
+### Common `make` Targets
+```bash
+make migrate                   # Apply pending migrations + regen types
+make migrate-status            # List applied / pending migrations
+make db-dump                   # Dump schema DDL + seed data
+make db-dump-schema            # Dump schema DDL only → supabase/schemas/schema.public.sql
+make db-dump-data              # Dump seed data only → supabase/seed.sql
+make deploy-functions          # Deploy modified Edge Functions
+make deploy-functions-status   # Show function modification / deployment status
+make docker-dev                # Full local Docker dev stack
+make docker-prod               # Build + run production Nginx container
+```
