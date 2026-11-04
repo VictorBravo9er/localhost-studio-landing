@@ -2,7 +2,7 @@
 # R&V Studio — Task Automation Makefile
 # ==============================================================================
 
-.PHONY: help check lint build \
+.PHONY: help check lint test build \
         db-setup db-reset db-dump db-dump-schema db-dump-data \
         migrate migrate-status types deploy-functions deploy-functions-status \
         dev docker-dev docker-prod
@@ -11,8 +11,9 @@
 
 help:
 	@echo "R&V Studio Development Commands:"
-	@echo "  make check                    Run frontend linter"
+	@echo "  make check                    Run linter and test suite"
 	@echo "  make lint                     Run ESLint on the frontend source"
+	@echo "  make test                     Run unit tests with Vitest"
 	@echo "  make build                    Build Vite production bundle"
 	@echo ""
 	@echo "Supabase & Database Commands:"
@@ -35,10 +36,13 @@ help:
 # ------------------------------------------------------------------------------
 # Quality Gates & Linting
 # ------------------------------------------------------------------------------
-check: lint
+check: lint test
 
 lint:
 	pnpm run lint
+
+test:
+	pnpm run test
 
 build:
 	pnpm run build

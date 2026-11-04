@@ -4,7 +4,7 @@ This directory tracks the active database schema and all forward-compatible migr
 
 ## Directory Structure
 - `supabase/migrations/`: Incremental, timestamped SQL migration files tracking all DDL schema definitions.
-  - [`20261017000001_initial_schema.sql`](file:///home/victor/antigravity/R&V/supabase/migrations/20261017000001_initial_schema.sql): First initial database schema migration defining `clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, and `automation_audit_logs`.
+  - [`20261017000001_initial_schema.sql`](./20261017000001_initial_schema.sql): First initial database schema migration defining `clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, and `automation_audit_logs`.
 
 ---
 
@@ -38,4 +38,4 @@ npx supabase db reset
 
 | Version | Migration File | Description | Created |
 | :--- | :--- | :--- | :--- |
-| `20261017000001` | [`20261017000001_initial_schema.sql`](file:///home/victor/antigravity/R&V/supabase/migrations/20261017000001_initial_schema.sql) | Initial tables: `clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `automation_audit_logs` + indexes | 2026-10-17 |
+| `20261017000001` | [`20261017000001_initial_schema.sql`](./20261017000001_initial_schema.sql) | Initial tables: `clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `automation_audit_logs` + indexes | 2026-10-17 |

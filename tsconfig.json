@@ -20,5 +20,5 @@
     }
   },
   "include": ["src", "vite.config.ts"],
-  "exclude": ["node_modules", "volumes", "docker", "dist"]
+  "exclude": ["node_modules", "dist"]
 }
