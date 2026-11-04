@@ -41,11 +41,13 @@ flowchart TD
 
 ## 2. Tech Stack Specification
 - **Frontend & App Framework**: Vite 6+ with React 19, React Router v7, and TypeScript (hosted on Vercel)
+- **Code-Splitting & Routing**: On-demand route splitting with `React.lazy()` and `<Suspense>` (`HomePage` vs. `AdminPage`) for minimal initial client payload
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) with custom R&V design tokens (warm stone `#F2E7CB`, `#C9C0A9`, `#9C9583`, `#787265`, `#4F4B42` and obsidian taupe `#1A1917`, `#282622`)
 - **Icons & Visuals**: Lucide React
 - **Validation & Parsing**: Zod & PapaParse
+- **Testing**: Vitest for unit tests and schema contract validation (`make test`, `pnpm run test`)
 - **Database & Backend**: Hosted Supabase PostgreSQL (`clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `automation_audit_logs`) with modern opaque keys and ES256 verification.
-- **Serverless Edge Layer**: Supabase Edge Functions ([`supabase/functions/`](file:///home/victor/antigravity/R&V/supabase/functions)) running on Deno Edge Runtime for secret-backed operations (Resend email delivery, Google Gemini LLM generation).
+- **Serverless Edge Layer**: Supabase Edge Functions ([`supabase/functions/`](../../supabase/functions/)) running on Deno Edge Runtime for secret-backed operations (Resend email delivery, Google Gemini LLM generation).
 - **Email Delivery**: Resend API (`https://api.resend.com/emails`) with deterministic graceful simulation fallback when key is unconfigured.
 - **LLM Engine**: Google Gemini 2.5 Flash API with deterministic local template fallback when key is unconfigured.
 
@@ -59,15 +61,15 @@ flowchart TD
 The application architecture is completely serverless and requires no container orchestration or Docker infrastructure:
 - **Frontend Hosting (Vercel)**:
   - The Vite React SPA is deployed directly on **Vercel** (`rvstudio.site` / `rvstudio.net`).
-  - Configured via [`vercel.json`](file:///home/victor/antigravity/R&V/vercel.json) with client-side SPA rewrite rules (`/(.*) -> /index.html`) to ensure seamless deep linking and client routing for `/` and `/admin`.
+  - Configured via [`vercel.json`](../../vercel.json) with client-side SPA rewrite rules (`/(.*) -> /index.html`) to ensure seamless deep linking and client routing for `/` and `/admin`.
   - Build command: `tsc && vite build` outputting to `dist/`.
 - **Backend & Database (Hosted Supabase)**:
   - Connected via the **Vercel Supabase Integration Marketplace**, which automatically provisions and manages:
     - `SUPABASE_URL` / `VITE_SUPABASE_URL`
     - `SUPABASE_ANON_KEY` / `VITE_SUPABASE_PUBLISHABLE_KEY`
-  - In [`vite.config.ts`](file:///home/victor/antigravity/R&V/vite.config.ts), `envPrefix: ["VITE_", "SUPABASE_"]` ensures both standard Vite and Vercel marketplace variables are safely accessible in the client bundle.
-  - Supabase Edge Functions ([`supabase/functions/`](file:///home/victor/antigravity/R&V/supabase/functions)) deploy directly to the Supabase Cloud project (`inbound-intake`, `send-dev-reply`, `generate-pitch`, `dispatch-pitch`).
-  - Database migrations in [`supabase/migrations/`](file:///home/victor/antigravity/R&V/supabase/migrations/) define the schema for the cloud database.
+  - In [`vite.config.ts`](../../vite.config.ts), `envPrefix: ["VITE_", "SUPABASE_"]` ensures both standard Vite and Vercel marketplace variables are safely accessible in the client bundle.
+  - Supabase Edge Functions ([`supabase/functions/`](../../supabase/functions/)) deploy directly to the Supabase Cloud project (`inbound-intake`, `send-dev-reply`, `generate-pitch`, `dispatch-pitch`).
+  - Database migrations in [`supabase/migrations/`](../../supabase/migrations/) define the schema for the cloud database.
 
 ### Local Development Workflow
 
@@ -94,7 +96,7 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 ```
 
 The local Supabase stack uses the **default dev JWT keys** (baked into
-[`docker-compose.dev.yml`](file:///home/victor/antigravity/R&V/docker-compose.dev.yml))
+[`docker-compose.dev.yml`](../../docker-compose.dev.yml))
 so no `.env` setup is required for local-only work.
 
 | Service | URL |
@@ -108,17 +110,17 @@ so no `.env` setup is required for local-only work.
 
 ## 5. Database Management Harness
 
-The [`scripts/`](file:///home/victor/antigravity/R&V/scripts/) directory provides a
+The [`scripts/`](../../scripts/) directory provides a
 Python-based DB management CLI, mirroring the Didactiq pattern. All scripts use the
 Supabase CLI via `npx` and require no additional Python dependencies beyond the standard
 library (optionally `python-dotenv` for `.env` loading).
 
 | Script | Purpose |
 |---|---|
-| [`scripts/_env_helper.py`](file:///home/victor/antigravity/R&V/scripts/_env_helper.py) | Loads env vars, resolves `POSTGRES_URI` and `SUPABASE_PROJECT_REF` |
-| [`scripts/migrate.py`](file:///home/victor/antigravity/R&V/scripts/migrate.py) | Applies incremental migrations, regenerates TypeScript types |
-| [`scripts/db_dump.py`](file:///home/victor/antigravity/R&V/scripts/db_dump.py) | Dumps DDL schema to `supabase/schemas/` and data to `supabase/seed.sql` |
-| [`scripts/deploy_edge_functions.py`](file:///home/victor/antigravity/R&V/scripts/deploy_edge_functions.py) | Incremental Edge Function deployment with drift detection |
+| [`scripts/_env_helper.py`](../../scripts/_env_helper.py) | Loads env vars, resolves `POSTGRES_URI` and `SUPABASE_PROJECT_REF` |
+| [`scripts/migrate.py`](../../scripts/migrate.py) | Applies incremental migrations, regenerates TypeScript types |
+| [`scripts/db_dump.py`](../../scripts/db_dump.py) | Dumps DDL schema to `supabase/schemas/` and data to `supabase/seed.sql` |
+| [`scripts/deploy_edge_functions.py`](../../scripts/deploy_edge_functions.py) | Incremental Edge Function deployment with drift detection |
 
 ### Common `make` Targets
 ```bash
