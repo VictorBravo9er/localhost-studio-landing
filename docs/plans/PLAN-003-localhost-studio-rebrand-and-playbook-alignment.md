@@ -4,6 +4,7 @@
 - **Owner(s)**: RickSnap, VictorBravo9er
 - **Created**: 2026-12-08
 - **Source**: [Web Services Venture Playbook](../playbook/README.md) ([Brand & Strategy](../playbook/brand-and-strategy.md) · [Packages & Pricing](../playbook/packages-and-pricing.md) · [Outreach & Sales](../playbook/outreach-and-sales.md) · [Templates & Contracts](../playbook/templates-and-contracts.md) · [Launch & Legal](../playbook/launch-and-legal.md))
+- **Related ADR**: [ADR-0002: Centralized Site Configuration for Repeated Brand & Contact Variables](../adr/0002-centralized-site-config-variables.md)
 
 ---
 
@@ -16,6 +17,7 @@ Align the public website, SEO metadata, pricing, and client intake flow with the
 ## Scope of Changes
 
 ### 1. Brand, Domain & SEO Metadata
+- [ ] Centralize repeated brand, location, contact, and pricing strings in a shared site config module (per [ADR-0002](../adr/0002-centralized-site-config-variables.md))
 - [ ] Rebrand **R&V Studio** → **LocalHost Studio** across UI, header/footer, and team bios
 - [ ] Add terminal-prompt / blinking-cursor logo motif and tagline (*"Your shop, online. Built close to home."*)
 - [ ] Update `index.html`, `public/robots.txt`, `public/sitemap.xml`, and JSON-LD `ProfessionalService` schema to `localhoststudio.app` and Upper Assam (`Sibsagar`, `Dibrugarh`, `Jorhat`)
@@ -32,7 +34,7 @@ Align the public website, SEO metadata, pricing, and client intake flow with the
   - **Custom app** — From ₹1,00,000
   - **Site Rescue audit** — ₹2,999 (credited toward redesign)
 - [ ] Add **30% Founding-Client Offer** banner/callout (through March 2027, in exchange for case study, testimonial, and social post)
-- [ ] Add **Maintenance / Care Plans** section (Basic ₹2,000/mo, Standard ₹4,500/mo, Store/App ₹9,000/mo; 15% off yearly)
+- [ ] Add **Maintenance / Care Plans** section marked as **Coming Soon** (Basic ₹2,000/mo, Standard ₹4,500/mo, Store/App ₹9,000/mo; 15% off yearly)
 
 ### 4. Intake Form, Schema & CTAs
 - [ ] Update `InboundIntakeSchema` and multi-step intake form options to match the ₹ packages and Site Rescue audit
