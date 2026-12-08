@@ -10,7 +10,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict OTtY8iB1Zaif9elrkrHv6weuc1xqoGEIn8U9YtGga0kUMb9CB40yJ09jteyWeEV
+-- \restrict x604UVdbWr3OKPWkqTbZFZm1vOKvXuiist7RFJ9wcuSGccpOsZ4iixSc5WOXrN0
 
 -- Dumped from database version 17.11
 -- Dumped by pg_dump version 17.11
@@ -28,9 +28,60 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
+-- Data for Name: automation_audit_logs; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."automation_audit_logs" ("id", "pipeline_scene", "reference_id", "step", "status", "response_payload", "created_at") VALUES
+	('6239222d-4603-445f-943a-a9b4a345a40a', 'scene_1_inbound', '647ac71f-28b4-441c-8217-f95dca3ef31d', 'intake_submission', 'success', '{"company": "Acme", "client_email": "test@example.com"}', '2026-11-04 07:41:03.787159+00'),
+	('80f39923-dac2-425f-9eae-09c78da2c3e8', 'scene_1_inbound', 'fc9f4506-76db-4776-8a2b-33b55d5551d0', 'intake_submission', 'success', '{"company": "Acme", "client_email": "test@example.com"}', '2026-11-04 07:42:32.106072+00'),
+	('6507c44a-8c6d-4506-9de8-9bb6d7e96239', 'scene_1_inbound', '53e42328-1fac-47ea-b7f9-36bca7357cb6', 'intake_submission', 'success', '{"company": "Victor Test Agency", "client_email": "victor-test@rvstudio.site"}', '2026-11-04 07:52:52.017761+00'),
+	('d764f4f5-2ce6-4868-9718-9ece68e8a00e', 'scene_1_inbound', 'bb38e9bf-a479-491b-81eb-9559e36f66f1', 'intake_submission', 'success', '{"company": "dfges e ", "client_email": "fsad@f.sdas"}', '2026-11-04 07:57:09.13328+00');
+
+
+--
+-- Data for Name: clients; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."clients" ("id", "created_at", "name", "email", "phone", "company_name", "website") VALUES
+	('68f8911f-8e49-4a99-8d07-d6e8e226bfef', '2026-11-04 07:41:03.769954+00', 'Test User', 'test@example.com', NULL, 'Acme', NULL),
+	('f9b61af9-dd65-49f0-87e6-5f7362e88a12', '2026-11-04 07:42:40.161796+00', 'Direct Test', 'direct@test.com', NULL, 'Direct Corp', NULL),
+	('01c2c277-072a-41c1-b5cb-2ae741ee4979', '2026-11-04 07:52:52.006752+00', 'Victor Test', 'victor-test@rvstudio.site', '+1 555 0192', 'Victor Test Agency', 'https://rvstudio.site'),
+	('a2c3e9d3-2e6a-42cb-899f-af2eb2647b9d', '2026-11-04 07:57:09.121656+00', 'fsf sdf ', 'fsad@f.sdas', '3246342342', 'dfges e ', 'https://sasd.sd');
+
+
+--
+-- Data for Name: inbound_inquiries; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."inbound_inquiries" ("id", "client_id", "created_at", "business_type", "project_type", "budget_range", "target_timeline", "scope_details", "status", "dev_notes", "replied_at", "reply_email_subject", "reply_email_body") VALUES
+	('647ac71f-28b4-441c-8217-f95dca3ef31d', '68f8911f-8e49-4a99-8d07-d6e8e226bfef', '2026-11-04 07:41:03.781058+00', 'Other Commercial', 'new_app', '$5k-$10k', 'Within 1-2 months', 'Testing inbound', 'pending_review', NULL, NULL, NULL, NULL),
+	('fc9f4506-76db-4776-8a2b-33b55d5551d0', '68f8911f-8e49-4a99-8d07-d6e8e226bfef', '2026-11-04 07:42:32.09954+00', 'Other Commercial', 'new_app', '$5k-$10k', 'Within 1-2 months', 'Testing inbound', 'pending_review', NULL, NULL, NULL, NULL),
+	('53e42328-1fac-47ea-b7f9-36bca7357cb6', '01c2c277-072a-41c1-b5cb-2ae741ee4979', '2026-11-04 07:52:52.011791+00', 'Restaurant / Hospitality', 'upgrade_redesign', '$5k-$10k', 'Within 1-2 months', 'Testing inbound intake action directly in dev browser console to verify database and edge function connectivity.', 'pending_review', NULL, NULL, NULL, NULL),
+	('bb38e9bf-a479-491b-81eb-9559e36f66f1', 'a2c3e9d3-2e6a-42cb-899f-af2eb2647b9d', '2026-11-04 07:57:09.126925+00', 'Restaurant / Hospitality', 'upgrade_redesign', '$5k-$10k', 'Within 1-2 months', 'jads kahsd oiiasdhaksd ', 'pending_review', NULL, NULL, NULL, NULL);
+
+
+--
+-- Data for Name: outbound_leads; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+
+
+--
+-- Data for Name: outbound_pitches; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+
+
+--
+-- Data for Name: user_roles; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+
+
+--
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict OTtY8iB1Zaif9elrkrHv6weuc1xqoGEIn8U9YtGga0kUMb9CB40yJ09jteyWeEV
+-- \unrestrict x604UVdbWr3OKPWkqTbZFZm1vOKvXuiist7RFJ9wcuSGccpOsZ4iixSc5WOXrN0
 
 RESET ALL;

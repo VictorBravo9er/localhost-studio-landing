@@ -135,3 +135,12 @@ Audit trails for all inbound notifications, CSV imports, and dispatch actions.
 - `status`: TEXT (`success`, `failed`)
 - `response_payload`: JSONB
 - `created_at`: TIMESTAMPTZ
+
+## 3. Row Level Security (RLS) & Access Control
+
+- **PostgreSQL Role**: `admin_user` with `BYPASSRLS`.
+- **Role Assignment**: Assigned directly to admin users in `auth.users.role`. PostgREST assumes this role via JWT claim, bypassing RLS across all tables.
+- **Grants**: Full permissions (`ALL`) granted to `admin_user` across all tables, sequences, and routines in schema `public`.
+- **Public Ingestion**: `anon` and `authenticated` roles can `INSERT` into `clients`, `inbound_inquiries`, and `automation_audit_logs` to support portfolio intake submissions.
+
+

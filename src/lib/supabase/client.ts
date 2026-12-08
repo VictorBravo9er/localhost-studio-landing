@@ -1,16 +1,16 @@
 import { createClient } from "@supabase/supabase-js";
 
-// Client-side Supabase client for Vercel & local development
+// Client-side Supabase client (supports DEV overrides for local dev and standard vars in production)
 const supabaseUrl =
+  (import.meta.env.VITE_DEV_SUPABASE_URL as string) ||
   (import.meta.env.VITE_SUPABASE_URL as string) ||
   (import.meta.env.SUPABASE_URL as string) ||
-  "http://localhost:8000";
+  "http://127.0.0.1:54321";
 
 const supabasePublishableKey =
+  (import.meta.env.VITE_DEV_SUPABASE_PUBLISHABLE_KEY as string) ||
   (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string) ||
-  (import.meta.env.VITE_SUPABASE_ANON_KEY as string) ||
-  (import.meta.env.SUPABASE_ANON_KEY as string) ||
-  "sb_publishable_9_EdjImiuCaerBI5d8t4il_IIBIrlD2";
+  "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH";
 
 export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
   auth: {

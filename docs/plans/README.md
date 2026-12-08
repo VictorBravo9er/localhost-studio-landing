@@ -66,11 +66,12 @@ This file tracks all architectural specifications, technical proposals, and impl
     - [x] [`supabase/dev-entrypoint.sh`](../../supabase/dev-entrypoint.sh) — graceful `npx supabase start/stop` lifecycle
     - [x] [`logs/`](../../logs/) — log mount target directory
   - [x] **Makefile Task Runner**
-    - [x] [`Makefile`](../../Makefile) — `make dev`, `make docker-dev`, `make docker-prod`, DB + Edge Function targets
+    - [x] [`Makefile`](../../Makefile) — `make <name>` for remote / production targets and `make <name>-dev` for local dev stack
   - [x] **Python Script Tooling**
-    - [x] [`scripts/_env_helper.py`](../../scripts/_env_helper.py) — env loader + project ref resolver
-    - [x] [`scripts/migrate.py`](../../scripts/migrate.py) — Supabase CLI migration runner + TS type regen
-    - [x] [`scripts/db_dump.py`](../../scripts/db_dump.py) — DDL schema + seed data dump tool
+    - [x] [`scripts/_env_helper.py`](../../scripts/_env_helper.py) — env loader (`.env.local` / `.env.dev` / `.env`) + `DEV_` prefix support + project ref resolver
+    - [x] [`scripts/migrate.py`](../../scripts/migrate.py) — Supabase CLI migration runner + TS type regen with custom `--db-url` flag
+    - [x] [`scripts/db_dump.py`](../../scripts/db_dump.py) — DDL schema + seed data dump tool (`--local` vs `--linked`)
     - [x] [`scripts/deploy_edge_functions.py`](../../scripts/deploy_edge_functions.py) — incremental Edge Function deployment with drift detection
-  - [x] **Documentation**
-    - [x] [`docs/systems/architecture-overview.md`](../systems/architecture-overview.md) — updated with local dev modes and DB harness reference
+  - [x] **Documentation & Environments**
+    - [x] [`.env.example`](../../.env.example) & [`.env.example.dev`](../../.env.example.dev) — split into remote production template and `DEV_` prefixed local dev template
+    - [x] [`docs/systems/architecture-overview.md`](../systems/architecture-overview.md) — updated with local dev modes, `DEV_` prefixes, and remote vs dev Makefile target matrix

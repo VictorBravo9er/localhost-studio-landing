@@ -17,11 +17,13 @@ except ImportError:
 _scripts_dir = Path(__file__).resolve().parent
 _root_dir = _scripts_dir.parent
 
-# Load the first .env file found, in priority order
+# Load the first .env file found, in priority order:
+# .env.local takes precedence for local development, followed by .env.dev, .env, and scripts/.env
 for _env_file in (
+    _root_dir / ".env.local",
+    _root_dir / ".env.dev",
     _scripts_dir / ".env",
     _root_dir / ".env",
-    _root_dir / ".env.local",
 ):
     if _env_file.exists():
         if _has_dotenv:
@@ -30,19 +32,29 @@ for _env_file in (
         break  # file exists but dotenv not installed — os.getenv still reads process env
 
 
-POSTGRES_URI: str = os.getenv(
-    "POSTGRES_URI",
-    "postgresql://postgres:postgres@localhost:54322/postgres",
+POSTGRES_URI: str = (
+    os.getenv("DEV_POSTGRES_URI")
+    or os.getenv("POSTGRES_URI")
+    or "postgresql://postgres:postgres@localhost:54322/postgres"
 )
 
 
 def resolve_supabase_project_ref() -> str | None:
     """Resolves the Supabase Project Reference ID from environment or linked config."""
-    explicit_ref = os.getenv("SUPABASE_PROJECT_REF") or os.getenv("SUPABASE_PROJECT_ID")
+    explicit_ref = (
+        os.getenv("DEV_SUPABASE_PROJECT_REF")
+        or os.getenv("SUPABASE_PROJECT_REF")
+        or os.getenv("SUPABASE_PROJECT_ID")
+    )
     if explicit_ref:
         return explicit_ref.strip()
 
-    for url_var in ("SUPABASE_URL", "VITE_SUPABASE_URL"):
+    for url_var in (
+        "VITE_DEV_SUPABASE_URL",
+        "DEV_SUPABASE_URL",
+        "VITE_SUPABASE_URL",
+        "SUPABASE_URL",
+    ):
         url_val = os.getenv(url_var, "")
         match = re.search(r"https://([a-z0-9]+)\.supabase\.co", url_val)
         if match:

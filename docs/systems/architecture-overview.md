@@ -75,62 +75,75 @@ The application architecture is completely serverless and requires no container 
 
 Two modes are available:
 
-#### Mode A — Direct (no Docker, connects to hosted Supabase)
+#### Mode A — Local Dev Server (Vite + Local Supabase CLI)
+Spins up the Vite dev server with Hot Module Replacement (HMR) connecting to the local Supabase container stack (`supabase start`).
+
 ```bash
-pnpm run dev          # Vite HMR at http://localhost:3000
-# or
 make dev
+# or
+pnpm run dev
 ```
-Requires `.env.local` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
-(obtain via `vercel env pull .env.local` if linked to Vercel, or copy from the
-Supabase dashboard).
 
-#### Mode B — Docker Dev Stack (local Supabase + Vite HMR)
-Spins up the full local development harness: a Supabase lifecycle container (Postgres
-`:54322`, Studio `:54323`, API `:54321`) plus a containerised Vite dev server.
+Requires `.env.local` copied from [`.env.example.dev`](../../.env.example.dev):
+```bash
+cp .env.example.dev .env.local
+```
+This configures `VITE_DEV_SUPABASE_URL` (`http://127.0.0.1:54321`) and `VITE_DEV_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_...`).
 
+#### Mode B — Docker Multi-Container Dev Stack
+Spins up the rootless container dev stack via Docker Compose:
 ```bash
 make docker-dev
-# equivalent to:
-docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 ```
 
-The local Supabase stack uses the **default dev JWT keys** (baked into
-[`docker-compose.dev.yml`](../../docker-compose.dev.yml))
-so no `.env` setup is required for local-only work.
-
-| Service | URL |
+| Service | Port / URL |
 |---|---|
 | Vite SPA (HMR) | `http://localhost:3000` |
-| Supabase REST API | `http://localhost:54321` |
-| Supabase Studio | `http://localhost:54323` |
+| Supabase Gateway / REST API | `http://127.0.0.1:54321` |
+| Supabase Studio | `http://127.0.0.1:54323` |
 | PostgreSQL | `localhost:54322` |
+| Mailpit (Email Web UI) | `http://127.0.0.1:54324` |
 
 ---
 
-## 5. Database Management Harness
+## 5. Database Management & Automation Harness
 
-The [`scripts/`](../../scripts/) directory provides a
-Python-based DB management CLI, mirroring the Didactiq pattern. All scripts use the
-Supabase CLI via `npx` and require no additional Python dependencies beyond the standard
-library (optionally `python-dotenv` for `.env` loading).
+The [`scripts/`](../../scripts/) directory provides a Python CLI harness leveraging the official Supabase CLI via `npx`.
+
+### Environment Configuration & Precedence
+- **Local Dev (`.env.example.dev` → `.env.local`)**: Uses `DEV_` prefixes (`DEV_POSTGRES_URI`, `DEV_SUPABASE_SECRET_KEY`, `VITE_DEV_SUPABASE_URL`, `VITE_DEV_SUPABASE_PUBLISHABLE_KEY`) to prevent accidental collisions with remote production credentials.
+- **Production (`.env.example`)**: Contains the standard production environment template with modern publishable and secret keys (`VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`).
 
 | Script | Purpose |
 |---|---|
-| [`scripts/_env_helper.py`](../../scripts/_env_helper.py) | Loads env vars, resolves `POSTGRES_URI` and `SUPABASE_PROJECT_REF` |
-| [`scripts/migrate.py`](../../scripts/migrate.py) | Applies incremental migrations, regenerates TypeScript types |
-| [`scripts/db_dump.py`](../../scripts/db_dump.py) | Dumps DDL schema to `supabase/schemas/` and data to `supabase/seed.sql` |
-| [`scripts/deploy_edge_functions.py`](../../scripts/deploy_edge_functions.py) | Incremental Edge Function deployment with drift detection |
+| [`scripts/_env_helper.py`](../../scripts/_env_helper.py) | Loads `.env.local`/`.env`, resolves `POSTGRES_URI` (with `DEV_POSTGRES_URI` fallback) and project refs |
+| [`scripts/migrate.py`](../../scripts/migrate.py) | Executes incremental migrations and TypeScript type generation |
+| [`scripts/db_dump.py`](../../scripts/db_dump.py) | Dumps DDL schemas to `supabase/schemas/` and data to `supabase/seed.sql` |
+| [`scripts/deploy_edge_functions.py`](../../scripts/deploy_edge_functions.py) | Incremental Edge Function deployment with remote drift detection |
 
-### Common `make` Targets
+### `make` Target Convention
+To protect production databases and provide clear boundaries:
+- **`make <name>`**: Targets the **remote / production** linked Supabase environment.
+- **`make <name>-dev`**: Targets the **local** developer container stack.
+
 ```bash
-make migrate                   # Apply pending migrations + regen types
-make migrate-status            # List applied / pending migrations
-make db-dump                   # Dump schema DDL + seed data
-make db-dump-schema            # Dump schema DDL only → supabase/schemas/schema.public.sql
-make db-dump-data              # Dump seed data only → supabase/seed.sql
-make deploy-functions          # Deploy modified Edge Functions
-make deploy-functions-status   # Show function modification / deployment status
-make docker-dev                # Full local Docker dev stack
-make docker-prod               # Build + run production Nginx container
+# --- Remote / Linked Supabase Project ---
+make migrate                   # Push unapplied migrations to linked remote DB
+make migrate-status            # Show migration status on linked remote DB
+make types                     # Regenerate database.types.ts from remote DB
+make db-dump                   # Dump both schema and seed data from remote DB
+make db-dump-schema            # Dump remote DDL schema to supabase/schemas/
+make db-dump-data              # Dump remote data to supabase/seed.sql
+make deploy-functions          # Deploy Edge Functions to remote project
+make deploy-functions-status   # Check diff/drift of Edge Functions
+
+# --- Local Supabase Stack ---
+make db-setup-dev              # Initialize local DB (applies migrations + regens types)
+make db-reset-dev              # Reset local DB (destructive teardown + re-migration)
+make migrate-dev               # Apply unapplied migrations to local Postgres
+make migrate-status-dev        # Show status of local migrations
+make types-dev                 # Regenerate database.types.ts from local Postgres
+make db-dump-dev               # Dump both schema and seed data from local DB
+make db-dump-schema-dev        # Dump local DDL schema to supabase/schemas/
+make db-dump-data-dev          # Dump local table data to supabase/seed.sql
 ```

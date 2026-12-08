@@ -39,3 +39,6 @@ npx supabase db reset
 | Version | Migration File | Description | Created |
 | :--- | :--- | :--- | :--- |
 | `20261017000001` | [`20261017000001_initial_schema.sql`](./20261017000001_initial_schema.sql) | Initial tables: `clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `automation_audit_logs` + indexes | 2026-10-17 |
+| `20261104163314` | [`20261104163314_add_admin_user_role_and_rls.sql`](./20261104163314_add_admin_user_role_and_rls.sql) | Custom `admin_user` role, `user_roles` mapping, `is_admin()` security helper, RLS activation, and admin bypass policies | 2026-11-04 |
+| `20261104172932` | [`20261104172932_create_admin_user_pg_role.sql`](./20261104172932_create_admin_user_pg_role.sql) | Native PostgreSQL `admin_user` role with `BYPASSRLS` privileges and schema grants | 2026-11-04 |
+| `20261104172934` | [`20261104172934_seed_admin_users.sql`](./20261104172934_seed_admin_users.sql) | Admin user creation in `auth.users` with native role set to `admin_user` | 2026-11-04 |

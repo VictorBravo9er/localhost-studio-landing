@@ -4,6 +4,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     "dist/**",
     "node_modules/**",
+    "supabase/**",
+    "scripts/**",
   ]),
 ]);
 
