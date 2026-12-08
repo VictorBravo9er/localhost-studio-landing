@@ -206,47 +206,4 @@ export const SITE_CONFIG = {
       },
     ] satisfies CarePlan[],
   },
-
-  portfolio: [
-    {
-      id: "localhost-studio",
-      title: "LocalHost Studio",
-      category: "Studio Flagship",
-      location: "Sibsagar, Upper Assam",
-      status: "live",
-      summary:
-        "Our own fast, bilingual-ready web presence with structured local SEO, transparent ₹ pricing, and direct WhatsApp + intake routing.",
-      tags: ["React 19", "TypeScript", "Local SEO", "WhatsApp CTA"],
-    },
-    {
-      id: "founding-slot-1",
-      title: "Founding Client Slot #1",
-      category: "30% Founding Offer Open",
-      location: "Sibsagar / Dibrugarh / Jorhat",
-      status: "founding-slot",
-      summary:
-        "Reserved for an Upper Assam restaurant, cafe, homestay, or clinic ready to launch with 30% off.",
-      tags: ["30% Off", "Case Study", "In-Town Visit"],
-    },
-    {
-      id: "founding-slot-2",
-      title: "Founding Client Slot #2",
-      category: "30% Founding Offer Open",
-      location: "Sibsagar / Dibrugarh / Jorhat",
-      status: "founding-slot",
-      summary:
-        "Reserved for a local jeweller, handloom/textile store, sweet shop, or coaching centre.",
-      tags: ["30% Off", "WhatsApp + UPI", "Bilingual"],
-    },
-    {
-      id: "founding-slot-3",
-      title: "Founding Client Slot #3",
-      category: "30% Founding Offer Open",
-      location: "Sibsagar / Dibrugarh / Jorhat",
-      status: "founding-slot",
-      summary:
-        "Reserved for a local hardware/electronics shop or growing business needing a Site Rescue or fresh build.",
-      tags: ["30% Off", "Fixed Pricing", "Local Support"],
-    },
-  ] satisfies PortfolioItem[],
 } as const;

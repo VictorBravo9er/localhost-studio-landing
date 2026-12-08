@@ -1,16 +1,47 @@
 import {
   ArrowUpRight,
   Check,
+  Loader2,
   MapPin,
   MessageCircle,
   Sparkles,
   Store,
   Terminal,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import InboundIntakeForm from "@/components/InboundIntakeForm";
 import { SITE_CONFIG } from "@/config/site";
+import {
+  getPublishedPortfolioItems,
+  type PortfolioItemRecord,
+} from "@/lib/services/portfolio";
 
 export default function HomePage() {
+  const [portfolioItems, setPortfolioItems] = useState<PortfolioItemRecord[]>(
+    [],
+  );
+  const [loadingPortfolio, setLoadingPortfolio] = useState(true);
+  const [portfolioError, setPortfolioError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function loadPortfolio() {
+      setLoadingPortfolio(true);
+      const res = await getPublishedPortfolioItems();
+      if (!active) return;
+      if (res.success && res.data) {
+        setPortfolioItems(res.data);
+        setPortfolioError(null);
+      } else {
+        setPortfolioError(res.error ?? "Failed to load portfolio items.");
+      }
+      setLoadingPortfolio(false);
+    }
+    loadPortfolio();
+    return () => {
+      active = false;
+    };
+  }, []);
   const scrollToSection = (targetId: string) => {
     if (targetId === "#") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -396,54 +427,80 @@ export default function HomePage() {
               Portfolio &amp; Founding Slots
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
-              Our flagship build &amp; first 3 founding-client slots
+              Selected client work &amp; founding-client slots
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {SITE_CONFIG.portfolio.map((item) => (
-              <div
-                key={item.id}
-                className="flex flex-col justify-between overflow-hidden rounded-xl border border-(--border-line) bg-(--bg-card)"
-              >
-                <div className="p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs text-(--text-secondary) uppercase">
-                      {item.category}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] ${
-                        item.status === "live"
-                          ? "bg-emerald-500/15 text-emerald-700"
-                          : "bg-[#B8860B]/15 text-[#B8860B]"
-                      }`}
-                    >
-                      {item.status === "live" ? "Live" : "Open Slot"}
-                    </span>
-                  </div>
-                  <h4 className="mt-2 font-serif text-2xl font-bold text-(--text-primary)">
-                    {item.title}
-                  </h4>
-                  <p className="mt-0.5 font-mono text-xs text-(--text-secondary)">
-                    {item.location}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
-                    {item.summary}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded bg-(--bg-surface) px-2.5 py-1 font-mono text-[11px] text-(--text-primary)"
-                      >
-                        {tag}
+          {loadingPortfolio ? (
+            <div className="flex items-center justify-center rounded-xl border border-(--border-line) bg-(--bg-card) p-12 text-sm text-(--text-secondary)">
+              <Loader2 className="mr-2 size-4 animate-spin" />
+              Loading portfolio…
+            </div>
+          ) : portfolioError ? (
+            <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-6 text-sm text-red-700">
+              Unable to load portfolio items: {portfolioError}
+            </div>
+          ) : portfolioItems.length === 0 ? (
+            <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-8 text-center text-sm text-(--text-secondary)">
+              No published portfolio items yet.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {portfolioItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex flex-col justify-between overflow-hidden rounded-xl border border-(--border-line) bg-(--bg-card)"
+                >
+                  <div className="p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs text-(--text-secondary) uppercase">
+                        {item.category}
                       </span>
-                    ))}
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] ${
+                          item.status === "live"
+                            ? "bg-emerald-500/15 text-emerald-700"
+                            : "bg-[#B8860B]/15 text-[#B8860B]"
+                        }`}
+                      >
+                        {item.status === "live" ? "Live" : "Open Slot"}
+                      </span>
+                    </div>
+                    <h4 className="mt-2 font-serif text-2xl font-bold text-(--text-primary)">
+                      {item.title}
+                    </h4>
+                    <p className="mt-0.5 font-mono text-xs text-(--text-secondary)">
+                      {item.location}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
+                      {item.summary}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded bg-(--bg-surface) px-2.5 py-1 font-mono text-[11px] text-(--text-primary)"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    {item.live_url && (
+                      <a
+                        href={item.live_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-1 font-mono text-xs font-medium text-(--text-primary) underline-offset-4 hover:underline"
+                      >
+                        Visit live site
+                        <ArrowUpRight className="size-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

@@ -8,6 +8,7 @@ The authoritative migration files are tracked under [`supabase/migrations/`](../
 ```mermaid
 erDiagram
     clients ||--o{ inbound_inquiries : submits
+    inbound_inquiries ||--o| portfolio_items : promotes_to
     outbound_leads ||--o{ outbound_pitches : generates
     automation_audit_logs {
         uuid id PK
@@ -67,6 +68,22 @@ erDiagram
         text status
         timestamptz sent_at
         text error_message
+    }
+    portfolio_items {
+        uuid id PK
+        uuid inquiry_id FK
+        text slug
+        text title
+        text category
+        text location
+        text status
+        text summary
+        text[] tags
+        text live_url
+        integer sort_order
+        boolean is_published
+        timestamptz created_at
+        timestamptz updated_at
     }
 ```
 

@@ -11,8 +11,8 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 DO $$
 DECLARE
     -- Configure your admin user details below
-    _admin_email TEXT := 'admin@rvstudio.site';
-    _admin_password TEXT := 'rvstudio_admin_change_me_2026!';
+    _admin_email TEXT := 'admin@localhoststudio.app';
+    _admin_password TEXT := 'localhost_admin_change_me_2026!';
     _admin_id UUID := 'a0000000-0000-0000-0000-000000000001'::uuid;
     _encrypted_pw TEXT;
 BEGIN
@@ -42,7 +42,7 @@ BEGIN
             _encrypted_pw,
             now(),
             '{"provider": "email", "providers": ["email"], "role": "admin_user"}'::jsonb,
-            '{"name": "R&V Admin"}'::jsonb,
+            '{"name": "LocalHost Admin"}'::jsonb,
             now(),
             now(),
             encode(gen_random_bytes(32), 'hex')
