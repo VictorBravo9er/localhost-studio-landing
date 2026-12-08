@@ -5,6 +5,7 @@ This file indexes all architectural specifications, technical proposals, and imp
 ---
 
 ## Plan Status Legend
+
 - 🟡 **DRAFT**: Under discussion or pending review.
 - 🟢 **APPROVED**: Ready for active development.
 - 🔵 **IN PROGRESS**: Currently being implemented.
@@ -15,9 +16,9 @@ This file indexes all architectural specifications, technical proposals, and imp
 
 ## Plans Index
 
-| ID | Title | Owner(s) | Status | Created | Last Updated | Plan File |
-| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| **PLAN-001** | Portfolio Website & Autonomous Client Readout Channel (SDK-Based) | RickSnap, VictorBravo9er | 🔵 IN PROGRESS | 2026-10-17 | 2026-10-17 | [PLAN-001](./PLAN-001-portfolio-and-client-readout-pipeline.md) |
-| **PLAN-002** | Dev Scaffolding & Docker/DB Management Harness (Didactiq-Pattern) | VictorBravo9er | 🟣 COMPLETED | 2026-11-04 | 2026-11-04 | [PLAN-002](./PLAN-002-dev-scaffolding-and-db-harness.md) |
-| **PLAN-003** | LocalHost Studio Rebrand & Playbook Alignment | RickSnap, VictorBravo9er | 🟣 COMPLETED | 2026-12-08 | 2026-12-08 | [PLAN-003](./PLAN-003-localhost-studio-rebrand-and-playbook-alignment.md) |
-| **PLAN-004** | Vertical Right-Border Desktop Nav, Mobile Nav Under Logo & Fast Smooth Scroll | VictorBravo9er | 🟣 COMPLETED | 2026-12-08 | 2026-12-08 | [PLAN-004](./2026-12-08_vertical-nav-fast-scroll.md) |
+| ID           | Title                                                                         | Owner(s)                 |     Status     |  Created   | Last Updated | Plan File                                                                 |
+| :----------- | :---------------------------------------------------------------------------- | :----------------------- | :------------: | :--------: | :----------: | :------------------------------------------------------------------------ |
+| **PLAN-001** | Portfolio Website & Autonomous Client Readout Channel (SDK-Based)             | RickSnap, VictorBravo9er | 🔵 IN PROGRESS | 2026-10-17 |  2026-10-17  | [PLAN-001](./PLAN-001-portfolio-and-client-readout-pipeline.md)           |
+| **PLAN-002** | Dev Scaffolding & Docker/DB Management Harness (Didactiq-Pattern)             | VictorBravo9er           |  🟣 COMPLETED  | 2026-11-04 |  2026-11-04  | [PLAN-002](./PLAN-002-dev-scaffolding-and-db-harness.md)                  |
+| **PLAN-003** | LocalHost Studio Rebrand & Playbook Alignment                                 | RickSnap, VictorBravo9er |  🟣 COMPLETED  | 2026-12-08 |  2026-12-08  | [PLAN-003](./PLAN-003-localhost-studio-rebrand-and-playbook-alignment.md) |
+| **PLAN-004** | Vertical Right-Border Desktop Nav, Mobile Nav Under Logo & Fast Smooth Scroll | VictorBravo9er           |  🟣 COMPLETED  | 2026-12-08 |  2026-12-08  | [PLAN-004](./2026-12-08_vertical-nav-fast-scroll.md)                      |

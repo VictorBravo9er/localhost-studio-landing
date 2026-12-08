@@ -1,7 +1,9 @@
-import crypto from "crypto";
+import crypto from "node:crypto";
 
 // 1. Generate Elliptic Curve P-256 (ES256) Key Pair
-const { privateKey } = crypto.generateKeyPairSync("ec", { namedCurve: "P-256" });
+const { privateKey } = crypto.generateKeyPairSync("ec", {
+  namedCurve: "P-256",
+});
 const jwkPrivate = privateKey.export({ format: "jwk" });
 
 const kid = crypto.randomUUID();
@@ -46,10 +48,12 @@ function signES256(payload) {
   const b64Header = Buffer.from(JSON.stringify(header)).toString("base64url");
   const b64Payload = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const data = `${b64Header}.${b64Payload}`;
-  const sig = crypto.sign("SHA256", Buffer.from(data), {
-    key: privateKey,
-    dsaEncoding: "ieee-p1363",
-  }).toString("base64url");
+  const sig = crypto
+    .sign("SHA256", Buffer.from(data), {
+      key: privateKey,
+      dsaEncoding: "ieee-p1363",
+    })
+    .toString("base64url");
   return `${data}.${sig}`;
 }
 
@@ -57,7 +61,12 @@ const iat = Math.floor(Date.now() / 1000);
 const exp = iat + 10 * 365 * 24 * 3600; // 10 years validity
 
 const anonJwt = signES256({ role: "anon", iss: "supabase", iat, exp });
-const serviceJwt = signES256({ role: "service_role", iss: "supabase", iat, exp });
+const serviceJwt = signES256({
+  role: "service_role",
+  iss: "supabase",
+  iat,
+  exp,
+});
 
 const PROJECT_REF = "supabase-self-hosted";
 function generateOpaqueKey(prefix) {
@@ -65,7 +74,7 @@ function generateOpaqueKey(prefix) {
   const intermediate = prefix + random;
   const checksum = crypto
     .createHash("sha256")
-    .update(PROJECT_REF + "|" + intermediate)
+    .update(`${PROJECT_REF}|${intermediate}`)
     .digest("base64url")
     .slice(0, 8);
   return `${intermediate}_${checksum}`;

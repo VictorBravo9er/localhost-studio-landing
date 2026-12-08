@@ -2,41 +2,45 @@
 
 :root {
   /* Warm Parchment Light Mode */
-  --bg-canvas: #F2E7CB;
-  --bg-surface: #E8DCC0;
-  --bg-card: #FAF6ED;
-  --border-line: #9C9583;
-  --border-subtle: #C9C0A9;
-  --text-primary: #4F4B42;
+  --bg-canvas: #f2e7cb;
+  --bg-surface: #e8dcc0;
+  --bg-card: #faf6ed;
+  --border-line: #9c9583;
+  --border-subtle: #c9c0a9;
+  --text-primary: #4f4b42;
   --text-secondary: #787265;
-  --text-muted: #9C9583;
-  --accent-gold: #B8860B;
-  --accent-hover: #3E3B34;
+  --text-muted: #9c9583;
+  --accent-gold: #b8860b;
+  --accent-hover: #3e3b34;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     /* Obsidian Taupe Dark Mode */
-    --bg-canvas: #1A1917;
-    --bg-surface: #22201D;
+    --bg-canvas: #1a1917;
+    --bg-surface: #22201d;
     --bg-card: #282622;
-    --border-line: #4F4B42;
+    --border-line: #4f4b42;
     --border-subtle: #383530;
-    --text-primary: #F2E7CB;
-    --text-secondary: #C9C0A9;
-    --text-muted: #9C9583;
-    --accent-gold: #D4AF37;
-    --accent-hover: #F2E7CB;
+    --text-primary: #f2e7cb;
+    --text-secondary: #c9c0a9;
+    --text-muted: #9c9583;
+    --accent-gold: #d4af37;
+    --accent-hover: #f2e7cb;
   }
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
   margin: 0;
   padding: 0;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .font-serif {
@@ -44,10 +48,10 @@ body {
 }
 
 .font-mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
 }
 
 ::selection {
-  background-color: #9C9583;
-  color: #FAF6ED;
+  background-color: #9c9583;
+  color: #faf6ed;
 }

@@ -2,7 +2,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 export const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
 };
 
 const RV_DEV_EMAILS = [
@@ -10,7 +11,8 @@ const RV_DEV_EMAILS = [
   "victorbravo9er@rvstudio.site",
   "contact@rvstudio.site",
 ];
-const RV_SENDER_EMAIL = Deno.env.get("RV_SENDER_EMAIL") || "onboarding@resend.dev";
+const RV_SENDER_EMAIL =
+  Deno.env.get("RV_SENDER_EMAIL") || "onboarding@resend.dev";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
@@ -34,8 +36,14 @@ Deno.serve(async (req: Request) => {
 
     if (!name || !email || !company_name || !scope_details) {
       return new Response(
-        JSON.stringify({ success: false, error: "Missing required inquiry fields" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        JSON.stringify({
+          success: false,
+          error: "Missing required inquiry fields",
+        }),
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -72,7 +80,9 @@ Deno.serve(async (req: Request) => {
         .single();
 
       if (clientInsertErr || !newClient) {
-        throw new Error(clientInsertErr?.message || "Failed to persist client record");
+        throw new Error(
+          clientInsertErr?.message || "Failed to persist client record",
+        );
       }
       clientId = newClient.id;
     }
@@ -93,7 +103,9 @@ Deno.serve(async (req: Request) => {
       .single();
 
     if (inquiryErr || !inquiryData) {
-      throw new Error(inquiryErr?.message || "Failed to persist inquiry record");
+      throw new Error(
+        inquiryErr?.message || "Failed to persist inquiry record",
+      );
     }
 
     const inquiryId = inquiryData.id;
@@ -150,22 +162,35 @@ Deno.serve(async (req: Request) => {
         console.warn("Resend email dispatch warning:", mailErr);
       }
     } else {
-      console.log(`[SIMULATED EMAIL] Inbound alert received for ${company_name} (${email})`);
+      console.log(
+        `[SIMULATED EMAIL] Inbound alert received for ${company_name} (${email})`,
+      );
     }
 
     return new Response(
       JSON.stringify({
         success: true,
         inquiryId,
-        message: "Inquiry received. Our engineering team will review and reply within 24 hours.",
+        message:
+          "Inquiry received. Our engineering team will review and reply within 24 hours.",
       }),
-      { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Inbound intake error:", error);
     return new Response(
-      JSON.stringify({ success: false, error: error.message || "Failed to process inquiry" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      JSON.stringify({
+        success: false,
+        error:
+          error instanceof Error ? error.message : "Failed to process inquiry",
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
   }
 });

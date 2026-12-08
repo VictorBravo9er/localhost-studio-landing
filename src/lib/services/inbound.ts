@@ -1,21 +1,32 @@
 import { supabase } from "@/lib/supabase/client";
-import { InboundIntakeSchema, InboundIntakeInput, DevReplySchema, DevReplyInput } from "@/lib/validations/schemas";
+import {
+  type DevReplyInput,
+  DevReplySchema,
+  type InboundIntakeInput,
+  InboundIntakeSchema,
+} from "@/lib/validations/schemas";
 
 export async function submitInboundIntakeAction(formData: InboundIntakeInput) {
   try {
     const validated = InboundIntakeSchema.parse(formData);
 
     // Try invoking Supabase Edge Function first
-    const { data: fnData, error: fnError } = await supabase.functions.invoke("inbound-intake", {
-      body: validated,
-    });
+    const { data: fnData, error: fnError } = await supabase.functions.invoke(
+      "inbound-intake",
+      {
+        body: validated,
+      },
+    );
 
     if (!fnError && fnData?.success) {
       return fnData;
     }
 
     // Direct database fallback if Edge Function is offline or encounters error
-    console.warn("Edge function unreachable or returned error, falling back to direct database insert:", fnError);
+    console.warn(
+      "Edge function unreachable or returned error, falling back to direct database insert:",
+      fnError,
+    );
 
     let clientId: string | null = null;
     const { data: existingClient } = await supabase
@@ -40,7 +51,9 @@ export async function submitInboundIntakeAction(formData: InboundIntakeInput) {
         .single();
 
       if (clientInsertErr || !newClient) {
-        throw new Error(clientInsertErr?.message || "Failed to persist client record");
+        throw new Error(
+          clientInsertErr?.message || "Failed to persist client record",
+        );
       }
       clientId = newClient.id;
     }
@@ -60,7 +73,9 @@ export async function submitInboundIntakeAction(formData: InboundIntakeInput) {
       .single();
 
     if (inquiryErr || !inquiryData) {
-      throw new Error(inquiryErr?.message || "Failed to persist inquiry record");
+      throw new Error(
+        inquiryErr?.message || "Failed to persist inquiry record",
+      );
     }
 
     await supabase.from("automation_audit_logs").insert({
@@ -68,17 +83,25 @@ export async function submitInboundIntakeAction(formData: InboundIntakeInput) {
       reference_id: inquiryData.id,
       step: "intake_submission_direct",
       status: "success",
-      response_payload: { client_email: validated.email, company: validated.company_name },
+      response_payload: {
+        client_email: validated.email,
+        company: validated.company_name,
+      },
     });
 
     return {
       success: true,
       inquiryId: inquiryData.id,
-      message: "Inquiry received. Our engineering team will review and reply within 24 hours.",
+      message:
+        "Inquiry received. Our engineering team will review and reply within 24 hours.",
     };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("submitInboundIntakeAction error:", error);
-    return { success: false, error: error.message || "Failed to process inquiry" };
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Failed to process inquiry",
+    };
   }
 }
 
@@ -87,15 +110,21 @@ export async function sendDevReplyAction(payload: DevReplyInput) {
     const validated = DevReplySchema.parse(payload);
 
     // Try invoking Edge Function for Resend dispatch
-    const { data: fnData, error: fnError } = await supabase.functions.invoke("send-dev-reply", {
-      body: validated,
-    });
+    const { data: fnData, error: fnError } = await supabase.functions.invoke(
+      "send-dev-reply",
+      {
+        body: validated,
+      },
+    );
 
     if (!fnError && fnData?.success) {
       return fnData;
     }
 
-    console.warn("send-dev-reply function warning, falling back to direct update:", fnError);
+    console.warn(
+      "send-dev-reply function warning, falling back to direct update:",
+      fnError,
+    );
 
     // Direct database update fallback
     await supabase
@@ -109,9 +138,12 @@ export async function sendDevReplyAction(payload: DevReplyInput) {
       .eq("id", validated.inquiry_id);
 
     return { success: true, message: "Reply logged successfully in database." };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("sendDevReplyAction error:", err);
-    return { success: false, error: err.message || "Failed to dispatch reply" };
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to dispatch reply",
+    };
   }
 }
 
@@ -128,8 +160,12 @@ export async function getInboundInquiriesAction() {
     }
 
     return { success: true, data: data || [] };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Get inbound inquiries error:", err);
-    return { success: false, error: err.message || "Failed to query inquiries", data: [] };
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to query inquiries",
+      data: [],
+    };
   }
 }

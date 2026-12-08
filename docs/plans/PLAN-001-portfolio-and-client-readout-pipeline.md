@@ -3,6 +3,7 @@
 A modern, high-performance agency portfolio website and client outreach engine for **R&V Studio** (RickSnap & VictorBravo9er), specializing in full-stack web engineering, UI/UX redesigns, and scalable web application modernizations for local businesses.
 
 The platform consists of two primary operational workflows:
+
 1. **Scene 1 (Inbound Intake & Human-in-the-Loop Review)**: Client submits website form $\rightarrow$ persists to DB $\rightarrow$ notifies developers (RickSnap & VictorBravo9er) $\rightarrow$ developers review submission $\rightarrow$ developers reply with a tailored proposal/readout email back to client.
 2. **Scene 2 (Outbound Cold Outreach & Agentic LLM Pitch Engine)**: Structured manual CSV data ingestion containing client metadata (business type, website status, location, contact, owners, etc.) $\rightarrow$ persists to DB $\rightarrow$ Agentic LLM pipeline composes custom tailored pitch emails/messages proposing website creation, modernization, or ongoing upkeep $\rightarrow$ Human approval or auto-dispatch mechanism.
 
@@ -11,16 +12,18 @@ The platform consists of two primary operational workflows:
 ## 1. Project Overview & Team Roles
 
 ### 1.1 Team Composition & Roles
+
 - **RickSnap**: Full-Stack Developer (Frontend + Backend)
   - Focus: Interactive client experiences, UI design systems, frontend state/performance, API consumption, edge/serverless endpoints.
 - **VictorBravo9er**: Primary Backend Engineer
   - Focus: Data modeling, relational schemas (PostgreSQL / Supabase), pipeline integrations, SDK event dispatching, LLM agent integration, uptime/reliability, infrastructure.
 
 ### 1.2 Brand Identity & Design System
+
 - **Brand Name**: **R&V Studio**
 - **Domain Candidates**: `rvstudio.site` / `rvstudio.net`
 - **Value Proposition One-Liner**:
-  > *"We build, modernize, and maintain high-performing websites and software for local businesses."*
+  > _"We build, modernize, and maintain high-performing websites and software for local businesses."_
 - **Visual Aesthetic**: Organic, architectural warm stone & taupe aesthetic with full complimentary dark mode.
 - **Color Palette Specification**:
   - **Light Mode (Warm Parchment / Stone)**:
@@ -38,6 +41,7 @@ The platform consists of two primary operational workflows:
 - **Contact & Email Config**: Managed dynamically via environment variables (`.env.local`).
 
 ### 1.3 Target Market & Value Proposition
+
 - **Audience**: Local businesses (restaurants, boutiques, medical practices, logistics/trade services, regional franchises) needing modern digital infrastructure or lacking an effective web presence.
 - **Core Offerings**:
   1. **New Web App Development**: End-to-end custom systems (ordering platforms, booking engines, client dashboards).
@@ -76,6 +80,7 @@ flowchart TD
 ## 3. Detailed Workflow Specifications
 
 ### 3.1 Scene 1: Inbound Client Intake & Dev Review Workflow
+
 1. **Intake Submission**: Client completes intake form on the portfolio website specifying requirements, timeline, and company info.
 2. **Data Storage**: Inbound payload is validated via Zod and saved to Supabase (`clients`, `inbound_inquiries`).
 3. **Developer Notification**: System triggers a notification via Resend SDK to RickSnap and VictorBravo9er with:
@@ -86,6 +91,7 @@ flowchart TD
 5. **Client Response**: Developer triggers or sends a customized response email directly back to the client via Resend, confirming receipt and providing technical recommendations / scheduling next steps.
 
 ### 3.2 Scene 2: Outbound CSV Ingestion & Agentic LLM Pitch Engine
+
 1. **Manual Data Collection & CSV Input**: Leads are manually collected and structured into a standard CSV format with fields:
    - `company_name`: Business name
    - `owner_name`: Owner / decision-maker name(s)
@@ -192,15 +198,15 @@ CREATE TABLE automation_audit_logs (
 
 ## 5. Technology Stack & Tools
 
-| Component | Technology | Role |
-| :--- | :--- | :--- |
-| **Web Framework** | Vite (React 19, React Router v7, TypeScript) | Portfolio SPA, client intake form, admin/review UI, and direct Supabase queries. |
-| **Serverless Edge Layer** | Supabase Edge Functions (Deno) | Backend operations with secret keys (`inbound-intake`, `send-dev-reply`, `generate-pitch`, `dispatch-pitch`). |
-| **Styling** | Tailwind CSS v4 (`@tailwindcss/vite`) | Warm stone & obsidian taupe design tokens, responsive UI styling. |
-| **Database** | Supabase (PostgreSQL) | Persistence for inbound inquiries, outbound CSV leads, audit logs, and pitch drafts via Envoy gateway. |
-| **Email Delivery** | Resend API (`resend`) | Developer alerts, inbound review replies to clients, outbound cold pitch emails via Edge Functions. |
-| **Outbound CSV Ingestion** | PapaParse + Zod | Client-side parsing and validation of structured manual lead CSVs into Supabase. |
-| **Agentic LLM Service** | Google Gemini 2.5 Flash API | Context-aware pitch generation executed via Supabase Edge Function with deterministic fallback. |
+| Component                  | Technology                                   | Role                                                                                                          |
+| :------------------------- | :------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
+| **Web Framework**          | Vite (React 19, React Router v7, TypeScript) | Portfolio SPA, client intake form, admin/review UI, and direct Supabase queries.                              |
+| **Serverless Edge Layer**  | Supabase Edge Functions (Deno)               | Backend operations with secret keys (`inbound-intake`, `send-dev-reply`, `generate-pitch`, `dispatch-pitch`). |
+| **Styling**                | Tailwind CSS v4 (`@tailwindcss/vite`)        | Warm stone & obsidian taupe design tokens, responsive UI styling.                                             |
+| **Database**               | Supabase (PostgreSQL)                        | Persistence for inbound inquiries, outbound CSV leads, audit logs, and pitch drafts via Envoy gateway.        |
+| **Email Delivery**         | Resend API (`resend`)                        | Developer alerts, inbound review replies to clients, outbound cold pitch emails via Edge Functions.           |
+| **Outbound CSV Ingestion** | PapaParse + Zod                              | Client-side parsing and validation of structured manual lead CSVs into Supabase.                              |
+| **Agentic LLM Service**    | Google Gemini 2.5 Flash API                  | Context-aware pitch generation executed via Supabase Edge Function with deterministic fallback.               |
 
 ---
 
@@ -215,19 +221,23 @@ flowchart LR
 ```
 
 ### Phase 1: Database Setup & Scene 1 Intake (VictorBravo9er & RickSnap)
+
 - Set up Supabase tables (`clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `automation_audit_logs`).
 - Build responsive multi-step intake form on the portfolio website using React Hook Form + Zod.
 - Implement server action to insert client inquiry and trigger developer notification via Resend SDK.
 
 ### Phase 2: Scene 1 Dev Review & Reply Mechanism
+
 - Set up notification template for devs with summary and inquiry metadata.
 - Implement developer review and email reply action (can be an authenticated `/admin/inquiries` page or a quick-reply endpoint with token verification) sending direct response to the client.
 
 ### Phase 3: Scene 2 CSV Ingestion Pipeline
+
 - Define standard CSV schema (`company_name`, `owner_name`, `contact_email`, `contact_phone`, `has_website`, `current_website_url`, `business_type`, `location`, `notes_and_pain_points`).
 - Build CSV importer script / admin upload endpoint to parse and validate CSV rows into `outbound_leads`.
 
 ### Phase 4: Scene 2 Agentic LLM Pitch Generator
+
 - Implement prompt engineering logic tailored to conditions:
   - If `has_website == false`: Pitch custom, fast website creation to capture local customers.
   - If `has_website == true`: Pitch redesign, speed optimization, mobile responsiveness, and ongoing maintenance/upkeep.
@@ -235,6 +245,7 @@ flowchart LR
 - Provide dev approval and dispatch mechanism using Resend SDK.
 
 ### Phase 5: Verification & Launch
+
 - Test Scene 1: Submit sample inbound client form $\rightarrow$ check Supabase $\rightarrow$ check dev alert $\rightarrow$ reply $\rightarrow$ verify client receives email.
 - Test Scene 2: Load sample CSV $\rightarrow$ run LLM agent $\rightarrow$ inspect generated pitches $\rightarrow$ verify conditional accuracy $\rightarrow$ test dispatch.
 

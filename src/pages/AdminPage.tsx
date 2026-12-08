@@ -1,25 +1,25 @@
-import React, { useState, useEffect } from "react";
 import {
-  parseAndIngestCsvAction,
-  generatePitchForLeadAction,
-  dispatchOutboundPitchAction,
-  getOutboundLeadsAction,
-} from "@/lib/services/outbound";
+  CheckCircle,
+  Inbox,
+  Loader2,
+  Mail,
+  RefreshCw,
+  Send,
+  Sparkles,
+  Upload,
+} from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
-  sendDevReplyAction,
   getInboundInquiriesAction,
+  sendDevReplyAction,
 } from "@/lib/services/inbound";
 import {
-  Upload,
-  Sparkles,
-  Send,
-  CheckCircle,
-  RefreshCw,
-  Mail,
-  Loader2,
-  Inbox,
-} from "lucide-react";
-import { Link } from "react-router-dom";
+  dispatchOutboundPitchAction,
+  generatePitchForLeadAction,
+  getOutboundLeadsAction,
+  parseAndIngestCsvAction,
+} from "@/lib/services/outbound";
 
 interface InquiryRecord {
   id: string;
@@ -85,39 +85,43 @@ export default function AdminPage() {
   const [loadingLeads, setLoadingLeads] = useState(true);
   const [ingesting, setIngesting] = useState(false);
   const [generatingLeadId, setGeneratingLeadId] = useState<string | null>(null);
-  const [dispatchingPitchId, setDispatchingPitchId] = useState<string | null>(null);
+  const [dispatchingPitchId, setDispatchingPitchId] = useState<string | null>(
+    null,
+  );
   const [scene2Notice, setScene2Notice] = useState("");
 
-  const fetchInquiries = async () => {
+  const fetchInquiries = useCallback(async () => {
     setLoadingInquiries(true);
     const res = await getInboundInquiriesAction();
     if (res.success && res.data) {
       setInquiries(res.data as InquiryRecord[]);
     }
     setLoadingInquiries(false);
-  };
+  }, []);
 
-  const fetchLeads = async () => {
+  const fetchLeads = useCallback(async () => {
     setLoadingLeads(true);
     const res = await getOutboundLeadsAction();
     if (res.success && res.data) {
       setLeads(res.data as OutboundLeadRecord[]);
     }
     setLoadingLeads(false);
-  };
+  }, []);
 
   useEffect(() => {
     fetchInquiries();
     fetchLeads();
-  }, []);
+  }, [fetchLeads, fetchInquiries]);
 
   const handleOpenReplyModal = (inq: InquiryRecord) => {
     const clientName = inq.client?.name || "Client";
     const company = inq.client?.company_name || "your business";
     setReplyInquiryId(inq.id);
-    setReplySubject(`LocalHost Studio Technical Proposal: ${company} Web Project`);
+    setReplySubject(
+      `LocalHost Studio Technical Proposal: ${company} Web Project`,
+    );
     setReplyBody(
-      `Hi ${clientName},\n\nThank you for reaching out to LocalHost Studio. RickSnap and VictorBravo9er have reviewed your requirements for ${company}.\n\nBased on your project scope, we recommend an optimized Vite & React architecture with clean mobile responsiveness and streamlined client capture.\n\nWe would be glad to share an interactive architecture diagram and proposal roadmap with you. Are you available for a brief 15-minute call this week?\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`
+      `Hi ${clientName},\n\nThank you for reaching out to LocalHost Studio. RickSnap and VictorBravo9er have reviewed your requirements for ${company}.\n\nBased on your project scope, we recommend an optimized Vite & React architecture with clean mobile responsiveness and streamlined client capture.\n\nWe would be glad to share an interactive architecture diagram and proposal roadmap with you. Are you available for a brief 15-minute call this week?\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`,
     );
   };
 
@@ -155,7 +159,9 @@ export default function AdminPage() {
     setIngesting(false);
 
     if (res.success) {
-      setScene2Notice(`Successfully parsed and stored ${res.insertedCount} leads into outbound_leads!`);
+      setScene2Notice(
+        `Successfully parsed and stored ${res.insertedCount} leads into outbound_leads!`,
+      );
       setCsvText(SAMPLE_CSV_TEMPLATE);
       await fetchLeads();
     } else {
@@ -196,17 +202,21 @@ export default function AdminPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between pb-8 border-b border-[var(--border-subtle)] gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <span className="font-serif text-2xl font-bold text-[var(--text-primary)]">R&amp;V Studio</span>
+              <span className="font-serif text-2xl font-bold text-[var(--text-primary)]">
+                R&amp;V Studio
+              </span>
               <span className="rounded-full bg-[var(--bg-surface)] px-3 py-0.5 text-xs font-mono font-medium text-[var(--text-secondary)] border border-[var(--border-line)]">
                 Admin Control Room
               </span>
             </div>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              Scene 1 Inbound Review &bull; Scene 2 Agentic Outbound LLM Pitch Engine
+              Scene 1 Inbound Review &bull; Scene 2 Agentic Outbound LLM Pitch
+              Engine
             </p>
           </div>
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => {
                 fetchInquiries();
                 fetchLeads();
@@ -227,6 +237,7 @@ export default function AdminPage() {
         {/* Tab Selector */}
         <div className="mt-8 flex gap-4 border-b border-[var(--border-subtle)] pb-4">
           <button
+            type="button"
             onClick={() => setActiveTab("scene1")}
             className={`flex items-center gap-2 pb-2 text-sm font-semibold transition-colors ${
               activeTab === "scene1"
@@ -234,12 +245,14 @@ export default function AdminPage() {
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
-            <Mail className="h-4 w-4" /> Scene 1: Inbound Intake &amp; Dev Review
+            <Mail className="h-4 w-4" /> Scene 1: Inbound Intake &amp; Dev
+            Review
             <span className="ml-1 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-mono">
               {inquiries.length}
             </span>
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab("scene2")}
             className={`flex items-center gap-2 pb-2 text-sm font-semibold transition-colors ${
               activeTab === "scene2"
@@ -247,7 +260,8 @@ export default function AdminPage() {
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
-            <Sparkles className="h-4 w-4" /> Scene 2: Outbound CSV &amp; Agentic LLM Pitch Engine
+            <Sparkles className="h-4 w-4" /> Scene 2: Outbound CSV &amp; Agentic
+            LLM Pitch Engine
             <span className="ml-1 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-mono">
               {leads.length}
             </span>
@@ -270,12 +284,14 @@ export default function AdminPage() {
 
               {loadingInquiries ? (
                 <div className="py-12 text-center text-xs text-[var(--text-secondary)] flex items-center justify-center gap-2">
-                  <Loader2 className="h-4 w-4 animate-spin" /> Loading inquiries from Supabase...
+                  <Loader2 className="h-4 w-4 animate-spin" /> Loading inquiries
+                  from Supabase...
                 </div>
               ) : inquiries.length === 0 ? (
                 <div className="text-center py-12 border border-dashed border-[var(--border-line)] rounded-lg text-xs text-[var(--text-secondary)]">
                   <Inbox className="mx-auto h-8 w-8 mb-2 opacity-50" />
-                  No inbound inquiries in the database yet. Fill out the project intake form on the portfolio page to test!
+                  No inbound inquiries in the database yet. Fill out the project
+                  intake form on the portfolio page to test!
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -290,7 +306,8 @@ export default function AdminPage() {
                             {inq.client?.company_name || "Unknown Company"}
                           </span>
                           <span className="ml-3 text-xs text-[var(--text-secondary)] font-mono">
-                            {inq.client?.name} &bull; {inq.client?.email} {inq.client?.phone ? `(${inq.client.phone})` : ""}
+                            {inq.client?.name} &bull; {inq.client?.email}{" "}
+                            {inq.client?.phone ? `(${inq.client.phone})` : ""}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
@@ -310,10 +327,22 @@ export default function AdminPage() {
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[var(--text-secondary)] font-mono">
-                        <div><strong>Category:</strong> {inq.business_type}</div>
-                        <div><strong>Project Type:</strong> {inq.project_type}</div>
-                        {inq.target_timeline ? <div><strong>Timeline:</strong> {inq.target_timeline}</div> : null}
-                        {inq.client?.website ? <div><strong>Website:</strong> {inq.client.website}</div> : null}
+                        <div>
+                          <strong>Category:</strong> {inq.business_type}
+                        </div>
+                        <div>
+                          <strong>Project Type:</strong> {inq.project_type}
+                        </div>
+                        {inq.target_timeline ? (
+                          <div>
+                            <strong>Timeline:</strong> {inq.target_timeline}
+                          </div>
+                        ) : null}
+                        {inq.client?.website ? (
+                          <div>
+                            <strong>Website:</strong> {inq.client.website}
+                          </div>
+                        ) : null}
                       </div>
 
                       <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
@@ -323,14 +352,17 @@ export default function AdminPage() {
                       <div className="pt-2">
                         {inq.status === "replied" ? (
                           <div className="inline-flex items-center gap-1.5 text-xs text-green-700 font-semibold">
-                            <CheckCircle className="h-4 w-4" /> Proposal dispatched by Dev Team
+                            <CheckCircle className="h-4 w-4" /> Proposal
+                            dispatched by Dev Team
                           </div>
                         ) : (
                           <button
+                            type="button"
                             onClick={() => handleOpenReplyModal(inq)}
                             className="inline-flex items-center gap-2 rounded-md bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity"
                           >
-                            Review &amp; Compose Reply Proposal <Send className="h-3.5 w-3.5" />
+                            Review &amp; Compose Reply Proposal{" "}
+                            <Send className="h-3.5 w-3.5" />
                           </button>
                         )}
                       </div>
@@ -349,6 +381,7 @@ export default function AdminPage() {
                       Review &amp; Compose Tailored Proposal Email
                     </h4>
                     <button
+                      type="button"
                       onClick={() => setReplyInquiryId(null)}
                       className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     >
@@ -357,10 +390,14 @@ export default function AdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                    <label
+                      htmlFor="admin-reply-subject"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                    >
                       Subject Line
                     </label>
                     <input
+                      id="admin-reply-subject"
                       type="text"
                       value={replySubject}
                       onChange={(e) => setReplySubject(e.target.value)}
@@ -369,10 +406,14 @@ export default function AdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                    <label
+                      htmlFor="admin-reply-body"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                    >
                       Email Body Proposal
                     </label>
                     <textarea
+                      id="admin-reply-body"
                       rows={8}
                       value={replyBody}
                       onChange={(e) => setReplyBody(e.target.value)}
@@ -382,15 +423,19 @@ export default function AdminPage() {
 
                   <div className="flex justify-end gap-3 pt-3 border-t border-[var(--border-subtle)]">
                     <button
+                      type="button"
                       onClick={() => setReplyInquiryId(null)}
                       className="rounded-md border border-[var(--border-line)] px-4 py-2 text-xs font-semibold uppercase text-[var(--text-secondary)]"
                     >
                       Discard
                     </button>
                     <button
+                      type="button"
                       disabled={replying}
                       onClick={() => {
-                        const inq = inquiries.find((i) => i.id === replyInquiryId);
+                        const inq = inquiries.find(
+                          (i) => i.id === replyInquiryId,
+                        );
                         if (inq) handleSendDevReply(inq);
                       }}
                       className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity disabled:opacity-50"
@@ -421,10 +466,14 @@ export default function AdminPage() {
                     1. Structured Lead CSV Ingestion
                   </h3>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    Paste local prospect CSV rows containing headers: <code>company_name,owner_name,contact_email,contact_phone,has_website,current_website_url,business_type,location,notes_and_pain_points</code>
+                    Paste local prospect CSV rows containing headers:{" "}
+                    <code>
+                      company_name,owner_name,contact_email,contact_phone,has_website,current_website_url,business_type,location,notes_and_pain_points
+                    </code>
                   </p>
                 </div>
                 <button
+                  type="button"
                   disabled={ingesting}
                   onClick={handleCsvIngest}
                   className="inline-flex items-center gap-2 rounded-md bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity disabled:opacity-50"
@@ -446,24 +495,32 @@ export default function AdminPage() {
             {/* Leads Queue & LLM Pitch Generator */}
             <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 shadow-sm">
               <h3 className="font-serif text-lg font-bold text-[var(--text-primary)] mb-2">
-                2. Outbound Leads &amp; Agentic LLM Pitch Engine ({leads.length})
+                2. Outbound Leads &amp; Agentic LLM Pitch Engine ({leads.length}
+                )
               </h3>
               <p className="text-xs text-[var(--text-secondary)] mb-6">
-                All records query live from the Supabase <code>outbound_leads</code> and <code>outbound_pitches</code> tables.
+                All records query live from the Supabase{" "}
+                <code>outbound_leads</code> and <code>outbound_pitches</code>{" "}
+                tables.
               </p>
 
               {loadingLeads ? (
                 <div className="py-12 text-center text-xs text-[var(--text-secondary)] flex items-center justify-center gap-2">
-                  <Loader2 className="h-4 w-4 animate-spin" /> Loading leads from Supabase...
+                  <Loader2 className="h-4 w-4 animate-spin" /> Loading leads
+                  from Supabase...
                 </div>
               ) : leads.length === 0 ? (
                 <div className="text-center py-8 text-xs text-[var(--text-secondary)] border border-dashed border-[var(--border-line)] rounded-lg">
-                  No leads in the database yet. Paste CSV rows above to ingest your first campaign!
+                  No leads in the database yet. Paste CSV rows above to ingest
+                  your first campaign!
                 </div>
               ) : (
                 <div className="space-y-6">
                   {leads.map((lead) => {
-                    const latestPitch = lead.pitches && lead.pitches.length > 0 ? lead.pitches[0] : null;
+                    const latestPitch =
+                      lead.pitches && lead.pitches.length > 0
+                        ? lead.pitches[0]
+                        : null;
 
                     return (
                       <div
@@ -476,13 +533,18 @@ export default function AdminPage() {
                               {lead.company_name}
                             </span>
                             <span className="ml-3 text-xs text-[var(--text-secondary)] font-mono">
-                              {lead.owner_name ? `${lead.owner_name} &bull; ` : ""}{lead.location} &bull; {lead.business_type}
+                              {lead.owner_name
+                                ? `${lead.owner_name} &bull; `
+                                : ""}
+                              {lead.location} &bull; {lead.business_type}
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
                             <span
                               className={`rounded px-2.5 py-0.5 text-[11px] font-mono font-bold ${
-                                lead.has_website ? "bg-blue-100 text-blue-800" : "bg-purple-100 text-purple-800"
+                                lead.has_website
+                                  ? "bg-blue-100 text-blue-800"
+                                  : "bg-purple-100 text-purple-800"
                               }`}
                             >
                               {lead.has_website ? "HAS WEBSITE" : "NO WEBSITE"}
@@ -494,7 +556,8 @@ export default function AdminPage() {
                         </div>
 
                         <div className="text-xs text-[var(--text-secondary)]">
-                          <strong>Observed Pain Points:</strong> {lead.notes_and_pain_points || "None"}
+                          <strong>Observed Pain Points:</strong>{" "}
+                          {lead.notes_and_pain_points || "None"}
                         </div>
 
                         {/* Generated Pitch View */}
@@ -502,11 +565,13 @@ export default function AdminPage() {
                           <div className="rounded-md border border-[var(--border-line)] bg-[var(--bg-card)] p-4 space-y-2">
                             <div className="flex items-center justify-between">
                               <span className="rounded bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                                Strategy: {latestPitch.pitch_angle} &bull; {latestPitch.llm_model}
+                                Strategy: {latestPitch.pitch_angle} &bull;{" "}
+                                {latestPitch.llm_model}
                               </span>
                               {latestPitch.status === "sent" ? (
                                 <span className="text-xs font-semibold text-green-700 flex items-center gap-1">
-                                  <CheckCircle className="h-3.5 w-3.5" /> Dispatched
+                                  <CheckCircle className="h-3.5 w-3.5" />{" "}
+                                  Dispatched
                                 </span>
                               ) : null}
                             </div>
@@ -521,12 +586,22 @@ export default function AdminPage() {
                             {latestPitch.status !== "sent" && (
                               <div className="pt-2 flex justify-end">
                                 <button
-                                  disabled={dispatchingPitchId === latestPitch.id}
-                                  onClick={() => handleDispatchPitch(latestPitch.id, lead.contact_email)}
+                                  type="button"
+                                  disabled={
+                                    dispatchingPitchId === latestPitch.id
+                                  }
+                                  onClick={() =>
+                                    handleDispatchPitch(
+                                      latestPitch.id,
+                                      lead.contact_email,
+                                    )
+                                  }
                                   className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity disabled:opacity-50"
                                 >
                                   <Send className="h-3.5 w-3.5" />
-                                  {dispatchingPitchId === latestPitch.id ? "Sending..." : "Approve & Dispatch via Resend"}
+                                  {dispatchingPitchId === latestPitch.id
+                                    ? "Sending..."
+                                    : "Approve & Dispatch via Resend"}
                                 </button>
                               </div>
                             )}
@@ -534,12 +609,15 @@ export default function AdminPage() {
                         ) : (
                           <div>
                             <button
+                              type="button"
                               disabled={generatingLeadId === lead.id}
                               onClick={() => handleGeneratePitch(lead)}
                               className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity disabled:opacity-50"
                             >
                               <Sparkles className="h-3.5 w-3.5" />
-                              {generatingLeadId === lead.id ? "Generating Agentic Pitch..." : "Generate Custom Pitch with AI"}
+                              {generatingLeadId === lead.id
+                                ? "Generating Agentic Pitch..."
+                                : "Generate Custom Pitch with AI"}
                             </button>
                           </div>
                         )}

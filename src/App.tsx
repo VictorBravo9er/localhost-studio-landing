@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const AdminPage = lazy(() => import("@/pages/AdminPage"));

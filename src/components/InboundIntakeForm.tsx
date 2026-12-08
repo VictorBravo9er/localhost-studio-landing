@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import type React from "react";
+import { useState } from "react";
 import { submitInboundIntakeAction } from "@/lib/services/inbound";
-import { InboundIntakeInput } from "@/lib/validations/schemas";
-import { CheckCircle2, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
+import type { InboundIntakeInput } from "@/lib/validations/schemas";
 
 export default function InboundIntakeForm() {
   const [step, setStep] = useState(1);
@@ -29,7 +30,9 @@ export default function InboundIntakeForm() {
   const handleNext = () => {
     if (step === 1) {
       if (!formData.company_name || !formData.name || !formData.email) {
-        setErrorMsg("Please provide your business name, contact name, and a valid email.");
+        setErrorMsg(
+          "Please provide your business name, contact name, and a valid email.",
+        );
         return;
       }
     }
@@ -40,7 +43,9 @@ export default function InboundIntakeForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.scope_details.trim().length < 15) {
-      setErrorMsg("Please describe your requirements in a little more detail (at least 15 characters).");
+      setErrorMsg(
+        "Please describe your requirements in a little more detail (at least 15 characters).",
+      );
       return;
     }
 
@@ -65,9 +70,12 @@ export default function InboundIntakeForm() {
           Inquiry Successfully Dispatched
         </h3>
         <p className="mt-2 text-sm text-[var(--text-secondary)] max-w-md mx-auto">
-          Thank you! RickSnap & VictorBravo9er have received your project details. We will inspect your requirements and send a technical review & proposal to <strong>{formData.email}</strong>.
+          Thank you! RickSnap & VictorBravo9er have received your project
+          details. We will inspect your requirements and send a technical review
+          & proposal to <strong>{formData.email}</strong>.
         </p>
         <button
+          type="button"
           onClick={() => {
             setSubmitted(false);
             setStep(1);
@@ -98,7 +106,9 @@ export default function InboundIntakeForm() {
             <div
               key={s}
               className={`h-2 w-6 rounded-full transition-colors ${
-                s <= step ? "bg-[var(--text-primary)]" : "bg-[var(--border-subtle)]"
+                s <= step
+                  ? "bg-[var(--text-primary)]"
+                  : "bg-[var(--border-subtle)]"
               }`}
             />
           ))}
@@ -115,10 +125,14 @@ export default function InboundIntakeForm() {
         {step === 1 && (
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+              <label
+                htmlFor="intake-company-name"
+                className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+              >
                 Company / Business Name *
               </label>
               <input
+                id="intake-company-name"
                 type="text"
                 required
                 placeholder="e.g. Bella Tavola Ristorante"
@@ -130,10 +144,14 @@ export default function InboundIntakeForm() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                <label
+                  htmlFor="intake-contact-name"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                >
                   Contact Person Name *
                 </label>
                 <input
+                  id="intake-contact-name"
                   type="text"
                   required
                   placeholder="e.g. Marco Rossi"
@@ -144,10 +162,14 @@ export default function InboundIntakeForm() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                <label
+                  htmlFor="intake-email"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                >
                   Email Address *
                 </label>
                 <input
+                  id="intake-email"
                   type="email"
                   required
                   placeholder="marco@bellatavola.com"
@@ -160,10 +182,14 @@ export default function InboundIntakeForm() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                <label
+                  htmlFor="intake-phone"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                >
                   Phone (Optional)
                 </label>
                 <input
+                  id="intake-phone"
                   type="tel"
                   placeholder="+1 (555) 234-5678"
                   value={formData.phone}
@@ -173,10 +199,14 @@ export default function InboundIntakeForm() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                <label
+                  htmlFor="intake-website"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                >
                   Current Website (If any)
                 </label>
                 <input
+                  id="intake-website"
                   type="text"
                   placeholder="https://..."
                   value={formData.website}
@@ -191,54 +221,89 @@ export default function InboundIntakeForm() {
         {step === 2 && (
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+              <label
+                htmlFor="intake-business-type"
+                className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+              >
                 Industry / Business Sector
               </label>
               <select
+                id="intake-business-type"
                 value={formData.business_type}
                 onChange={(e) => updateField("business_type", e.target.value)}
                 className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none"
               >
-                <option value="Restaurant / Hospitality">Restaurant / Hospitality / Cafe</option>
-                <option value="Healthcare & Dental">Medical / Dental / Wellness Clinic</option>
-                <option value="Boutique Retail">Boutique & Specialty Retail</option>
-                <option value="Trade & Professional Services">Trade / Contracting / Legal Services</option>
-                <option value="Real Estate & Franchise">Real Estate & Regional Franchise</option>
+                <option value="Restaurant / Hospitality">
+                  Restaurant / Hospitality / Cafe
+                </option>
+                <option value="Healthcare & Dental">
+                  Medical / Dental / Wellness Clinic
+                </option>
+                <option value="Boutique Retail">
+                  Boutique & Specialty Retail
+                </option>
+                <option value="Trade & Professional Services">
+                  Trade / Contracting / Legal Services
+                </option>
+                <option value="Real Estate & Franchise">
+                  Real Estate & Regional Franchise
+                </option>
                 <option value="Other Commercial">Other Local Commercial</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+              <div className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
                 Project Classification
-              </label>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {[
-                  { id: "new_app", title: "New Storefront / Web App", desc: "Online store with UPI, WhatsApp ordering, or custom booking portal." },
-                  { id: "upgrade_redesign", title: "Business Website / Redesign", desc: "Multi-page local business site or revamp of a slow legacy site." },
-                  { id: "landing_optimization", title: "Starter: Online Presence", desc: "Fast mobile-first site with Google Maps & WhatsApp click-to-chat." },
-                  { id: "site_rescue", title: "Site Rescue Audit (₹2,999)", desc: "Speed, mobile & SEO audit—credited 100% toward a redesign." },
+                  {
+                    id: "new_app",
+                    title: "New Storefront / Web App",
+                    desc: "Online store with UPI, WhatsApp ordering, or custom booking portal.",
+                  },
+                  {
+                    id: "upgrade_redesign",
+                    title: "Business Website / Redesign",
+                    desc: "Multi-page local business site or revamp of a slow legacy site.",
+                  },
+                  {
+                    id: "landing_optimization",
+                    title: "Starter: Online Presence",
+                    desc: "Fast mobile-first site with Google Maps & WhatsApp click-to-chat.",
+                  },
+                  {
+                    id: "site_rescue",
+                    title: "Site Rescue Audit (₹2,999)",
+                    desc: "Speed, mobile & SEO audit—credited 100% toward a redesign.",
+                  },
                 ].map((opt) => (
-                  <div
+                  <button
                     key={opt.id}
+                    type="button"
                     onClick={() => updateField("project_type", opt.id)}
-                    className={`cursor-pointer rounded-lg border p-3.5 transition-all ${
+                    className={`cursor-pointer rounded-lg border p-3.5 text-left transition-all ${
                       formData.project_type === opt.id
                         ? "border-[var(--text-primary)] bg-[var(--bg-surface)]"
                         : "border-[var(--border-subtle)] hover:border-[var(--border-line)]"
                     }`}
                   >
-                    <div className="text-xs font-bold text-[var(--text-primary)]">{opt.title}</div>
-                    <div className="mt-1 text-[11px] text-[var(--text-secondary)]">{opt.desc}</div>
-                  </div>
+                    <div className="text-xs font-bold text-[var(--text-primary)]">
+                      {opt.title}
+                    </div>
+                    <div className="mt-1 text-[11px] text-[var(--text-secondary)]">
+                      {opt.desc}
+                    </div>
+                  </button>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+              <div className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
                 Budget Allocation
-              </label>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {[
                   "₹2,999 (Site Rescue)",
@@ -268,25 +333,39 @@ export default function InboundIntakeForm() {
         {step === 3 && (
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+              <label
+                htmlFor="intake-target-timeline"
+                className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+              >
                 Target Launch Timeline
               </label>
               <select
+                id="intake-target-timeline"
                 value={formData.target_timeline}
                 onChange={(e) => updateField("target_timeline", e.target.value)}
                 className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none"
               >
-                <option value="Urgent (Within 2-3 weeks)">Urgent (Within 2-3 weeks)</option>
-                <option value="Within 1-2 months">Standard (Within 1-2 months)</option>
-                <option value="Flexible / Exploring (Q2/Q3)">Flexible / Exploratory</option>
+                <option value="Urgent (Within 2-3 weeks)">
+                  Urgent (Within 2-3 weeks)
+                </option>
+                <option value="Within 1-2 months">
+                  Standard (Within 1-2 months)
+                </option>
+                <option value="Flexible / Exploring (Q2/Q3)">
+                  Flexible / Exploratory
+                </option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+              <label
+                htmlFor="intake-scope-details"
+                className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+              >
                 Project Scope & Pain Points *
               </label>
               <textarea
+                id="intake-scope-details"
                 required
                 rows={4}
                 placeholder="What challenges are you looking to solve? (e.g. mobile conversion, sluggish loading, automated bookings, refreshed brand look...)"

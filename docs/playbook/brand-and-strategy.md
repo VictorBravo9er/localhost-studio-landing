@@ -6,20 +6,22 @@
 
 **LocalHost Studio** is the chosen name. "Localhost" is the address a developer's own machine answers to, so it tells technical readers you build software and tells shop owners you are local. Always write it **LocalHost Studio**, add your town to every profile, and give it a distinctive logo (e.g., terminal prompt or blinking cursor).
 
-| Why it works | Watch out for |
-| --- | --- |
+| Why it works                                                                  | Watch out for                                        |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------- |
 | Modern, says "developers" and "local" in one word; easy to remember and spell | Generic term: weak trademark, crowded search results |
 
 **Taglines to test:**
-- *"Your shop, online. Built close to home."*
-- *"Local business, live on the web."*
-- *"Websites by people who know your town."*
+
+- _"Your shop, online. Built close to home."_
+- _"Local business, live on the web."_
+- _"Websites by people who know your town."_
 
 ### Pre-Commitment Checklist
+
 - [ ] Domain shortlist: `localhoststudio.app` (main site) and `lokalhost.studio` (redirect)
 - [ ] Claim the same handle on Instagram, Facebook, YouTube, LinkedIn, and WhatsApp Business
 - [ ] Search IP India trademark public search and consult a lawyer on registering the name + logo
-- [ ] Put your town in every bio (e.g., *"LocalHost Studio, Sibsagar"*)
+- [ ] Put your town in every bio (e.g., _"LocalHost Studio, Sibsagar"_)
 - [ ] Design a simple logo (terminal prompt or blinking cursor) and use it consistently
 
 ---
@@ -45,11 +47,11 @@ Small physical businesses in Upper Assam lose customers who search on their phon
 
 ## Team & Roles
 
-| Role | Who | Responsibility |
-| --- | --- | --- |
-| Delivery lead & client contact (SPOC) | Founder 1 | Discovery calls, proposals, Trello, deadlines, handover |
-| Technical lead | Founder 2 | Architecture, code review, deployments, security |
-| Marketing & PR | Hire (commission-only at first) | Outreach, social content, case studies, local press and events |
+| Role                                  | Who                             | Responsibility                                                 |
+| ------------------------------------- | ------------------------------- | -------------------------------------------------------------- |
+| Delivery lead & client contact (SPOC) | Founder 1                       | Discovery calls, proposals, Trello, deadlines, handover        |
+| Technical lead                        | Founder 2                       | Architecture, code review, deployments, security               |
+| Marketing & PR                        | Hire (commission-only at first) | Outreach, social content, case studies, local press and events |
 
 Swap roles between projects so each founder can cover the other. Decide who owns the money side (invoices, deposits, GST) and put it in writing (see [Launch & Legal](./launch-and-legal.md)).
 
@@ -71,22 +73,22 @@ Swap roles between projects so each founder can cover the other. Decide who owns
 
 ## 12-Month Goals
 
-| When | Goal |
-| --- | --- |
-| Dec 2026 – Jan 2027 | Name chosen, own site live, 3 founding clients signed, contract templates reviewed |
-| Feb – Mar 2027 | 3 projects delivered, 3 case studies and testimonials published |
-| Apr – Jun 2027 | 2–3 more clients at list price, first care plans running, marketing hire on commission |
-| Jul – Sep 2027 | Referral flow from Dibrugarh and Jorhat, raise list prices 15–20% |
-| Oct – Dec 2027 | 5–10 projects total, decide on a second hire, test Guwahati |
+| When                | Goal                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------- |
+| Dec 2026 – Jan 2027 | Name chosen, own site live, 3 founding clients signed, contract templates reviewed     |
+| Feb – Mar 2027      | 3 projects delivered, 3 case studies and testimonials published                        |
+| Apr – Jun 2027      | 2–3 more clients at list price, first care plans running, marketing hire on commission |
+| Jul – Sep 2027      | Referral flow from Dibrugarh and Jorhat, raise list prices 15–20%                      |
+| Oct – Dec 2027      | 5–10 projects total, decide on a second hire, test Guwahati                            |
 
 ## Risks & Mitigations
 
-| Risk | Response |
-| --- | --- |
-| Not finding clients | Weekly outreach quota, founding-client discount, free site audit opener |
-| Underpricing & scope creep | Fixed scope in proposal, 2 revision rounds, paid change requests |
-| Two founders, one bottleneck | Max 2 concurrent projects (3rd only with written buffer), document in Trello & Git |
-| Late payment | 50% deposit before work starts; staging link/handoff released after final payment |
-| Hacked WordPress sites | Limit plugins, auto-updates, backups, care plan for every WordPress client |
-| Client assumes you run hosting | State in contract who owns hosting/domain and who pays |
-| Founder disagreement | Sign a short founders' agreement now: equity, roles, IP, exit |
+| Risk                           | Response                                                                           |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| Not finding clients            | Weekly outreach quota, founding-client discount, free site audit opener            |
+| Underpricing & scope creep     | Fixed scope in proposal, 2 revision rounds, paid change requests                   |
+| Two founders, one bottleneck   | Max 2 concurrent projects (3rd only with written buffer), document in Trello & Git |
+| Late payment                   | 50% deposit before work starts; staging link/handoff released after final payment  |
+| Hacked WordPress sites         | Limit plugins, auto-updates, backups, care plan for every WordPress client         |
+| Client assumes you run hosting | State in contract who owns hosting/domain and who pays                             |
+| Founder disagreement           | Sign a short founders' agreement now: equity, roles, IP, exit                      |

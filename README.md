@@ -46,6 +46,7 @@ make docker-prod  # Build and serve production container
 ## Documentation
 
 Full architectural specifications and development roadmaps are tracked in [`docs/`](./docs/):
+
 - **[Systems & Architecture](./docs/systems/)**: Architecture diagrams, data contracts, and local dev guides.
 - **[Plans & Milestones](./docs/plans/)**: Sprint specifications and delivery tracking.
 - **[Agent Operating Procedures](./AGENTS.md)**: Rules and protocols for AI pair programmers.

@@ -73,7 +73,9 @@ erDiagram
 ## 2. Table Schemas & Enumerations
 
 ### `clients`
+
 Primary contact and business details for inbound prospects.
+
 - `id`: UUID (Primary Key, default `gen_random_uuid()`)
 - `created_at`: TIMESTAMPTZ default `now()`
 - `name`: TEXT NOT NULL
@@ -83,7 +85,9 @@ Primary contact and business details for inbound prospects.
 - `website`: TEXT
 
 ### `inbound_inquiries`
+
 Project requests submitted via the portfolio website.
+
 - `id`: UUID (Primary Key)
 - `client_id`: UUID (Foreign Key $\rightarrow$ `clients.id`)
 - `created_at`: TIMESTAMPTZ
@@ -99,7 +103,9 @@ Project requests submitted via the portfolio website.
 - `reply_email_body`: TEXT
 
 ### `outbound_leads`
+
 Leads imported from manual research CSV spreadsheets.
+
 - `id`: UUID (Primary Key)
 - `created_at`: TIMESTAMPTZ
 - `company_name`: TEXT NOT NULL
@@ -114,7 +120,9 @@ Leads imported from manual research CSV spreadsheets.
 - `status`: TEXT (`imported`, `pitch_generated`, `sent`, `responded`, `bounced`)
 
 ### `outbound_pitches`
+
 AI-generated cold pitch emails tailored specifically to each outbound lead.
+
 - `id`: UUID (Primary Key)
 - `lead_id`: UUID (Foreign Key $\rightarrow$ `outbound_leads.id`)
 - `created_at`: TIMESTAMPTZ
@@ -127,7 +135,9 @@ AI-generated cold pitch emails tailored specifically to each outbound lead.
 - `error_message`: TEXT
 
 ### `automation_audit_logs`
+
 Audit trails for all inbound notifications, CSV imports, and dispatch actions.
+
 - `id`: UUID (Primary Key)
 - `pipeline_scene`: TEXT (`scene_1_inbound`, `scene_2_outbound`)
 - `reference_id`: UUID
@@ -142,5 +152,3 @@ Audit trails for all inbound notifications, CSV imports, and dispatch actions.
 - **Role Assignment**: Assigned directly to admin users in `auth.users.role`. PostgREST assumes this role via JWT claim, bypassing RLS across all tables.
 - **Grants**: Full permissions (`ALL`) granted to `admin_user` across all tables, sequences, and routines in schema `public`.
 - **Public Ingestion**: `anon` and `authenticated` roles can `INSERT` into `clients`, `inbound_inquiries`, and `automation_audit_logs` to support portfolio intake submissions.
-
-

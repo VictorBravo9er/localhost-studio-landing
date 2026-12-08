@@ -25,10 +25,12 @@ Need clear, low-latency, deterministic documentation for R&V.
 ## 3. Considered Alternatives
 
 ### Alternative A: Single Monolithic README
+
 - **Pros:** Simple to set up initially
 - **Cons:** Quickly drifts and floods LLM context window
 
 ### Alternative B: Modular Multi-Tier Documentation
+
 - **Pros:** Deterministic boundaries, low token cost, mechanically verified
 - **Cons:** Requires initial directory scaffolding
 
@@ -39,6 +41,7 @@ Need clear, low-latency, deterministic documentation for R&V.
 **Chosen Option:** Modular Multi-Tier Documentation with Ahead-Of-Time Conflict Resolution
 
 ### Rationale:
+
 Minimizes hallucination and drift by establishing strict locality and mechanical doc linter gates.
 
 ---
@@ -46,12 +49,15 @@ Minimizes hallucination and drift by establishing strict locality and mechanical
 ## 5. Consequences & Trade-offs
 
 ### Positive:
+
 - Zero doc drift, 100% mechanical coverage verification.
 
 ### Negative / Mitigations:
+
 - Engineers and agents must update code.md alongside source changes.
 
 ---
 
 ## 6. Links & Related Documents
+
 - Target Implementation Plan: `docs/plans/ Phase 0`

@@ -40,6 +40,7 @@ flowchart TD
 ```
 
 ## 2. Tech Stack Specification
+
 - **Frontend & App Framework**: Vite 6+ with React 19, React Router v7, and TypeScript (hosted on Vercel)
 - **Code-Splitting & Routing**: On-demand route splitting with `React.lazy()` and `<Suspense>` (`HomePage` vs. `AdminPage`) for minimal initial client payload
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) with custom R&V design tokens (warm stone `#F2E7CB`, `#C9C0A9`, `#9C9583`, `#787265`, `#4F4B42` and obsidian taupe `#1A1917`, `#282622`)
@@ -52,13 +53,16 @@ flowchart TD
 - **LLM Engine**: Google Gemini 2.5 Flash API with deterministic local template fallback when key is unconfigured.
 
 ## 3. Operational Workflows
+
 1. **Scene 1 (Inbound Intake & Human-in-the-Loop Review)**: Client inquiry submission from Vite SPA $\rightarrow$ validated and stored in Supabase via `inbound-intake` Edge Function $\rightarrow$ alert emailed to RickSnap & VictorBravo9er via Resend $\rightarrow$ developers inspect in Vite Admin UI $\rightarrow$ developer replies with tailored proposal directly to client via `send-dev-reply` Edge Function.
 2. **Scene 2 (Outbound CSV & Agentic LLM Pitch Engine)**: Ingestion of structured local business CSV $\rightarrow$ validated via PapaParse & Zod and stored in `outbound_leads` $\rightarrow$ `generate-pitch` Edge Function prompts Gemini 2.5 Flash context-aware pitch based on whether business has website, business type, location, and observed pain points $\rightarrow$ stored in `outbound_pitches` $\rightarrow$ dev review and dispatch via `dispatch-pitch` Edge Function.
 
 ## 4. Production Deployment & Local Workflow
 
 ### Production Architecture (Vercel + Hosted Supabase)
+
 The application architecture is completely serverless and requires no container orchestration or Docker infrastructure:
+
 - **Frontend Hosting (Vercel)**:
   - The Vite React SPA is deployed directly on **Vercel** (`rvstudio.site` / `rvstudio.net`).
   - Configured via [`vercel.json`](../../vercel.json) with client-side SPA rewrite rules (`/(.*) -> /index.html`) to ensure seamless deep linking and client routing for `/` and `/admin`.
@@ -76,6 +80,7 @@ The application architecture is completely serverless and requires no container 
 Two modes are available:
 
 #### Mode A — Local Dev Server (Vite + Local Supabase CLI)
+
 Spins up the Vite dev server with Hot Module Replacement (HMR) connecting to the local Supabase container stack (`supabase start`).
 
 ```bash
@@ -85,24 +90,27 @@ pnpm run dev
 ```
 
 Requires `.env.local` copied from [`.env.example.dev`](../../.env.example.dev):
+
 ```bash
 cp .env.example.dev .env.local
 ```
 This configures `VITE_DEV_SUPABASE_URL` (`http://127.0.0.1:54321`) and `VITE_DEV_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_...`).
 
 #### Mode B — Docker Multi-Container Dev Stack
+
 Spins up the rootless container dev stack via Docker Compose:
+
 ```bash
 make docker-dev
 ```
 
-| Service | Port / URL |
-|---|---|
-| Vite SPA (HMR) | `http://localhost:3000` |
+| Service                     | Port / URL               |
+| --------------------------- | ------------------------ |
+| Vite SPA (HMR)              | `http://localhost:3000`  |
 | Supabase Gateway / REST API | `http://127.0.0.1:54321` |
-| Supabase Studio | `http://127.0.0.1:54323` |
-| PostgreSQL | `localhost:54322` |
-| Mailpit (Email Web UI) | `http://127.0.0.1:54324` |
+| Supabase Studio             | `http://127.0.0.1:54323` |
+| PostgreSQL                  | `localhost:54322`        |
+| Mailpit (Email Web UI)      | `http://127.0.0.1:54324` |
 
 ---
 
@@ -111,18 +119,21 @@ make docker-dev
 The [`scripts/`](../../scripts/) directory provides a Python CLI harness leveraging the official Supabase CLI via `npx`.
 
 ### Environment Configuration & Precedence
+
 - **Local Dev (`.env.example.dev` → `.env.local`)**: Uses `DEV_` prefixes (`DEV_POSTGRES_URI`, `DEV_SUPABASE_SECRET_KEY`, `VITE_DEV_SUPABASE_URL`, `VITE_DEV_SUPABASE_PUBLISHABLE_KEY`) to prevent accidental collisions with remote production credentials.
 - **Production (`.env.example`)**: Contains the standard production environment template with modern publishable and secret keys (`VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`).
 
-| Script | Purpose |
-|---|---|
-| [`scripts/_env_helper.py`](../../scripts/_env_helper.py) | Loads `.env.local`/`.env`, resolves `POSTGRES_URI` (with `DEV_POSTGRES_URI` fallback) and project refs |
-| [`scripts/migrate.py`](../../scripts/migrate.py) | Executes incremental migrations and TypeScript type generation |
-| [`scripts/db_dump.py`](../../scripts/db_dump.py) | Dumps DDL schemas to `supabase/schemas/` and data to `supabase/seed.sql` |
-| [`scripts/deploy_edge_functions.py`](../../scripts/deploy_edge_functions.py) | Incremental Edge Function deployment with remote drift detection |
+| Script                                                                       | Purpose                                                                                                |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [`scripts/_env_helper.py`](../../scripts/_env_helper.py)                     | Loads `.env.local`/`.env`, resolves `POSTGRES_URI` (with `DEV_POSTGRES_URI` fallback) and project refs |
+| [`scripts/migrate.py`](../../scripts/migrate.py)                             | Executes incremental migrations and TypeScript type generation                                         |
+| [`scripts/db_dump.py`](../../scripts/db_dump.py)                             | Dumps DDL schemas to `supabase/schemas/` and data to `supabase/seed.sql`                               |
+| [`scripts/deploy_edge_functions.py`](../../scripts/deploy_edge_functions.py) | Incremental Edge Function deployment with remote drift detection                                       |
 
 ### `make` Target Convention
+
 To protect production databases and provide clear boundaries:
+
 - **`make <name>`**: Targets the **remote / production** linked Supabase environment.
 - **`make <name>-dev`**: Targets the **local** developer container stack.
 

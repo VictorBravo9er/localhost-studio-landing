@@ -2,7 +2,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 export const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
 };
 
 Deno.serve(async (req: Request) => {
@@ -17,7 +18,10 @@ Deno.serve(async (req: Request) => {
     if (!lead_id) {
       return new Response(
         JSON.stringify({ success: false, error: "lead_id is required" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -40,11 +44,16 @@ Deno.serve(async (req: Request) => {
     if (fetchErr || !lead) {
       return new Response(
         JSON.stringify({ success: false, error: "Lead not found" }),
-        { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        {
+          status: 404,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
-    const pitch_angle = lead.has_website ? "modernization_and_upkeep" : "new_website_creation";
+    const pitch_angle = lead.has_website
+      ? "modernization_and_upkeep"
+      : "new_website_creation";
     let model = "deterministic-engine";
     let subject = "";
     let body = "";
@@ -60,7 +69,7 @@ Target Prospect Metadata:
 - Owner/Decision Maker: ${lead.owner_name || "Business Owner"}
 - Business Category: ${lead.business_type}
 - Location: ${lead.location}
-- Has Website: ${lead.has_website ? "Yes (" + (lead.current_website_url || "") + ")" : "No"}
+- Has Website: ${lead.has_website ? `Yes (${lead.current_website_url || ""})` : "No"}
 - Observed Pain Points / Notes: ${lead.notes_and_pain_points || "None noted"}
 
 Strategy Guidelines:
@@ -83,7 +92,7 @@ ${
                 responseMimeType: "application/json",
               },
             }),
-          }
+          },
         );
 
         if (geminiRes.ok) {
@@ -97,7 +106,10 @@ ${
           }
         }
       } catch (geminiErr) {
-        console.warn("Gemini API call failed, falling back to deterministic template:", geminiErr);
+        console.warn(
+          "Gemini API call failed, falling back to deterministic template:",
+          geminiErr,
+        );
       }
     }
 
@@ -138,13 +150,22 @@ ${
 
     return new Response(
       JSON.stringify({ success: true, pitch: insertedPitch }),
-      { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Generate pitch error:", err);
     return new Response(
-      JSON.stringify({ success: false, error: err.message || "Failed to generate pitch" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      JSON.stringify({
+        success: false,
+        error: err instanceof Error ? err.message : "Failed to generate pitch",
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
   }
 });

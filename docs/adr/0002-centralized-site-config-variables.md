@@ -7,6 +7,7 @@
 ## Context
 
 Across the LocalHost Studio website, SEO metadata (`index.html`, JSON-LD, `sitemap.xml`), legal/footer sections, and intake flows, several pieces of text repeat frequently:
+
 - Studio/brand name, tagline, and domain (`localhoststudio.app`)
 - Founder names, roles, and bios
 - Service locations (Sibsagar, Dibrugarh, Jorhat, Upper Assam)

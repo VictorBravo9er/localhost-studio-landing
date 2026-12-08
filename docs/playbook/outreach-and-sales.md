@@ -15,12 +15,12 @@ Spend time, not money: **15 personal contacts a week**, a free audit as the open
 
 ## Weekly Rhythm
 
-| Day | Work |
-| --- | --- |
-| Monday | Add 10 new businesses to the list, record 5 audit notes |
-| Tuesday – Thursday | 15 contacts total (visits, calls, WhatsApp), 2 discovery meetings if booked |
-| Friday | Follow up, send proposals (see [Templates & Contracts](./templates-and-contracts.md)), post one piece of content |
-| Saturday | Review pipeline and write down learnings |
+| Day                | Work                                                                                                             |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Monday             | Add 10 new businesses to the list, record 5 audit notes                                                          |
+| Tuesday – Thursday | 15 contacts total (visits, calls, WhatsApp), 2 discovery meetings if booked                                      |
+| Friday             | Follow up, send proposals (see [Templates & Contracts](./templates-and-contracts.md)), post one piece of content |
+| Saturday           | Review pipeline and write down learnings                                                                         |
 
 **Where else to find owners:** Town traders' association / chamber of commerce, local Facebook & WhatsApp groups for shopkeepers, homestay/tourism operators around Sibsagar and Jorhat, and college entrepreneurship events.
 

@@ -2,7 +2,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 export const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
 };
 
 const RV_DEV_EMAILS = [
@@ -10,7 +11,8 @@ const RV_DEV_EMAILS = [
   "victorbravo9er@rvstudio.site",
   "contact@rvstudio.site",
 ];
-const RV_SENDER_EMAIL = Deno.env.get("RV_SENDER_EMAIL") || "onboarding@resend.dev";
+const RV_SENDER_EMAIL =
+  Deno.env.get("RV_SENDER_EMAIL") || "onboarding@resend.dev";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
@@ -24,7 +26,10 @@ Deno.serve(async (req: Request) => {
     if (!pitch_id) {
       return new Response(
         JSON.stringify({ success: false, error: "pitch_id is required" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -46,16 +51,28 @@ Deno.serve(async (req: Request) => {
 
     if (pitchErr || !pitch || !pitch.lead) {
       return new Response(
-        JSON.stringify({ success: false, error: "Pitch or lead target not found" }),
-        { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        JSON.stringify({
+          success: false,
+          error: "Pitch or lead target not found",
+        }),
+        {
+          status: 404,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
     const targetEmail = pitch.lead.contact_email;
     if (!targetEmail) {
       return new Response(
-        JSON.stringify({ success: false, error: "Lead has no contact email on record" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        JSON.stringify({
+          success: false,
+          error: "Lead has no contact email on record",
+        }),
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -91,8 +108,10 @@ Deno.serve(async (req: Request) => {
       const resData = await res.json();
       emailId = resData?.id || null;
     } else {
-      console.log(`[SIMULATED EMAIL] Pitch dispatched to ${targetEmail}: "${pitch.subject}"`);
-      emailId = "simulated-" + Date.now();
+      console.log(
+        `[SIMULATED EMAIL] Pitch dispatched to ${targetEmail}: "${pitch.subject}"`,
+      );
+      emailId = `simulated-${Date.now()}`;
     }
 
     // 3. Update records
@@ -114,18 +133,34 @@ Deno.serve(async (req: Request) => {
       reference_id: pitch.id,
       step: "outbound_pitch_dispatched",
       status: "success",
-      response_payload: { email: targetEmail, subject: pitch.subject, email_id: emailId },
+      response_payload: {
+        email: targetEmail,
+        subject: pitch.subject,
+        email_id: emailId,
+      },
     });
 
     return new Response(
-      JSON.stringify({ success: true, message: `Pitch successfully sent to ${targetEmail}` }),
-      { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      JSON.stringify({
+        success: true,
+        message: `Pitch successfully sent to ${targetEmail}`,
+      }),
+      {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Dispatch outbound pitch error:", err);
     return new Response(
-      JSON.stringify({ success: false, error: err.message || "Failed to dispatch email" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      JSON.stringify({
+        success: false,
+        error: err instanceof Error ? err.message : "Failed to dispatch email",
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
   }
 });

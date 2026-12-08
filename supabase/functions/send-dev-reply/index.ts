@@ -2,7 +2,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 export const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
 };
 
 const RV_DEV_EMAILS = [
@@ -10,7 +11,8 @@ const RV_DEV_EMAILS = [
   "victorbravo9er@rvstudio.site",
   "contact@rvstudio.site",
 ];
-const RV_SENDER_EMAIL = Deno.env.get("RV_SENDER_EMAIL") || "onboarding@resend.dev";
+const RV_SENDER_EMAIL =
+  Deno.env.get("RV_SENDER_EMAIL") || "onboarding@resend.dev";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
@@ -23,8 +25,14 @@ Deno.serve(async (req: Request) => {
 
     if (!inquiry_id || !client_email || !subject || !body) {
       return new Response(
-        JSON.stringify({ success: false, error: "Missing required fields for reply" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        JSON.stringify({
+          success: false,
+          error: "Missing required fields for reply",
+        }),
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -69,8 +77,10 @@ Deno.serve(async (req: Request) => {
       const resData = await res.json();
       emailId = resData?.id || null;
     } else {
-      console.log(`[SIMULATED EMAIL] Dev reply dispatched to ${client_email}: "${subject}"`);
-      emailId = "simulated-" + Date.now();
+      console.log(
+        `[SIMULATED EMAIL] Dev reply dispatched to ${client_email}: "${subject}"`,
+      );
+      emailId = `simulated-${Date.now()}`;
     }
 
     // 2. Update Supabase inquiry record
@@ -94,14 +104,26 @@ Deno.serve(async (req: Request) => {
     });
 
     return new Response(
-      JSON.stringify({ success: true, message: "Reply dispatched to client successfully." }),
-      { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      JSON.stringify({
+        success: true,
+        message: "Reply dispatched to client successfully.",
+      }),
+      {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Send dev reply error:", err);
     return new Response(
-      JSON.stringify({ success: false, error: err.message || "Failed to dispatch reply" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      JSON.stringify({
+        success: false,
+        error: err instanceof Error ? err.message : "Failed to dispatch reply",
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
   }
 });

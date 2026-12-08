@@ -25,7 +25,9 @@ sequenceDiagram
 ```
 
 ### Inbound Data Validation
+
 Form input is strictly typed and validated using Zod:
+
 - `name`: string, min 2 chars
 - `email`: valid email
 - `phone`: optional phone
@@ -67,6 +69,7 @@ sequenceDiagram
 ```
 
 ### Pitch Generation Strategy
+
 - **Case 1: No Website (`has_website == false`)**:
   - Focus: Missed local customer revenue, lack of credibility, Google Maps / mobile discovery gap.
   - Offer: Custom fast-loading website, custom domain setup, local SEO package.

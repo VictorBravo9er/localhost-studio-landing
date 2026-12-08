@@ -41,9 +41,11 @@ Operating procedures and mandatory rules for AI agents in **R&V Studio**.
 ---
 
 ## Documentation Guidelines & Maintenance Protocol
+
 - **Doc-First Discovery**: Before analyzing code or wandering through files to figure out the structure of an unfamiliar subsystem, search documentation first (`docs/`).
 
 ### Ongoing Maintenance Protocol for Coding Agents & Developers:
+
 1. **On Milestone & Phase Progress (`docs/plans/`)**:
    - Check off completed deliverables in the active plan (`- [ ]` -> `- [x]`).
    - When all objectives pass verification, update the status badge to `🟢 COMPLETED` and run `python ~/.gemini/config/plugins/workspace-docs/skills/workspace-docs/scripts/manage_plans.py update <plan_name> --status completed` to sync `docs/plans/README.md`.
@@ -55,8 +57,8 @@ Operating procedures and mandatory rules for AI agents in **R&V Studio**.
 This workspace maintains potentially overlapping documentation types. To prevent drift, circular debates, and redundant writes during conversations, adhere to these pre-compiled arbitration gotchas:
 
 ### • Arbitration: Architecture Decision Records (ADRs) ⟷ Chronological Developmental Plans
+
 - **⚠️ The Gotcha**: When the user asks to 'plan an architectural change', the agent might dump decision trade-offs inside `docs/plans/` without creating an ADR, or insert task checkboxes into `docs/adr/`.
 - **👑 Precedence / Authority**: `docs/adr/` is the SOLE authority for WHY an architectural choice was made (immutable). `docs/plans/` is the SOLE authority for HOW and WHEN it is executed (living). If a plan contradicts an accepted ADR, the ADR wins until formally superseded.
 - **📐 Invariant**: ADRs (`docs/adr/`) record immutable architectural decisions. Plans (`docs/plans/`) record timestamped execution phases. Plans cross-link to ADR IDs (`> **Related ADR:** [ADR-XXXX](...)`) rather than duplicating decision rationales.
 - **🤖 Conversation-Time Action**: At conversation time: If user request involves architectural design choices, split the output: author the ADR first (`docs/adr/NNNN-*.md`), then author the timestamped plan (`docs/plans/YYYY-MM-DD_*.md`) cross-linking the ADR ID. Never add checklist checkboxes to an ADR.
-
