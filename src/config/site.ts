@@ -67,7 +67,7 @@ export const SITE_CONFIG = {
     {
       title: "In-Town Shop Visits",
       description:
-        "We meet you at your shop in Sibsagar, Dibrugarh, or Jorhat—no endless remote-only calls.",
+        "We meet you at your shop in Sibsagar, Dibrugarh, or Jorhat, no endless remote-only calls.",
     },
     {
       title: "Assamese & English",
