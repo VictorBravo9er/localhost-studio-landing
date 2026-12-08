@@ -1,2 +1,11 @@
 #!/usr/bin/env sh
+set -e
+
+# Block staging .env files (allow templates/examples)
+if git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)\.env(\.|$)' | grep -qvE '\.(example|template|sample)$'; then
+  echo "Error: Refusing to commit .env file. Unstage it or use .env.example."
+  exit 1
+fi
+
 pnpm exec biome check --staged --no-errors-on-unmatched
+pnpm exec tsc --noEmit
