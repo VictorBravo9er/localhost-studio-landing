@@ -7,5 +7,6 @@ if git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)\.env(\.|$)' 
   exit 1
 fi
 
-pnpm exec biome check --staged --no-errors-on-unmatched
+pnpm exec biome check --write --staged --no-errors-on-unmatched
+git update-index --again
 pnpm exec tsc --noEmit
