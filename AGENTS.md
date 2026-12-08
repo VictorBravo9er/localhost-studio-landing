@@ -41,20 +41,14 @@ Operating procedures and mandatory rules for AI agents in **R&V Studio**.
 ---
 
 ## Documentation Guidelines & Maintenance Protocol
-- **Doc-First Discovery**: Before analyzing code or wandering through files to figure out the structure of an unfamiliar subsystem, search documentation first (`docs/` and module-level `code.md` files).
+- **Doc-First Discovery**: Before analyzing code or wandering through files to figure out the structure of an unfamiliar subsystem, search documentation first (`docs/`).
 
 ### Ongoing Maintenance Protocol for Coding Agents & Developers:
-1. **On Source File Changes (`code.md` Micro-Docs)**:
-   - Whenever adding, deleting, renaming, or refactoring files in core directories, immediately update the local `code.md`.
-   - Add/update clickable file links (`file:///...`), summarize responsibilities/exports, and update the Mermaid sequence or data flow diagram.
-   - Alternatively, run `python ~/.gemini/config/plugins/workspace-docs/skills/workspace-docs/scripts/sync_micro_docs.py` to auto-register newly unreferenced files.
-2. **On Milestone & Phase Progress (`docs/plans/`)**:
+1. **On Milestone & Phase Progress (`docs/plans/`)**:
    - Check off completed deliverables in the active plan (`- [ ]` -> `- [x]`).
    - When all objectives pass verification, update the status badge to `🟢 COMPLETED` and run `python ~/.gemini/config/plugins/workspace-docs/skills/workspace-docs/scripts/manage_plans.py update <plan_name> --status completed` to sync `docs/plans/README.md`.
-3. **On Cross-Cutting Architectural Shifts (`docs/systems/`)**:
+2. **On Cross-Cutting Architectural Shifts (`docs/systems/`)**:
    - Update `docs/systems/*.md` only when changing system topologies, introducing new services, altering database schemas, or modifying wire communication protocols. Local refactors do not require macro-doc edits.
-4. **Pre-Completion Quality Gate**:
-   - Run `python scripts/verify_doc_coverage.py all` (or `make lint-docs`) before reporting work complete. Never conclude a turn with unreferenced source files in core directories.
 
 ## Documentation Layer Separation & Conversation-Time Arbitration
 
