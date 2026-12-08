@@ -18,7 +18,7 @@ Operating procedures and mandatory rules for AI agents in **R&V Studio**.
 - **[`docs/`](./docs/)**: Authoritative documentation hub.
   - **[`docs/systems/`](./docs/systems/)**: Architecture diagrams, data contracts, and system designs.
   - **[`docs/plans/`](./docs/plans/)**: Sprint roadmaps, task specs (`PLAN-*.md`), and status tracking.
-  - **[`docs/Web Services Venture Playbook.md`](./docs/Web%20Services%20Venture%20Playbook.md)**: Business, venture, and web services operational playbook.
+  - **[`docs/playbook/`](./docs/playbook/README.md)**: Business, venture, pricing, outreach, contracts, and launch playbook modules.
 - **[`supabase/`](./supabase/)**: Database migrations, DDL definitions, seed scripts, and Edge Functions ([`supabase/functions/`](./supabase/functions/)).
 - **`src/`**: Vite + React 19 frontend application (pages, components, SDK services, Supabase client).
 
