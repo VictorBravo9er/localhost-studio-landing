@@ -52,18 +52,18 @@ export default function HomePage() {
   return (
     <div className="min-h-screen">
       {/* Top Header */}
-      <header className="sticky top-0 z-50 backdrop-blur-md border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85">
-        <div className="max-w-6xl mx-auto px-6 py-3 md:h-16 md:py-0 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+      <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2.5 px-6 py-3 md:h-16 md:flex-row md:items-center md:justify-between md:py-0">
           <button
             type="button"
             onClick={() => scrollToSection("#")}
-            className="flex items-center gap-2.5 group w-fit cursor-pointer"
+            className="group flex w-fit cursor-pointer items-center gap-2.5"
           >
             <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-line)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--text-primary)]">
-              <Terminal className="h-3.5 w-3.5 text-[#B8860B]" />
+              <Terminal className="size-3.5 text-[#B8860B]" />
               <span>{SITE_CONFIG.brand.promptPrefix}</span>
               <span
-                className="inline-block h-3.5 w-1.5 bg-[#B8860B] animate-pulse"
+                className="inline-block h-3.5 w-1.5 animate-pulse bg-[#B8860B]"
                 aria-hidden="true"
               />
             </span>
@@ -75,40 +75,40 @@ export default function HomePage() {
           {/* Mobile Navigation (listed under logo) */}
           <nav
             aria-label="Mobile navigation"
-            className="flex md:hidden flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]"
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium tracking-wider text-[var(--text-secondary)] uppercase md:hidden"
           >
             <button
               type="button"
               onClick={() => scrollToSection("#differentiators")}
-              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="cursor-pointer transition-colors hover:text-[var(--text-primary)]"
             >
               Why Local
             </button>
             <button
               type="button"
               onClick={() => scrollToSection("#packages")}
-              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="cursor-pointer transition-colors hover:text-[var(--text-primary)]"
             >
               Packages
             </button>
             <button
               type="button"
               onClick={() => scrollToSection("#portfolio")}
-              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="cursor-pointer transition-colors hover:text-[var(--text-primary)]"
             >
               Portfolio
             </button>
             <button
               type="button"
               onClick={() => scrollToSection("#team")}
-              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="cursor-pointer transition-colors hover:text-[var(--text-primary)]"
             >
               Founders
             </button>
             <button
               type="button"
               onClick={() => scrollToSection("#intake")}
-              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="cursor-pointer transition-colors hover:text-[var(--text-primary)]"
             >
               Project Intake
             </button>
@@ -119,58 +119,58 @@ export default function HomePage() {
       {/* Desktop Vertical Right-Border Navigation */}
       <nav
         aria-label="Desktop navigation"
-        className="hidden md:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 backdrop-blur-md px-5 py-6 text-sm font-medium uppercase tracking-wider text-[var(--text-secondary)] shadow-sm"
+        className="fixed top-1/2 right-5 z-40 hidden -translate-y-1/2 flex-col items-end gap-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 px-5 py-6 text-sm font-medium tracking-wider text-[var(--text-secondary)] uppercase shadow-sm backdrop-blur-md md:flex"
       >
         <button
           type="button"
           onClick={() => scrollToSection("#differentiators")}
-          className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          className="cursor-pointer transition-colors hover:text-[var(--text-primary)]"
         >
           Why Local
         </button>
         <button
           type="button"
           onClick={() => scrollToSection("#packages")}
-          className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          className="cursor-pointer transition-colors hover:text-[var(--text-primary)]"
         >
           Packages
         </button>
         <button
           type="button"
           onClick={() => scrollToSection("#portfolio")}
-          className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          className="cursor-pointer transition-colors hover:text-[var(--text-primary)]"
         >
           Portfolio
         </button>
         <button
           type="button"
           onClick={() => scrollToSection("#team")}
-          className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          className="cursor-pointer transition-colors hover:text-[var(--text-primary)]"
         >
           Founders
         </button>
         <button
           type="button"
           onClick={() => scrollToSection("#intake")}
-          className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          className="cursor-pointer transition-colors hover:text-[var(--text-primary)]"
         >
           Project Intake
         </button>
       </nav>
 
       {/* Hero Section */}
-      <section className="max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24">
+      <section className="mx-auto max-w-6xl px-6 pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-line)] bg-[var(--bg-card)] px-3.5 py-1 text-xs font-mono text-[var(--text-secondary)] mb-6">
-            <MapPin className="h-3.5 w-3.5 text-[#B8860B]" />
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-line)] bg-[var(--bg-card)] px-3.5 py-1 font-mono text-xs text-[var(--text-secondary)]">
+            <MapPin className="size-3.5 text-[#B8860B]" />
             <span>{SITE_CONFIG.location.serviceAreaText}</span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.15]">
+          <h1 className="font-serif text-4xl leading-[1.15] font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl md:text-6xl">
             {SITE_CONFIG.brand.tagline}
           </h1>
 
-          <p className="mt-6 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
             We build fast, bilingual (Assamese &amp; English) websites with
             built-in WhatsApp ordering and UPI for small physical businesses
             across Sibsagar, Dibrugarh, and Jorhat.
@@ -191,17 +191,17 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => scrollToSection("#intake")}
-              className="inline-flex items-center gap-2 rounded-md bg-[var(--text-primary)] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity cursor-pointer"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[var(--text-primary)] px-6 py-3 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90"
             >
-              Book a Free Shop Visit / Call <ArrowUpRight className="h-4 w-4" />
+              Book a Free Shop Visit / Call <ArrowUpRight className="size-4" />
             </button>
             <a
               href={SITE_CONFIG.brand.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-[var(--border-line)] bg-[var(--bg-card)] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition-colors"
+              className="inline-flex items-center gap-2 rounded-md border border-[var(--border-line)] bg-[var(--bg-card)] px-6 py-3 text-xs font-semibold tracking-wider text-[var(--text-primary)] uppercase transition-colors hover:bg-[var(--bg-surface)]"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-600" />
+              <MessageCircle className="size-4 text-emerald-600" />
               Chat on WhatsApp
             </a>
           </div>
@@ -213,9 +213,9 @@ export default function HomePage() {
         id="differentiators"
         className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 py-20"
       >
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="mx-auto max-w-6xl px-6">
           <div className="mb-12">
-            <span className="text-xs font-mono font-medium uppercase tracking-widest text-[var(--text-secondary)]">
+            <span className="font-mono text-xs font-medium tracking-widest text-[var(--text-secondary)] uppercase">
               Built for Upper Assam
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold text-[var(--text-primary)]">
@@ -223,17 +223,17 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SITE_CONFIG.differentiators.map((item) => (
               <div
                 key={item.title}
                 className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 shadow-sm"
               >
-                <Store className="h-6 w-6 text-[#B8860B] mb-4" />
-                <h3 className="text-lg font-serif font-bold text-[var(--text-primary)]">
+                <Store className="mb-4 size-6 text-[#B8860B]" />
+                <h3 className="font-serif text-lg font-bold text-[var(--text-primary)]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {item.description}
                 </p>
               </div>
@@ -243,9 +243,9 @@ export default function HomePage() {
       </section>
 
       {/* Packages, Founding Offer & Care Plans */}
-      <section id="packages" className="max-w-6xl mx-auto px-6 py-20">
+      <section id="packages" className="mx-auto max-w-6xl px-6 py-20">
         <div className="mb-10">
-          <span className="text-xs font-mono font-medium uppercase tracking-widest text-[var(--text-secondary)]">
+          <span className="font-mono text-xs font-medium tracking-widest text-[var(--text-secondary)] uppercase">
             Fixed Upfront Pricing
           </span>
           <h2 className="mt-2 font-serif text-3xl font-bold text-[var(--text-primary)]">
@@ -254,10 +254,10 @@ export default function HomePage() {
         </div>
 
         {/* 30% Founding-Client Offer Banner */}
-        <div className="mb-10 rounded-xl border border-[#B8860B]/40 bg-[#B8860B]/10 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="mb-10 flex flex-col gap-4 rounded-xl border border-[#B8860B]/40 bg-[#B8860B]/10 p-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#B8860B]">
-              <Sparkles className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-[#B8860B] uppercase">
+              <Sparkles className="size-3.5" />
               <span>{SITE_CONFIG.foundingOffer.badge}</span>
             </div>
             <h3 className="mt-1 font-serif text-xl font-bold text-[var(--text-primary)]">
@@ -269,18 +269,18 @@ export default function HomePage() {
           </div>
           <a
             href="#intake"
-            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90"
           >
-            Claim Founding Slot <ArrowUpRight className="h-4 w-4" />
+            Claim Founding Slot <ArrowUpRight className="size-4" />
           </a>
         </div>
 
         {/* Build Packages Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SITE_CONFIG.packages.map((pkg) => (
             <div
               key={pkg.id}
-              className={`rounded-xl border p-6 flex flex-col justify-between bg-[var(--bg-card)] ${
+              className={`flex flex-col justify-between rounded-xl border bg-[var(--bg-card)] p-6 ${
                 pkg.featured
                   ? "border-[#B8860B] shadow-md"
                   : "border-[var(--border-line)] shadow-sm"
@@ -292,7 +292,7 @@ export default function HomePage() {
                     {pkg.name}
                   </h3>
                   {pkg.featured && (
-                    <span className="rounded-full bg-[#B8860B]/15 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-[#B8860B]">
+                    <span className="rounded-full bg-[#B8860B]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#B8860B]">
                       Popular
                     </span>
                   )}
@@ -303,18 +303,18 @@ export default function HomePage() {
                     {pkg.foundingPrice ?? pkg.regularPrice}
                   </span>
                   {pkg.foundingPrice && (
-                    <span className="font-mono text-sm line-through text-[var(--text-secondary)]">
+                    <span className="font-mono text-sm text-[var(--text-secondary)] line-through">
                       {pkg.regularPrice}
                     </span>
                   )}
                 </div>
                 {pkg.foundingPrice && (
-                  <p className="mt-0.5 text-[11px] font-mono text-[#B8860B]">
+                  <p className="mt-0.5 font-mono text-[11px] text-[#B8860B]">
                     Founding-client rate (30% off)
                   </p>
                 )}
 
-                <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {pkg.description}
                 </p>
 
@@ -324,7 +324,7 @@ export default function HomePage() {
                       key={item}
                       className="flex items-start gap-2 text-xs text-[var(--text-secondary)]"
                     >
-                      <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 mt-0.5" />
+                      <Check className="mt-0.5 size-3.5 shrink-0 text-emerald-600" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -333,9 +333,9 @@ export default function HomePage() {
 
               <a
                 href="#intake"
-                className="mt-6 inline-flex items-center justify-center gap-1.5 rounded-md border border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] hover:bg-[var(--bg-canvas)] transition-colors"
+                className="mt-6 inline-flex items-center justify-center gap-1.5 rounded-md border border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold tracking-wider text-[var(--text-primary)] uppercase transition-colors hover:bg-[var(--bg-canvas)]"
               >
-                Select {pkg.name} <ArrowUpRight className="h-3.5 w-3.5" />
+                Select {pkg.name} <ArrowUpRight className="size-3.5" />
               </a>
             </div>
           ))}
@@ -343,13 +343,13 @@ export default function HomePage() {
 
         {/* Maintenance / Care Plans (Coming Soon) */}
         <div className="mt-14 rounded-xl border border-[var(--border-line)] bg-[var(--bg-surface)]/50 p-6 md:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="inline-flex items-center gap-2">
                 <h3 className="font-serif text-2xl font-bold text-[var(--text-primary)]">
                   Maintenance &amp; Care Plans
                 </h3>
-                <span className="rounded-full border border-[var(--border-line)] bg-[var(--bg-card)] px-2.5 py-0.5 text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
+                <span className="rounded-full border border-[var(--border-line)] bg-[var(--bg-card)] px-2.5 py-0.5 font-mono text-[11px] tracking-wider text-[var(--text-secondary)] uppercase">
                   {SITE_CONFIG.carePlans.statusLabel}
                 </span>
               </div>
@@ -359,7 +359,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {SITE_CONFIG.carePlans.plans.map((plan) => (
               <div
                 key={plan.id}
@@ -373,10 +373,10 @@ export default function HomePage() {
                     {plan.monthlyPrice}
                   </span>
                 </div>
-                <p className="text-[11px] font-mono text-[var(--text-secondary)] mt-0.5">
+                <p className="mt-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
                   {plan.yearlyNote}
                 </p>
-                <p className="mt-2.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {plan.description}
                 </p>
               </div>
@@ -390,9 +390,9 @@ export default function HomePage() {
         id="portfolio"
         className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/30 py-20"
       >
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="mx-auto max-w-6xl px-6">
           <div className="mb-12">
-            <span className="text-xs font-mono font-medium uppercase tracking-widest text-[var(--text-secondary)]">
+            <span className="font-mono text-xs font-medium tracking-widest text-[var(--text-secondary)] uppercase">
               Portfolio &amp; Founding Slots
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold text-[var(--text-primary)]">
@@ -400,19 +400,19 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {SITE_CONFIG.portfolio.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] overflow-hidden flex flex-col justify-between"
+                className="flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)]"
               >
                 <div className="p-6">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono uppercase text-[var(--text-secondary)]">
+                    <span className="font-mono text-xs text-[var(--text-secondary)] uppercase">
                       {item.category}
                     </span>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-mono ${
+                      className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] ${
                         item.status === "live"
                           ? "bg-emerald-500/15 text-emerald-700"
                           : "bg-[#B8860B]/15 text-[#B8860B]"
@@ -424,17 +424,17 @@ export default function HomePage() {
                   <h4 className="mt-2 font-serif text-2xl font-bold text-[var(--text-primary)]">
                     {item.title}
                   </h4>
-                  <p className="text-xs font-mono text-[var(--text-secondary)] mt-0.5">
+                  <p className="mt-0.5 font-mono text-xs text-[var(--text-secondary)]">
                     {item.location}
                   </p>
-                  <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {item.summary}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-primary)]"
+                        className="rounded bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-primary)]"
                       >
                         {tag}
                       </span>
@@ -452,9 +452,9 @@ export default function HomePage() {
         id="team"
         className="border-t border-[var(--border-subtle)] py-20"
       >
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="mx-auto max-w-6xl px-6">
           <div className="mb-12">
-            <span className="text-xs font-mono font-medium uppercase tracking-widest text-[var(--text-secondary)]">
+            <span className="font-mono text-xs font-medium tracking-widest text-[var(--text-secondary)] uppercase">
               Founders
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold text-[var(--text-primary)]">
@@ -462,26 +462,26 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {SITE_CONFIG.founders.map((founder) => (
               <div
                 key={founder.name}
                 className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6"
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-[var(--text-primary)] text-[var(--bg-canvas)] flex items-center justify-center font-bold text-sm">
+                  <div className="flex size-10 items-center justify-center rounded-full bg-[var(--text-primary)] text-sm font-bold text-[var(--bg-canvas)]">
                     {founder.name.slice(0, 2).toUpperCase()}
                   </div>
                   <div>
                     <h4 className="font-serif text-lg font-bold text-[var(--text-primary)]">
                       {founder.name}
                     </h4>
-                    <p className="text-xs text-[var(--text-secondary)] font-mono">
+                    <p className="font-mono text-xs text-[var(--text-secondary)]">
                       {founder.role}
                     </p>
                   </div>
                 </div>
-                <p className="mt-4 text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {founder.bio}
                 </p>
               </div>
@@ -495,9 +495,9 @@ export default function HomePage() {
         id="intake"
         className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 py-20"
       >
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="text-center mb-10">
-            <span className="text-xs font-mono font-medium uppercase tracking-widest text-[var(--text-secondary)]">
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="mb-10 text-center">
+            <span className="font-mono text-xs font-medium tracking-widest text-[var(--text-secondary)] uppercase">
               Direct Project Intake
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold text-[var(--text-primary)]">
@@ -509,7 +509,7 @@ export default function HomePage() {
                 href={SITE_CONFIG.brand.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline font-medium text-[var(--text-primary)]"
+                className="font-medium text-[var(--text-primary)] underline"
               >
                 message us directly on WhatsApp
               </a>

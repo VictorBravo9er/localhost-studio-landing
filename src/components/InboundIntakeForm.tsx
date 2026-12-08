@@ -65,11 +65,11 @@ export default function InboundIntakeForm() {
   if (submitted) {
     return (
       <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-8 text-center shadow-sm">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-[#9C9583]" />
-        <h3 className="mt-4 text-2xl font-serif font-bold text-[var(--text-primary)]">
+        <CheckCircle2 className="mx-auto size-12 text-[#9C9583]" />
+        <h3 className="mt-4 font-serif text-2xl font-bold text-[var(--text-primary)]">
           Inquiry Successfully Dispatched
         </h3>
-        <p className="mt-2 text-sm text-[var(--text-secondary)] max-w-md mx-auto">
+        <p className="mx-auto mt-2 max-w-md text-sm text-[var(--text-secondary)]">
           Thank you! RickSnap & VictorBravo9er have received your project
           details. We will inspect your requirements and send a technical review
           & proposal to <strong>{formData.email}</strong>.
@@ -80,7 +80,7 @@ export default function InboundIntakeForm() {
             setSubmitted(false);
             setStep(1);
           }}
-          className="mt-6 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity"
+          className="mt-6 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90"
         >
           Submit Another Request
         </button>
@@ -89,13 +89,13 @@ export default function InboundIntakeForm() {
   }
 
   return (
-    <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 md:p-8 shadow-sm">
+    <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 shadow-sm md:p-8">
       <div className="mb-6 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
         <div>
-          <span className="text-xs font-mono font-medium uppercase tracking-widest text-[var(--text-secondary)]">
+          <span className="font-mono text-xs font-medium tracking-widest text-[var(--text-secondary)] uppercase">
             Step {step} of 3
           </span>
-          <h3 className="text-lg font-serif font-bold text-[var(--text-primary)]">
+          <h3 className="font-serif text-lg font-bold text-[var(--text-primary)]">
             {step === 1 && "Business & Contact Info"}
             {step === 2 && "Project Category & Goals"}
             {step === 3 && "Timeline & Scope Details"}
@@ -127,7 +127,7 @@ export default function InboundIntakeForm() {
             <div>
               <label
                 htmlFor="intake-company-name"
-                className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
               >
                 Company / Business Name *
               </label>
@@ -142,11 +142,11 @@ export default function InboundIntakeForm() {
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
                 <label
                   htmlFor="intake-contact-name"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
                 >
                   Contact Person Name *
                 </label>
@@ -164,7 +164,7 @@ export default function InboundIntakeForm() {
               <div>
                 <label
                   htmlFor="intake-email"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
                 >
                   Email Address *
                 </label>
@@ -180,11 +180,11 @@ export default function InboundIntakeForm() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
                 <label
                   htmlFor="intake-phone"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
                 >
                   Phone (Optional)
                 </label>
@@ -201,7 +201,7 @@ export default function InboundIntakeForm() {
               <div>
                 <label
                   htmlFor="intake-website"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
                 >
                   Current Website (If any)
                 </label>
@@ -223,7 +223,7 @@ export default function InboundIntakeForm() {
             <div>
               <label
                 htmlFor="intake-business-type"
-                className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
               >
                 Industry / Business Sector
               </label>
@@ -253,10 +253,10 @@ export default function InboundIntakeForm() {
             </div>
 
             <div>
-              <div className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+              <div className="mb-2 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
                 Project Classification
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {[
                   {
                     id: "new_app",
@@ -301,10 +301,10 @@ export default function InboundIntakeForm() {
             </div>
 
             <div>
-              <div className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+              <div className="mb-2 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
                 Budget Allocation
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {[
                   "₹2,999 (Site Rescue)",
                   "₹10k–₹15k (Starter)",
@@ -335,7 +335,7 @@ export default function InboundIntakeForm() {
             <div>
               <label
                 htmlFor="intake-target-timeline"
-                className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
               >
                 Target Launch Timeline
               </label>
@@ -360,7 +360,7 @@ export default function InboundIntakeForm() {
             <div>
               <label
                 htmlFor="intake-scope-details"
-                className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1"
+                className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
               >
                 Project Scope & Pain Points *
               </label>
@@ -377,14 +377,14 @@ export default function InboundIntakeForm() {
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-4 border-t border-[var(--border-subtle)]">
+        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
           {step > 1 ? (
             <button
               type="button"
               onClick={() => setStep((s) => s - 1)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase hover:text-[var(--text-primary)]"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back
+              <ArrowLeft className="size-3.5" /> Back
             </button>
           ) : (
             <div />
@@ -394,23 +394,23 @@ export default function InboundIntakeForm() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90"
             >
-              Continue <ArrowRight className="h-3.5 w-3.5" />
+              Continue <ArrowRight className="size-3.5" />
             </button>
           ) : (
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-6 py-2.5 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {loading ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" /> Submitting...
+                  <Loader2 className="size-3.5 animate-spin" /> Submitting...
                 </>
               ) : (
                 <>
-                  Dispatch Inquiry <ArrowRight className="h-3.5 w-3.5" />
+                  Dispatch Inquiry <ArrowRight className="size-3.5" />
                 </>
               )}
             </button>
