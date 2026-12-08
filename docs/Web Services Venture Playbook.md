@@ -4,15 +4,15 @@ Dec 7, 2026 · @Viki
 
 ## Summary
 
-Launch a two-founder web studio that sells fixed-price websites, online stores and custom apps to small businesses in Sibsagar, Dibrugarh and Jorhat, and use three discounted founding clients to build a portfolio fast. Year 1 is about proof and brand, not income.
+Launch a two-founder web studio that sells fixed-price websites, online stores and custom apps to small businesses in Sibsagar, Dibrugarh and Jorhat, and use a 3-4 month founding-client offer (through March 2027) to build a portfolio fast. Year 1 is about proof and brand, not income.
 
 | Decision | Recommendation |
 | --- | --- |
 | Name | **LocalHost Studio** (chosen; domain, handles and trademark still to check) |
 | Build packages | Starter ₹14,999 · Business ₹29,999 · Store ₹59,999 · Custom apps from ₹1,00,000 |
 | Maintenance (optional, separate contract) | Basic ₹2,000/mo · Standard ₹4,500/mo · Store/App ₹9,000/mo; 15% off if paid yearly |
-| Founding offer | 30% off for the first 3 clients, in return for a case study, a testimonial and a social post |
-| Payment | 50% before work starts, 50% at handoff (3 milestones for projects above ₹60,000) |
+| Founding offer | 30% off for clients signed in the first 3-4 months (through March 2027), in return for a case study, a testimonial and a social post |
+| Payment | 50% before work starts, 50% at handoff (further split negotiable before drafting the final contract) |
 | Capacity rule | 2 projects at a time; a 3rd only with a delivery buffer agreed in writing |
 | Year-1 outlook | 5-10 projects, about ₹1.4 lakh to ₹5.1 lakh revenue across three scenarios |
 | First hire | Marketing/PR person once about ₹1 lakh is collected; commission-only before that |
@@ -114,7 +114,7 @@ Three fixed-price build packages sit in the middle of the Indian small-business 
 
 ### Build packages
 
-| Package | List price | Founding price (30% off, first 3 clients) | What is included | Typical time |
+| Package | List price | Founding price (30% off, Dec 2026 - Mar 2027) | What is included | Typical time |
 | --- | --- | --- | --- | --- |
 | **Starter: Online Presence** | ₹14,999 | ₹10,499 | Up to 5 pages, mobile-first, contact form, WhatsApp button, Google Business Profile setup, basic SEO, analytics | 7-10 days |
 | **Business** | ₹29,999 | ₹20,999 | Up to 10 pages with editable CMS, gallery or menu or catalog, enquiry forms, Assamese and English versions, speed tuning, analytics | 2-3 weeks |
@@ -147,8 +147,8 @@ WordPress sites running more than 8 plugins add ₹1,000 a month. Hosting and do
 
 ### Payment terms
 
-- Up to ₹60,000: 50% before work starts, 50% at handoff
-- Above ₹60,000: 40% before work, 30% at staging approval, 30% at handoff
+- Standard proposal: 50% before work starts, 50% at handoff
+- If a client requests smaller instalments, we can negotiate a custom milestone split before drafting the final contract (keep the standard 50/50 in the initial contract draft)
 - Final files, admin credentials and the live switch are released after the last payment
 
 ### What this earns in year 1
@@ -165,14 +165,14 @@ Treat year 1 as a brand-building year. My rough effort estimates (assumptions, n
 
 ## Getting the first clients with no budget
 
-Spend time, not money: 15 personal contacts a week, a free audit as the opener, and three discounted founding clients who become your proof. Aim to sign the first by late January and all three by the end of February.
+Spend time, not money: 15 personal contacts a week, a free audit as the opener, and a 3-4 month founding-client discount (through March 2027) to build your initial proof. Aim to sign the first by late January and at least three by the end of February.
 
 ### The loop
 
 1. **Build a target list.** Use Google Maps to find 30 businesses per town with no website, a dead link or a slow site. Track name, type, owner, phone, the problem you saw and status in Trello.
 2. **Open with a free, specific note.** A 60-second WhatsApp voice or video note showing what a customer sees on a phone, plus one concrete fix. Personal, never mass-forwarded, and stop at the first "no".
 3. **Visit in person.** Go between Tuesday and Thursday mornings, before the lunch rush. Show a labeled sample site on your phone (build one each for a restaurant, a clinic and a shop with an invented brand, not a real one).
-4. **Offer the founding deal.** Three slots at 30% off, in return for a case study, a written testimonial, before-and-after screenshots, one social post and a Google review.
+4. **Offer the founding deal.** 30% off for clients signed in the first 3-4 months (through March 2027), in return for a case study, a written testimonial, before-and-after screenshots, one social post and a Google review.
 5. **Turn every delivery into content.** One short video, one case-study page, one Google Business Profile post. The marketing hire owns this.
 6. **Reward referrals.** A 5% credit on the referrer's next invoice, up to ₹3,000.
 
@@ -290,8 +290,7 @@ Proposal {ref} ("Schedule A"). Anything not listed there is out of scope.
 
 2. FEES AND PAYMENT
 2.1 Total fee: INR {amount} plus GST where applicable.
-2.2 Payment: {50}% on signing; {50}% before go-live. (Projects above INR 60,000:
-    40% / 30% at staging approval / 30% before go-live.)
+2.2 Payment: {50}% on signing; {50}% before go-live.
 2.3 Invoices are due in {7} days. Overdue amounts carry interest of {1.5}% per
     month, and the Studio may pause work until paid.
 2.4 The deposit is non-refundable once work has started. The live launch, final
