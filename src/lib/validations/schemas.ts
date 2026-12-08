@@ -7,8 +7,14 @@ export const InboundIntakeSchema = z.object({
   company_name: z.string().min(2, "Company / Business name is required"),
   website: z.string().url("Must be a valid URL").optional().or(z.literal("")),
   business_type: z.string().min(2, "Business category is required"),
-  project_type: z.enum(["new_app", "upgrade_redesign", "landing_optimization"]),
-  budget_range: z.enum(["$2k-$5k", "$5k-$10k", "$10k+"]),
+  project_type: z.enum(["new_app", "upgrade_redesign", "landing_optimization", "site_rescue"]),
+  budget_range: z.enum([
+    "₹2,999 (Site Rescue)",
+    "₹10k–₹15k (Starter)",
+    "₹21k–₹30k (Business)",
+    "₹42k–₹60k (Store)",
+    "₹1,00,000+ (Custom)",
+  ]),
   target_timeline: z.string().optional().default("Within 1-2 months"),
   scope_details: z.string().min(15, "Please share at least a sentence or two about your project needs"),
 });

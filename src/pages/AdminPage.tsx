@@ -115,9 +115,9 @@ export default function AdminPage() {
     const clientName = inq.client?.name || "Client";
     const company = inq.client?.company_name || "your business";
     setReplyInquiryId(inq.id);
-    setReplySubject(`R&V Studio Technical Proposal: ${company} Web Project`);
+    setReplySubject(`LocalHost Studio Technical Proposal: ${company} Web Project`);
     setReplyBody(
-      `Hi ${clientName},\n\nThank you for reaching out to R&V Studio. RickSnap and VictorBravo9er have reviewed your requirements for ${company}.\n\nBased on your project scope, we recommend an optimized Vite & React architecture with clean mobile responsiveness and streamlined client capture.\n\nWe would be glad to share an interactive architecture diagram and proposal roadmap with you. Are you available for a brief 15-minute call this week?\n\nBest regards,\nRickSnap & VictorBravo9er\nR&V Studio (rvstudio.site)`
+      `Hi ${clientName},\n\nThank you for reaching out to LocalHost Studio. RickSnap and VictorBravo9er have reviewed your requirements for ${company}.\n\nBased on your project scope, we recommend an optimized Vite & React architecture with clean mobile responsiveness and streamlined client capture.\n\nWe would be glad to share an interactive architecture diagram and proposal roadmap with you. Are you available for a brief 15-minute call this week?\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`
     );
   };
 

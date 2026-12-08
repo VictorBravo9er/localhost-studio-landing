@@ -17,7 +17,7 @@ export default function InboundIntakeForm() {
     website: "",
     business_type: "Restaurant / Hospitality",
     project_type: "upgrade_redesign",
-    budget_range: "$5k-$10k",
+    budget_range: "₹21k–₹30k (Business)",
     target_timeline: "Within 1-2 months",
     scope_details: "",
   });
@@ -212,11 +212,12 @@ export default function InboundIntakeForm() {
               <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
                 Project Classification
               </label>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {[
-                  { id: "new_app", title: "New Custom Web App", desc: "Built from scratch: booking, ordering, or client portal." },
-                  { id: "upgrade_redesign", title: "Modernization & Redesign", desc: "Revamp slow WordPress or legacy site into modern Next.js." },
-                  { id: "landing_optimization", title: "Landing & Upkeep", desc: "High-converting single-page experience with monthly maintenance." },
+                  { id: "new_app", title: "New Storefront / Web App", desc: "Online store with UPI, WhatsApp ordering, or custom booking portal." },
+                  { id: "upgrade_redesign", title: "Business Website / Redesign", desc: "Multi-page local business site or revamp of a slow legacy site." },
+                  { id: "landing_optimization", title: "Starter: Online Presence", desc: "Fast mobile-first site with Google Maps & WhatsApp click-to-chat." },
+                  { id: "site_rescue", title: "Site Rescue Audit (₹2,999)", desc: "Speed, mobile & SEO audit—credited 100% toward a redesign." },
                 ].map((opt) => (
                   <div
                     key={opt.id}
@@ -238,8 +239,14 @@ export default function InboundIntakeForm() {
               <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
                 Budget Allocation
               </label>
-              <div className="grid grid-cols-3 gap-3">
-                {["$2k-$5k", "$5k-$10k", "$10k+"].map((b) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {[
+                  "₹2,999 (Site Rescue)",
+                  "₹10k–₹15k (Starter)",
+                  "₹21k–₹30k (Business)",
+                  "₹42k–₹60k (Store)",
+                  "₹1,00,000+ (Custom)",
+                ].map((b) => (
                   <button
                     key={b}
                     type="button"

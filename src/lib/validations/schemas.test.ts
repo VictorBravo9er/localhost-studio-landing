@@ -13,7 +13,7 @@ describe("InboundIntakeSchema", () => {
       company_name: "Acme Corp",
       business_type: "Retail",
       project_type: "new_app",
-      budget_range: "$5k-$10k",
+      budget_range: "₹21k–₹30k (Business)",
       scope_details: "We need an end-to-end ordering portal for clients.",
     };
 
