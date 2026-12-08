@@ -21,7 +21,8 @@
         "noTailwindConflictingClasses": "error",
         "useTailwindShorthandClasses": "warn",
         "noTailwindLegacyUtilities": "warn",
-        "noTailwindLegacyImportant": "warn"
+        "noTailwindLegacyImportant": "warn",
+        "useTailwindVariablesShorthand": "warn"
       }
     }
   },

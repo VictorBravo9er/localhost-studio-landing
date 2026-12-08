@@ -64,12 +64,12 @@ export default function InboundIntakeForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-8 text-center shadow-sm">
+      <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-8 text-center shadow-sm">
         <CheckCircle2 className="mx-auto size-12 text-[#9C9583]" />
-        <h3 className="mt-4 font-serif text-2xl font-bold text-[var(--text-primary)]">
+        <h3 className="mt-4 font-serif text-2xl font-bold text-(--text-primary)">
           Inquiry Successfully Dispatched
         </h3>
-        <p className="mx-auto mt-2 max-w-md text-sm text-[var(--text-secondary)]">
+        <p className="mx-auto mt-2 max-w-md text-sm text-(--text-secondary)">
           Thank you! RickSnap & VictorBravo9er have received your project
           details. We will inspect your requirements and send a technical review
           & proposal to <strong>{formData.email}</strong>.
@@ -80,7 +80,7 @@ export default function InboundIntakeForm() {
             setSubmitted(false);
             setStep(1);
           }}
-          className="mt-6 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90"
+          className="mt-6 rounded-md bg-(--text-primary) px-5 py-2.5 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90"
         >
           Submit Another Request
         </button>
@@ -89,13 +89,13 @@ export default function InboundIntakeForm() {
   }
 
   return (
-    <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 shadow-sm md:p-8">
-      <div className="mb-6 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+    <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-sm md:p-8">
+      <div className="mb-6 flex items-center justify-between border-b border-(--border-subtle) pb-4">
         <div>
-          <span className="font-mono text-xs font-medium tracking-widest text-[var(--text-secondary)] uppercase">
+          <span className="font-mono text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
             Step {step} of 3
           </span>
-          <h3 className="font-serif text-lg font-bold text-[var(--text-primary)]">
+          <h3 className="font-serif text-lg font-bold text-(--text-primary)">
             {step === 1 && "Business & Contact Info"}
             {step === 2 && "Project Category & Goals"}
             {step === 3 && "Timeline & Scope Details"}
@@ -106,9 +106,7 @@ export default function InboundIntakeForm() {
             <div
               key={s}
               className={`h-2 w-6 rounded-full transition-colors ${
-                s <= step
-                  ? "bg-[var(--text-primary)]"
-                  : "bg-[var(--border-subtle)]"
+                s <= step ? "bg-(--text-primary)" : "bg-(--border-subtle)"
               }`}
             />
           ))}
@@ -127,7 +125,7 @@ export default function InboundIntakeForm() {
             <div>
               <label
                 htmlFor="intake-company-name"
-                className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
+                className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
               >
                 Company / Business Name *
               </label>
@@ -138,7 +136,7 @@ export default function InboundIntakeForm() {
                 placeholder="e.g. Bella Tavola Ristorante"
                 value={formData.company_name}
                 onChange={(e) => updateField("company_name", e.target.value)}
-                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
               />
             </div>
 
@@ -146,7 +144,7 @@ export default function InboundIntakeForm() {
               <div>
                 <label
                   htmlFor="intake-contact-name"
-                  className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
                 >
                   Contact Person Name *
                 </label>
@@ -157,14 +155,14 @@ export default function InboundIntakeForm() {
                   placeholder="e.g. Marco Rossi"
                   value={formData.name}
                   onChange={(e) => updateField("name", e.target.value)}
-                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                  className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="intake-email"
-                  className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
                 >
                   Email Address *
                 </label>
@@ -175,7 +173,7 @@ export default function InboundIntakeForm() {
                   placeholder="marco@bellatavola.com"
                   value={formData.email}
                   onChange={(e) => updateField("email", e.target.value)}
-                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                  className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
                 />
               </div>
             </div>
@@ -184,7 +182,7 @@ export default function InboundIntakeForm() {
               <div>
                 <label
                   htmlFor="intake-phone"
-                  className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
                 >
                   Phone (Optional)
                 </label>
@@ -194,14 +192,14 @@ export default function InboundIntakeForm() {
                   placeholder="+1 (555) 234-5678"
                   value={formData.phone}
                   onChange={(e) => updateField("phone", e.target.value)}
-                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                  className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="intake-website"
-                  className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
                 >
                   Current Website (If any)
                 </label>
@@ -211,7 +209,7 @@ export default function InboundIntakeForm() {
                   placeholder="https://..."
                   value={formData.website}
                   onChange={(e) => updateField("website", e.target.value)}
-                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                  className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
                 />
               </div>
             </div>
@@ -223,7 +221,7 @@ export default function InboundIntakeForm() {
             <div>
               <label
                 htmlFor="intake-business-type"
-                className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
+                className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
               >
                 Industry / Business Sector
               </label>
@@ -231,7 +229,7 @@ export default function InboundIntakeForm() {
                 id="intake-business-type"
                 value={formData.business_type}
                 onChange={(e) => updateField("business_type", e.target.value)}
-                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none"
+                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none"
               >
                 <option value="Restaurant / Hospitality">
                   Restaurant / Hospitality / Cafe
@@ -253,7 +251,7 @@ export default function InboundIntakeForm() {
             </div>
 
             <div>
-              <div className="mb-2 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
+              <div className="mb-2 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase">
                 Project Classification
               </div>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -285,14 +283,14 @@ export default function InboundIntakeForm() {
                     onClick={() => updateField("project_type", opt.id)}
                     className={`cursor-pointer rounded-lg border p-3.5 text-left transition-all ${
                       formData.project_type === opt.id
-                        ? "border-[var(--text-primary)] bg-[var(--bg-surface)]"
-                        : "border-[var(--border-subtle)] hover:border-[var(--border-line)]"
+                        ? "border-(--text-primary) bg-(--bg-surface)"
+                        : "border-(--border-subtle) hover:border-(--border-line)"
                     }`}
                   >
-                    <div className="text-xs font-bold text-[var(--text-primary)]">
+                    <div className="text-xs font-bold text-(--text-primary)">
                       {opt.title}
                     </div>
-                    <div className="mt-1 text-[11px] text-[var(--text-secondary)]">
+                    <div className="mt-1 text-[11px] text-(--text-secondary)">
                       {opt.desc}
                     </div>
                   </button>
@@ -301,7 +299,7 @@ export default function InboundIntakeForm() {
             </div>
 
             <div>
-              <div className="mb-2 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
+              <div className="mb-2 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase">
                 Budget Allocation
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -318,8 +316,8 @@ export default function InboundIntakeForm() {
                     onClick={() => updateField("budget_range", b)}
                     className={`rounded-md border py-2 text-xs font-semibold transition-all ${
                       formData.budget_range === b
-                        ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-canvas)]"
-                        : "border-[var(--border-line)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
+                        ? "border-(--text-primary) bg-(--text-primary) text-(--bg-canvas)"
+                        : "border-(--border-line) text-(--text-primary) hover:bg-(--bg-surface)"
                     }`}
                   >
                     {b}
@@ -335,7 +333,7 @@ export default function InboundIntakeForm() {
             <div>
               <label
                 htmlFor="intake-target-timeline"
-                className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
+                className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
               >
                 Target Launch Timeline
               </label>
@@ -343,7 +341,7 @@ export default function InboundIntakeForm() {
                 id="intake-target-timeline"
                 value={formData.target_timeline}
                 onChange={(e) => updateField("target_timeline", e.target.value)}
-                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none"
+                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none"
               >
                 <option value="Urgent (Within 2-3 weeks)">
                   Urgent (Within 2-3 weeks)
@@ -360,7 +358,7 @@ export default function InboundIntakeForm() {
             <div>
               <label
                 htmlFor="intake-scope-details"
-                className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
+                className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
               >
                 Project Scope & Pain Points *
               </label>
@@ -371,18 +369,18 @@ export default function InboundIntakeForm() {
                 placeholder="What challenges are you looking to solve? (e.g. mobile conversion, sluggish loading, automated bookings, refreshed brand look...)"
                 value={formData.scope_details}
                 onChange={(e) => updateField("scope_details", e.target.value)}
-                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
               />
             </div>
           </div>
         )}
 
-        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
+        <div className="flex items-center justify-between border-t border-(--border-subtle) pt-4">
           {step > 1 ? (
             <button
               type="button"
               onClick={() => setStep((s) => s - 1)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-(--text-secondary) uppercase hover:text-(--text-primary)"
             >
               <ArrowLeft className="size-3.5" /> Back
             </button>
@@ -394,7 +392,7 @@ export default function InboundIntakeForm() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-md bg-(--text-primary) px-5 py-2.5 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90"
             >
               Continue <ArrowRight className="size-3.5" />
             </button>
@@ -402,7 +400,7 @@ export default function InboundIntakeForm() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-6 py-2.5 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md bg-(--text-primary) px-6 py-2.5 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {loading ? (
                 <>

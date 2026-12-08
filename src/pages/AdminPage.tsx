@@ -196,20 +196,20 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] p-6 md:p-12">
+    <div className="min-h-screen bg-(--bg-canvas) p-6 md:p-12">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-8 md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-4 border-b border-(--border-subtle) pb-8 md:flex-row md:items-center">
           <div>
             <div className="flex items-center gap-3">
-              <span className="font-serif text-2xl font-bold text-[var(--text-primary)]">
+              <span className="font-serif text-2xl font-bold text-(--text-primary)">
                 R&amp;V Studio
               </span>
-              <span className="rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-0.5 font-mono text-xs font-medium text-[var(--text-secondary)]">
+              <span className="rounded-full border border-(--border-line) bg-(--bg-surface) px-3 py-0.5 font-mono text-xs font-medium text-(--text-secondary)">
                 Admin Control Room
               </span>
             </div>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            <p className="mt-1 text-sm text-(--text-secondary)">
               Scene 1 Inbound Review &bull; Scene 2 Agentic Outbound LLM Pitch
               Engine
             </p>
@@ -221,13 +221,13 @@ export default function AdminPage() {
                 fetchInquiries();
                 fetchLeads();
               }}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-line)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-(--border-line) bg-(--bg-card) px-3 py-2 text-xs font-medium text-(--text-primary) transition-colors hover:bg-(--bg-surface)"
             >
               <RefreshCw className="size-3.5" /> Refresh Data
             </button>
             <Link
               to="/"
-              className="rounded-md border border-[var(--border-line)] bg-[var(--bg-card)] px-4 py-2 text-xs font-semibold tracking-wider text-[var(--text-primary)] uppercase transition-colors hover:bg-[var(--bg-surface)]"
+              className="rounded-md border border-(--border-line) bg-(--bg-card) px-4 py-2 text-xs font-semibold tracking-wider text-(--text-primary) uppercase transition-colors hover:bg-(--bg-surface)"
             >
               &larr; View Client Portfolio
             </Link>
@@ -235,18 +235,18 @@ export default function AdminPage() {
         </div>
 
         {/* Tab Selector */}
-        <div className="mt-8 flex gap-4 border-b border-[var(--border-subtle)] pb-4">
+        <div className="mt-8 flex gap-4 border-b border-(--border-subtle) pb-4">
           <button
             type="button"
             onClick={() => setActiveTab("scene1")}
             className={`flex items-center gap-2 pb-2 text-sm font-semibold transition-colors ${
               activeTab === "scene1"
-                ? "border-b-2 border-[var(--text-primary)] text-[var(--text-primary)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "border-b-2 border-(--text-primary) text-(--text-primary)"
+                : "text-(--text-secondary) hover:text-(--text-primary)"
             }`}
           >
             <Mail className="size-4" /> Scene 1: Inbound Intake &amp; Dev Review
-            <span className="ml-1 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px]">
+            <span className="ml-1 rounded-full bg-(--bg-surface) px-2 py-0.5 font-mono text-[11px]">
               {inquiries.length}
             </span>
           </button>
@@ -255,13 +255,13 @@ export default function AdminPage() {
             onClick={() => setActiveTab("scene2")}
             className={`flex items-center gap-2 pb-2 text-sm font-semibold transition-colors ${
               activeTab === "scene2"
-                ? "border-b-2 border-[var(--text-primary)] text-[var(--text-primary)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "border-b-2 border-(--text-primary) text-(--text-primary)"
+                : "text-(--text-secondary) hover:text-(--text-primary)"
             }`}
           >
             <Sparkles className="size-4" /> Scene 2: Outbound CSV &amp; Agentic
             LLM Pitch Engine
-            <span className="ml-1 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px]">
+            <span className="ml-1 rounded-full bg-(--bg-surface) px-2 py-0.5 font-mono text-[11px]">
               {leads.length}
             </span>
           </button>
@@ -271,23 +271,23 @@ export default function AdminPage() {
         {activeTab === "scene1" && (
           <div className="mt-8 space-y-6">
             {scene1Notice && (
-              <div className="rounded-md border border-[var(--border-line)] bg-[var(--bg-card)] p-4 text-xs font-medium text-[var(--text-primary)]">
+              <div className="rounded-md border border-(--border-line) bg-(--bg-card) p-4 text-xs font-medium text-(--text-primary)">
                 {scene1Notice}
               </div>
             )}
 
-            <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 shadow-sm">
-              <h3 className="mb-4 font-serif text-lg font-bold text-[var(--text-primary)]">
+            <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-sm">
+              <h3 className="mb-4 font-serif text-lg font-bold text-(--text-primary)">
                 Inbound Inquiries Queue ({inquiries.length})
               </h3>
 
               {loadingInquiries ? (
-                <div className="flex items-center justify-center gap-2 py-12 text-center text-xs text-[var(--text-secondary)]">
+                <div className="flex items-center justify-center gap-2 py-12 text-center text-xs text-(--text-secondary)">
                   <Loader2 className="size-4 animate-spin" /> Loading inquiries
                   from Supabase...
                 </div>
               ) : inquiries.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-[var(--border-line)] py-12 text-center text-xs text-[var(--text-secondary)]">
+                <div className="rounded-lg border border-dashed border-(--border-line) py-12 text-center text-xs text-(--text-secondary)">
                   <Inbox className="mx-auto mb-2 size-8 opacity-50" />
                   No inbound inquiries in the database yet. Fill out the project
                   intake form on the portfolio page to test!
@@ -297,20 +297,20 @@ export default function AdminPage() {
                   {inquiries.map((inq) => (
                     <div
                       key={inq.id}
-                      className="space-y-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 p-5"
+                      className="space-y-3 rounded-lg border border-(--border-subtle) bg-(--bg-surface)/50 p-5"
                     >
-                      <div className="flex flex-col justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 md:flex-row md:items-center">
+                      <div className="flex flex-col justify-between gap-2 border-b border-(--border-subtle) pb-3 md:flex-row md:items-center">
                         <div>
-                          <span className="font-serif text-base font-bold text-[var(--text-primary)]">
+                          <span className="font-serif text-base font-bold text-(--text-primary)">
                             {inq.client?.company_name || "Unknown Company"}
                           </span>
-                          <span className="ml-3 font-mono text-xs text-[var(--text-secondary)]">
+                          <span className="ml-3 font-mono text-xs text-(--text-secondary)">
                             {inq.client?.name} &bull; {inq.client?.email}{" "}
                             {inq.client?.phone ? `(${inq.client.phone})` : ""}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="rounded border border-[var(--border-line)] bg-[var(--bg-card)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)]">
+                          <span className="rounded border border-(--border-line) bg-(--bg-card) px-2.5 py-0.5 font-mono text-[11px] text-(--text-primary)">
                             {inq.budget_range}
                           </span>
                           <span
@@ -325,7 +325,7 @@ export default function AdminPage() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 gap-2 font-mono text-xs text-[var(--text-secondary)] sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-2 font-mono text-xs text-(--text-secondary) sm:grid-cols-2">
                         <div>
                           <strong>Category:</strong> {inq.business_type}
                         </div>
@@ -344,7 +344,7 @@ export default function AdminPage() {
                         ) : null}
                       </div>
 
-                      <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                      <p className="text-xs leading-relaxed text-(--text-secondary)">
                         <strong>Requirements:</strong> {inq.scope_details}
                       </p>
 
@@ -358,7 +358,7 @@ export default function AdminPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenReplyModal(inq)}
-                            className="inline-flex items-center gap-2 rounded-md bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90"
+                            className="inline-flex items-center gap-2 rounded-md bg-(--text-primary) px-4 py-2 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90"
                           >
                             Review &amp; Compose Reply Proposal{" "}
                             <Send className="size-3.5" />
@@ -374,15 +374,15 @@ export default function AdminPage() {
             {/* Dev Review & Reply Modal */}
             {replyInquiryId && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-                <div className="w-full max-w-2xl space-y-4 rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 shadow-xl">
-                  <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-                    <h4 className="font-serif text-lg font-bold text-[var(--text-primary)]">
+                <div className="w-full max-w-2xl space-y-4 rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-xl">
+                  <div className="flex items-center justify-between border-b border-(--border-subtle) pb-3">
+                    <h4 className="font-serif text-lg font-bold text-(--text-primary)">
                       Review &amp; Compose Tailored Proposal Email
                     </h4>
                     <button
                       type="button"
                       onClick={() => setReplyInquiryId(null)}
-                      className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      className="text-xs text-(--text-secondary) hover:text-(--text-primary)"
                     >
                       Cancel
                     </button>
@@ -391,7 +391,7 @@ export default function AdminPage() {
                   <div>
                     <label
                       htmlFor="admin-reply-subject"
-                      className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
+                      className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
                     >
                       Subject Line
                     </label>
@@ -400,14 +400,14 @@ export default function AdminPage() {
                       type="text"
                       value={replySubject}
                       onChange={(e) => setReplySubject(e.target.value)}
-                      className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none"
+                      className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3 py-2 text-sm text-(--text-primary) outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="admin-reply-body"
-                      className="mb-1 block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase"
+                      className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
                     >
                       Email Body Proposal
                     </label>
@@ -416,15 +416,15 @@ export default function AdminPage() {
                       rows={8}
                       value={replyBody}
                       onChange={(e) => setReplyBody(e.target.value)}
-                      className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] outline-none"
+                      className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3 py-2 font-mono text-sm text-(--text-primary) outline-none"
                     />
                   </div>
 
-                  <div className="flex justify-end gap-3 border-t border-[var(--border-subtle)] pt-3">
+                  <div className="flex justify-end gap-3 border-t border-(--border-subtle) pt-3">
                     <button
                       type="button"
                       onClick={() => setReplyInquiryId(null)}
-                      className="rounded-md border border-[var(--border-line)] px-4 py-2 text-xs font-semibold text-[var(--text-secondary)] uppercase"
+                      className="rounded-md border border-(--border-line) px-4 py-2 text-xs font-semibold text-(--text-secondary) uppercase"
                     >
                       Discard
                     </button>
@@ -437,7 +437,7 @@ export default function AdminPage() {
                         );
                         if (inq) handleSendDevReply(inq);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-5 py-2 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-(--text-primary) px-5 py-2 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
                     >
                       {replying ? "Dispatching..." : "Send Proposal via Resend"}
                     </button>
@@ -452,19 +452,19 @@ export default function AdminPage() {
         {activeTab === "scene2" && (
           <div className="mt-8 space-y-6">
             {scene2Notice && (
-              <div className="rounded-md border border-[var(--border-line)] bg-[var(--bg-card)] p-4 text-xs font-medium text-[var(--text-primary)]">
+              <div className="rounded-md border border-(--border-line) bg-(--bg-card) p-4 text-xs font-medium text-(--text-primary)">
                 {scene2Notice}
               </div>
             )}
 
             {/* CSV Ingestion Box */}
-            <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 shadow-sm">
+            <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-[var(--text-primary)]">
+                  <h3 className="font-serif text-lg font-bold text-(--text-primary)">
                     1. Structured Lead CSV Ingestion
                   </h3>
-                  <p className="text-xs text-[var(--text-secondary)]">
+                  <p className="text-xs text-(--text-secondary)">
                     Paste local prospect CSV rows containing headers:{" "}
                     <code>
                       company_name,owner_name,contact_email,contact_phone,has_website,current_website_url,business_type,location,notes_and_pain_points
@@ -475,7 +475,7 @@ export default function AdminPage() {
                   type="button"
                   disabled={ingesting}
                   onClick={handleCsvIngest}
-                  className="inline-flex items-center gap-2 rounded-md bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-md bg-(--text-primary) px-4 py-2 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
                   <Upload className="size-3.5" />
                   {ingesting ? "Ingesting..." : "Ingest & Validate CSV"}
@@ -487,29 +487,29 @@ export default function AdminPage() {
                 value={csvText}
                 placeholder="company_name,owner_name,contact_email,contact_phone,has_website,current_website_url,business_type,location,notes_and_pain_points"
                 onChange={(e) => setCsvText(e.target.value)}
-                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] p-3 font-mono text-xs text-[var(--text-primary)] outline-none"
+                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) p-3 font-mono text-xs text-(--text-primary) outline-none"
               />
             </div>
 
             {/* Leads Queue & LLM Pitch Generator */}
-            <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 shadow-sm">
-              <h3 className="mb-2 font-serif text-lg font-bold text-[var(--text-primary)]">
+            <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-sm">
+              <h3 className="mb-2 font-serif text-lg font-bold text-(--text-primary)">
                 2. Outbound Leads &amp; Agentic LLM Pitch Engine ({leads.length}
                 )
               </h3>
-              <p className="mb-6 text-xs text-[var(--text-secondary)]">
+              <p className="mb-6 text-xs text-(--text-secondary)">
                 All records query live from the Supabase{" "}
                 <code>outbound_leads</code> and <code>outbound_pitches</code>{" "}
                 tables.
               </p>
 
               {loadingLeads ? (
-                <div className="flex items-center justify-center gap-2 py-12 text-center text-xs text-[var(--text-secondary)]">
+                <div className="flex items-center justify-center gap-2 py-12 text-center text-xs text-(--text-secondary)">
                   <Loader2 className="size-4 animate-spin" /> Loading leads from
                   Supabase...
                 </div>
               ) : leads.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-[var(--border-line)] py-8 text-center text-xs text-[var(--text-secondary)]">
+                <div className="rounded-lg border border-dashed border-(--border-line) py-8 text-center text-xs text-(--text-secondary)">
                   No leads in the database yet. Paste CSV rows above to ingest
                   your first campaign!
                 </div>
@@ -524,14 +524,14 @@ export default function AdminPage() {
                     return (
                       <div
                         key={lead.id}
-                        className="space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 p-5"
+                        className="space-y-4 rounded-lg border border-(--border-subtle) bg-(--bg-surface)/50 p-5"
                       >
-                        <div className="flex flex-col justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 md:flex-row md:items-center">
+                        <div className="flex flex-col justify-between gap-2 border-b border-(--border-subtle) pb-3 md:flex-row md:items-center">
                           <div>
-                            <span className="font-serif text-base font-bold text-[var(--text-primary)]">
+                            <span className="font-serif text-base font-bold text-(--text-primary)">
                               {lead.company_name}
                             </span>
-                            <span className="ml-3 font-mono text-xs text-[var(--text-secondary)]">
+                            <span className="ml-3 font-mono text-xs text-(--text-secondary)">
                               {lead.owner_name
                                 ? `${lead.owner_name} &bull; `
                                 : ""}
@@ -548,22 +548,22 @@ export default function AdminPage() {
                             >
                               {lead.has_website ? "HAS WEBSITE" : "NO WEBSITE"}
                             </span>
-                            <span className="rounded border border-[var(--border-line)] bg-[var(--bg-card)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)]">
+                            <span className="rounded border border-(--border-line) bg-(--bg-card) px-2.5 py-0.5 font-mono text-[11px] text-(--text-primary)">
                               {lead.status.toUpperCase()}
                             </span>
                           </div>
                         </div>
 
-                        <div className="text-xs text-[var(--text-secondary)]">
+                        <div className="text-xs text-(--text-secondary)">
                           <strong>Observed Pain Points:</strong>{" "}
                           {lead.notes_and_pain_points || "None"}
                         </div>
 
                         {/* Generated Pitch View */}
                         {latestPitch ? (
-                          <div className="space-y-2 rounded-md border border-[var(--border-line)] bg-[var(--bg-card)] p-4">
+                          <div className="space-y-2 rounded-md border border-(--border-line) bg-(--bg-card) p-4">
                             <div className="flex items-center justify-between">
-                              <span className="rounded bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[var(--text-primary)] uppercase">
+                              <span className="rounded bg-(--bg-surface) px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-(--text-primary) uppercase">
                                 Strategy: {latestPitch.pitch_angle} &bull;{" "}
                                 {latestPitch.llm_model}
                               </span>
@@ -575,10 +575,10 @@ export default function AdminPage() {
                               ) : null}
                             </div>
 
-                            <div className="text-xs font-bold text-[var(--text-primary)]">
+                            <div className="text-xs font-bold text-(--text-primary)">
                               Subject: {latestPitch.subject}
                             </div>
-                            <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 font-mono text-xs whitespace-pre-line text-[var(--text-secondary)]">
+                            <div className="rounded border border-(--border-subtle) bg-(--bg-canvas) p-3 font-mono text-xs whitespace-pre-line text-(--text-secondary)">
                               {latestPitch.body}
                             </div>
 
@@ -595,7 +595,7 @@ export default function AdminPage() {
                                       lead.contact_email,
                                     )
                                   }
-                                  className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
+                                  className="inline-flex items-center gap-1.5 rounded-md bg-(--text-primary) px-4 py-2 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
                                 >
                                   <Send className="size-3.5" />
                                   {dispatchingPitchId === latestPitch.id
@@ -611,7 +611,7 @@ export default function AdminPage() {
                               type="button"
                               disabled={generatingLeadId === lead.id}
                               onClick={() => handleGeneratePitch(lead)}
-                              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold tracking-wider text-[var(--bg-canvas)] uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 rounded-md bg-(--text-primary) px-4 py-2 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
                             >
                               <Sparkles className="size-3.5" />
                               {generatingLeadId === lead.id
