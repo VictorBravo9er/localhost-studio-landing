@@ -237,3 +237,28 @@ flowchart LR
 ### Phase 5: Verification & Launch
 - Test Scene 1: Submit sample inbound client form $\rightarrow$ check Supabase $\rightarrow$ check dev alert $\rightarrow$ reply $\rightarrow$ verify client receives email.
 - Test Scene 2: Load sample CSV $\rightarrow$ run LLM agent $\rightarrow$ inspect generated pitches $\rightarrow$ verify conditional accuracy $\rightarrow$ test dispatch.
+
+---
+
+## 7. Milestones & Execution Checklist
+
+- [x] **Phase 1: Architecture & Data Layer (VictorBravo9er)**
+  - [x] Project scaffolding (Vite 6, React 19, React Router v7, TypeScript, Tailwind CSS v4)
+  - [x] PostgreSQL / Supabase migration (`clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `automation_audit_logs`)
+  - [x] Shared Zod intake and booking schemas
+- [x] **Phase 2: Frontend & UI/UX (RickSnap)**
+  - [x] Hero, services showcase, case study grid, team bio
+  - [x] Multi-step interactive client intake form with warm stone & obsidian taupe design tokens
+  - [x] Admin Dev Control Room & Dev proposal email dispatch UI
+- [x] **Phase 3: SDK Automation & Serverless Edge Services (Joint)**
+  - [x] Supabase storage & database client configuration with Vite client envs
+  - [x] Resend integration via Supabase Edge Functions (`inbound-intake`, `send-dev-reply`)
+  - [x] Scene 2 CSV Ingestion & Agentic LLM Pitch Engine via Edge Functions (`generate-pitch`, `dispatch-pitch`)
+- [ ] **Phase 4: Optimization, SEO & Launch**
+  - [x] Configured project for Vercel deployment ([`vercel.json`](../../vercel.json) SPA routing rewrite)
+  - [x] Enabled Vercel Supabase Marketplace environment variable compatibility (`envPrefix` in `vite.config.ts` and `src/lib/supabase/client.ts`)
+  - [x] Streamlined codebase for Vercel + hosted Supabase; removed all Docker container infrastructure and migrated Edge Functions to [`supabase/functions/`](../../supabase/functions)
+  - [x] Route-level lazy loading (`React.lazy` + `Suspense`) in [`src/App.tsx`](../../src/App.tsx) to eliminate >500kB monolithic chunk warning
+  - [x] Configured Vitest test suite and schema validation tests (`make test`, `pnpm run test`)
+  - [ ] Lighthouse audit (target 95+) & local business SEO metadata
+  - [ ] Production deployment verification

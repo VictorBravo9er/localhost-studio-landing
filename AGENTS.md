@@ -6,9 +6,10 @@ Operating procedures and mandatory rules for AI agents in **R&V Studio**.
 
 ## 1. Core Operating Principles
 
-1. **Context & Architecture First**: Inspect [`docs/systems/`](./docs/systems/) before reading code or implementing changes. It contains authoritative architectural patterns, domain models, integrations, and contracts.
-2. **Mandatory Documentation Sync**: Keep documentation synchronized with reality. Any architectural, schema, or interface change must be immediately documented in [`docs/systems/`](./docs/systems/) and reflected in the active plan checklist in [`docs/plans/`](./docs/plans/).
-3. **Sprint & Plan Alignment**: Consult [`docs/plans/README.md`](./docs/plans/README.md) for current milestones and task specifications before starting work.
+1. **Doc-First Discovery**: Always inspect [`docs/`](./docs/) (including [`docs/systems/`](./docs/systems/) and [`docs/plans/`](./docs/plans/)) before reading source code or implementing changes.
+2. **Context & Architecture First**: Inspect [`docs/systems/`](./docs/systems/) before reading code or implementing changes. It contains authoritative architectural patterns, domain models, integrations, and contracts.
+3. **Mandatory Documentation Sync**: Keep documentation synchronized with reality. Any architectural, schema, or interface change must be immediately documented in [`docs/systems/`](./docs/systems/) and reflected in the active plan checklist in [`docs/plans/`](./docs/plans/).
+4. **Sprint & Plan Alignment**: Consult [`docs/plans/README.md`](./docs/plans/README.md) for current milestones and task specifications before starting work.
 
 ---
 
