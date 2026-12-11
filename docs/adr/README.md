@@ -6,10 +6,11 @@ This directory maintains immutable records of architectural and technical decisi
 
 ## 🗺️ Master Decision Log
 
-| ADR #    | Date       | Title                                                                                                              | Status      | Chosen Option                    |
-| :------- | :--------- | :----------------------------------------------------------------------------------------------------------------- | :---------- | :------------------------------- |
-| **0001** | 2026-12-08 | [Initial System Architecture](0001-initial-architecture.md)                                                        | 🟢 Accepted | Standardized Modular Tiering     |
-| **0002** | 2026-12-08 | [Centralized Site Configuration for Repeated Brand & Contact Variables](0002-centralized-site-config-variables.md) | 🟢 Accepted | Centralized `site` config module |
+| ADR #    | Date       | Title                                                                                                                       | Status      | Chosen Option                                |
+| :------- | :--------- | :-------------------------------------------------------------------------------------------------------------------------- | :---------- | :------------------------------------------- |
+| **0001** | 2026-12-08 | [Initial System Architecture](0001-initial-architecture.md)                                                                 | 🟢 Accepted | Standardized Modular Tiering                 |
+| **0002** | 2026-12-08 | [Centralized Site Configuration for Repeated Brand & Contact Variables](0002-centralized-site-config-variables.md)          | 🟢 Accepted | Centralized `site` config module             |
+| **0003** | 2026-12-11 | [Two-User Admin Authentication, Edge-Only Intake & Dev Approval Attribution](0003-admin-auth-and-secure-intake-pipeline.md) | 🟢 Accepted | Supabase Auth 2-user gate + Edge-only intake |
 
 ---
 

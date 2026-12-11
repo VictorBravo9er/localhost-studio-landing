@@ -1,18 +1,28 @@
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { corsHeaders, createServiceClient } from "../_shared/adminAuth.ts";
 
-export const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-};
-
-const RV_DEV_EMAILS = [
-  "ricksnap@rvstudio.site",
-  "victorbravo9er@rvstudio.site",
-  "contact@rvstudio.site",
+const STUDIO_DEV_EMAILS = [
+  "ricksnap@localhoststudio.app",
+  "victorbravo9er@localhoststudio.app",
+  "hello@localhoststudio.app",
 ];
-const RV_SENDER_EMAIL =
+const STUDIO_SENDER_EMAIL =
   Deno.env.get("RV_SENDER_EMAIL") || "onboarding@resend.dev";
+
+const ALLOWED_PROJECT_TYPES = new Set([
+  "new_app",
+  "upgrade_redesign",
+  "landing_optimization",
+  "site_rescue",
+]);
+
+function escapeHtml(input: string): string {
+  return input
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
@@ -21,24 +31,68 @@ Deno.serve(async (req: Request) => {
 
   try {
     const payload = await req.json();
-    const {
-      name,
-      email,
-      phone,
-      company_name,
-      website,
-      business_type,
-      project_type,
-      budget_range,
-      target_timeline,
-      scope_details,
-    } = payload;
 
-    if (!name || !email || !company_name || !scope_details) {
+    // Silent honeypot check for automated bots
+    if (
+      typeof payload.website_hp === "string" &&
+      payload.website_hp.trim().length > 0
+    ) {
+      return new Response(
+        JSON.stringify({
+          success: true,
+          message:
+            "Inquiry received. Our engineering team will review and reply within 24 hours.",
+        }),
+        {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
+      );
+    }
+
+    const name = typeof payload.name === "string" ? payload.name.trim() : "";
+    const email =
+      typeof payload.email === "string"
+        ? payload.email.trim().toLowerCase()
+        : "";
+    const phone = typeof payload.phone === "string" ? payload.phone.trim() : "";
+    const company_name =
+      typeof payload.company_name === "string"
+        ? payload.company_name.trim()
+        : "";
+    const website =
+      typeof payload.website === "string" ? payload.website.trim() : "";
+    const business_type =
+      typeof payload.business_type === "string"
+        ? payload.business_type.trim()
+        : "Other Commercial";
+    const project_type = ALLOWED_PROJECT_TYPES.has(payload.project_type)
+      ? payload.project_type
+      : "upgrade_redesign";
+    const budget_range =
+      typeof payload.budget_range === "string" && payload.budget_range.trim()
+        ? payload.budget_range.trim()
+        : "₹21k–₹30k (Business)";
+    const target_timeline =
+      typeof payload.target_timeline === "string" &&
+      payload.target_timeline.trim()
+        ? payload.target_timeline.trim()
+        : "Within 1-2 months";
+    const scope_details =
+      typeof payload.scope_details === "string"
+        ? payload.scope_details.trim()
+        : "";
+
+    if (
+      name.length < 2 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      company_name.length < 2 ||
+      scope_details.length < 15
+    ) {
       return new Response(
         JSON.stringify({
           success: false,
-          error: "Missing required inquiry fields",
+          error: "Missing or invalid required inquiry fields",
         }),
         {
           status: 400,
@@ -47,16 +101,9 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL") || "http://api-gw:8000";
-    const supabaseServiceKey =
-      Deno.env.get("SUPABASE_SECRET_KEY") ||
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ||
-      Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ||
-      "";
+    const supabase = createServiceClient();
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
-
-    // 1. Check or insert client
+    // 1. Check or upsert client by email
     let clientId: string | null = null;
     const { data: existingClient } = await supabase
       .from("clients")
@@ -66,6 +113,15 @@ Deno.serve(async (req: Request) => {
 
     if (existingClient?.id) {
       clientId = existingClient.id;
+      await supabase
+        .from("clients")
+        .update({
+          name,
+          phone: phone || null,
+          company_name,
+          website: website || null,
+        })
+        .eq("id", clientId);
     } else {
       const { data: newClient, error: clientInsertErr } = await supabase
         .from("clients")
@@ -87,17 +143,17 @@ Deno.serve(async (req: Request) => {
       clientId = newClient.id;
     }
 
-    // 2. Insert inbound inquiry
+    // 2. Insert inbound inquiry with initial lifecycle status 'request'
     const { data: inquiryData, error: inquiryErr } = await supabase
       .from("inbound_inquiries")
       .insert({
         client_id: clientId,
-        business_type: business_type || "Other Commercial",
-        project_type: project_type || "new_app",
-        budget_range: budget_range || "$5k-$10k",
-        target_timeline: target_timeline || "Within 1-2 months",
+        business_type,
+        project_type,
+        budget_range,
+        target_timeline,
         scope_details,
-        status: "pending_review",
+        status: "request",
       })
       .select("id")
       .single();
@@ -130,40 +186,40 @@ Deno.serve(async (req: Request) => {
             Authorization: `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
-            from: RV_SENDER_EMAIL,
-            to: RV_DEV_EMAILS,
-            subject: `⚡ New Project Inquiry: ${company_name} (${project_type})`,
+            from: STUDIO_SENDER_EMAIL,
+            to: STUDIO_DEV_EMAILS,
+            subject: `New Project Inquiry: ${company_name} (${project_type})`,
             html: `
               <div style="font-family: sans-serif; background-color: #F2E7CB; padding: 32px; border-radius: 8px; color: #4F4B42;">
                 <div style="background-color: #ffffff; padding: 24px; border-radius: 6px; border: 1px solid #9C9583;">
-                  <h2 style="color: #4F4B42; margin-top: 0;">⚡ New Inbound Inquiry Received</h2>
-                  <p><strong>Company:</strong> ${company_name}</p>
-                  <p><strong>Contact:</strong> ${name} (&lt;<a href="mailto:${email}">${email}</a>&gt;)</p>
-                  <p><strong>Phone:</strong> ${phone || "Not provided"}</p>
-                  <p><strong>Website:</strong> ${website || "None"}</p>
+                  <h2 style="color: #4F4B42; margin-top: 0;">New Inbound Inquiry Received</h2>
+                  <p><strong>Company:</strong> ${escapeHtml(company_name)}</p>
+                  <p><strong>Contact:</strong> ${escapeHtml(name)} (&lt;<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>&gt;)</p>
+                  <p><strong>Phone:</strong> ${escapeHtml(phone || "Not provided")}</p>
+                  <p><strong>Website:</strong> ${escapeHtml(website || "None")}</p>
                   <hr style="border: 0; border-top: 1px solid #C9C0A9; margin: 16px 0;" />
-                  <p><strong>Business Category:</strong> ${business_type}</p>
-                  <p><strong>Project Type:</strong> ${project_type}</p>
-                  <p><strong>Budget Range:</strong> ${budget_range}</p>
-                  <p><strong>Target Timeline:</strong> ${target_timeline}</p>
+                  <p><strong>Business Category:</strong> ${escapeHtml(business_type)}</p>
+                  <p><strong>Project Type:</strong> ${escapeHtml(project_type)}</p>
+                  <p><strong>Budget Range:</strong> ${escapeHtml(budget_range)}</p>
+                  <p><strong>Target Timeline:</strong> ${escapeHtml(target_timeline)}</p>
                   <p><strong>Scope / Requirements:</strong></p>
                   <blockquote style="background-color: #F2E7CB; padding: 12px; border-left: 4px solid #787265; margin: 0 0 16px 0;">
-                    ${scope_details}
+                    ${escapeHtml(scope_details)}
                   </blockquote>
                 </div>
                 <p style="font-size: 12px; color: #787265; margin-top: 16px; text-align: center;">
-                  R&V Studio Autonomous Client Pipeline &bull; RickSnap &amp; VictorBravo9er
+                  LocalHost Studio Inbound Pipeline &bull; RickSnap &amp; VictorBravo9er
                 </p>
               </div>
             `,
           }),
         });
-      } catch (mailErr) {
-        console.warn("Resend email dispatch warning:", mailErr);
+      } catch (emailErr) {
+        console.warn("Resend internal alert warning:", emailErr);
       }
     } else {
       console.log(
-        `[SIMULATED EMAIL] Inbound alert received for ${company_name} (${email})`,
+        `[SIMULATED EMAIL] Internal alert sent to Devs for ${company_name} (${email})`,
       );
     }
 
@@ -179,13 +235,12 @@ Deno.serve(async (req: Request) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       },
     );
-  } catch (error: unknown) {
-    console.error("Inbound intake error:", error);
+  } catch (err: unknown) {
+    console.error("Inbound intake error:", err);
     return new Response(
       JSON.stringify({
         success: false,
-        error:
-          error instanceof Error ? error.message : "Failed to process inquiry",
+        error: err instanceof Error ? err.message : "Failed to process inquiry",
       }),
       {
         status: 500,

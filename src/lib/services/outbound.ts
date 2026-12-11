@@ -207,6 +207,38 @@ export async function dispatchOutboundPitchAction(pitchId: string) {
   }
 }
 
+export async function updatePitchStatusAction(params: {
+  pitchId: string;
+  status: "approved" | "rejected" | "draft";
+  devName: string;
+}) {
+  try {
+    const updates: Record<string, unknown> = {
+      status: params.status,
+    };
+    if (params.status === "approved") {
+      updates.approved_by = params.devName;
+      updates.approved_at = new Date().toISOString();
+    }
+
+    const { error } = await supabase
+      .from("outbound_pitches")
+      .update(updates)
+      .eq("id", params.pitchId);
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+    return { success: true };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error:
+        err instanceof Error ? err.message : "Failed to update pitch status",
+    };
+  }
+}
+
 export async function getOutboundLeadsAction() {
   try {
     const { data: leads, error } = await supabase

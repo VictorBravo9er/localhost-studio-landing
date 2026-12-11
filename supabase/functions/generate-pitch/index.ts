@@ -1,10 +1,4 @@
-import { createClient } from "jsr:@supabase/supabase-js@2";
-
-export const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-};
+import { corsHeaders, requireAdminDev } from "../_shared/adminAuth.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
@@ -12,6 +6,12 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
+    const auth = await requireAdminDev(req);
+    if (auth.errorResponse) {
+      return auth.errorResponse;
+    }
+    const { dev } = auth;
+
     const payload = await req.json();
     const { lead_id } = payload;
 
@@ -25,14 +25,7 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL") || "http://api-gw:8000";
-    const supabaseServiceKey =
-      Deno.env.get("SUPABASE_SECRET_KEY") ||
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ||
-      Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ||
-      "";
-
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = dev.supabaseAdmin;
 
     // 1. Fetch lead
     const { data: lead, error: fetchErr } = await supabase
@@ -61,7 +54,7 @@ Deno.serve(async (req: Request) => {
     const geminiApiKey = Deno.env.get("GEMINI_API_KEY");
     if (geminiApiKey) {
       try {
-        const prompt = `You are an elite, highly persuasive yet warm, concise agency copywriter for R&V Studio (founders: RickSnap & VictorBravo9er).
+        const prompt = `You are an elite, highly persuasive yet warm, concise agency copywriter for LocalHost Studio (founders: RickSnap & VictorBravo9er, https://localhoststudio.app).
 You craft personalized cold outreach emails to local business owners.
 
 Target Prospect Metadata:
@@ -76,7 +69,7 @@ Strategy Guidelines:
 ${
   lead.has_website
     ? `- PITCH ANGLE: "Modernization & Upkeep". Highlight modernization, blazing fast load times (Vite/React), mobile conversion, and ongoing monthly maintenance/upkeep so they don't have to worry about tech. Address the specific notes/pain points.`
-    : `- PITCH ANGLE: "New Website Creation". Emphasize captured local customer demand in ${lead.location}, Google Maps discovery, mobile booking/inquiries, and establish a professional brand footprint.`
+    : `- PITCH ANGLE: "New Website Creation". Emphasize captured local customer demand in ${lead.location}, Google Maps discovery, mobile booking/WhatsApp inquiries, and establish a professional brand footprint.`
 }
 - Keep tone direct, polite, authentic, and free of typical robotic marketing buzzwords.
 - Output strictly in valid JSON format with keys: "subject" (compelling, under 60 chars) and "body" (under 150 words, formatted with paragraphs).`;
@@ -117,10 +110,10 @@ ${
     if (!subject || !body) {
       if (!lead.has_website) {
         subject = `Elevating ${lead.company_name}'s web presence & local footfall`;
-        body = `Hi ${lead.owner_name || "there"},\n\nWe noticed that ${lead.company_name} in ${lead.location} doesn't currently have a dedicated, mobile-optimized website for customers to explore your offerings and get directions easily.\n\nAt R&V Studio, we build blazing-fast, custom websites for local ${lead.business_type} businesses designed specifically to rank on Google Maps and convert local visitors into loyal clients.\n\nWould you be open to a quick 10-minute chat or seeing a complimentary interactive mockup we put together for ${lead.company_name}?\n\nBest regards,\nRickSnap & VictorBravo9er\nR&V Studio (rvstudio.site)`;
+        body = `Hi ${lead.owner_name || "there"},\n\nWe noticed that ${lead.company_name} in ${lead.location} doesn't currently have a dedicated, mobile-optimized website for customers to explore your offerings and get directions easily.\n\nAt LocalHost Studio, we build fast, custom websites for local ${lead.business_type} businesses designed specifically to rank on Google Maps and convert local visitors into loyal clients.\n\nWould you be open to a quick 10-minute chat or seeing a complimentary interactive mockup we put together for ${lead.company_name}?\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`;
       } else {
         subject = `Performance & modern revamp proposal for ${lead.company_name}`;
-        body = `Hi ${lead.owner_name || "there"},\n\nWe reviewed ${lead.company_name}'s current website (${lead.current_website_url || "online presence"})${lead.notes_and_pain_points ? ` and noticed a few quick wins around ${lead.notes_and_pain_points}` : ""}.\n\nAt R&V Studio, we help local ${lead.business_type} businesses in ${lead.location} modernize their web presence with instant load times, seamless mobile booking, and hands-off ongoing maintenance so you never have to worry about plugin crashes or downtime.\n\nWe'd love to share a free performance readout and modernization plan with you this week.\n\nBest regards,\nRickSnap & VictorBravo9er\nR&V Studio (rvstudio.site)`;
+        body = `Hi ${lead.owner_name || "there"},\n\nWe reviewed ${lead.company_name}'s current website (${lead.current_website_url || "online presence"})${lead.notes_and_pain_points ? ` and noticed a few quick wins around ${lead.notes_and_pain_points}` : ""}.\n\nAt LocalHost Studio, we help local ${lead.business_type} businesses in ${lead.location} modernize their web presence with instant load times, seamless mobile booking, and hands-off ongoing maintenance so you never have to worry about downtime.\n\nWe'd love to share a free performance readout and modernization plan with you this week.\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`;
       }
     }
 

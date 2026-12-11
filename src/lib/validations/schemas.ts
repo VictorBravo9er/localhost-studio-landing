@@ -27,6 +27,7 @@ export const InboundIntakeSchema = z.object({
       15,
       "Please share at least a sentence or two about your project needs",
     ),
+  website_hp: z.string().optional().default(""),
 });
 
 export type InboundIntakeInput = z.infer<typeof InboundIntakeSchema>;

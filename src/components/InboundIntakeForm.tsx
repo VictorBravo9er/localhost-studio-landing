@@ -21,6 +21,7 @@ export default function InboundIntakeForm() {
     budget_range: "₹21k–₹30k (Business)",
     target_timeline: "Within 1-2 months",
     scope_details: "",
+    website_hp: "",
   });
 
   const updateField = (key: keyof InboundIntakeInput, value: string) => {
@@ -120,6 +121,19 @@ export default function InboundIntakeForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Honeypot anti-spam field (hidden from human users) */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="intake-website-hp">Leave this field empty</label>
+          <input
+            id="intake-website-hp"
+            name="website_hp"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={formData.website_hp ?? ""}
+            onChange={(e) => updateField("website_hp", e.target.value)}
+          />
+        </div>
         {step === 1 && (
           <div className="space-y-4">
             <div>

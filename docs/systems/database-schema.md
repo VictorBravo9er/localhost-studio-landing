@@ -109,12 +109,16 @@ Project requests submitted via the portfolio website.
 - `client_id`: UUID (Foreign Key $\rightarrow$ `clients.id`)
 - `created_at`: TIMESTAMPTZ
 - `business_type`: TEXT (e.g., Restaurant, Retail, Medical, Professional Services)
-- `project_type`: TEXT (`new_app`, `upgrade_redesign`, `landing_optimization`)
-- `budget_range`: TEXT (e.g., `$2k-$5k`, `$5k-$10k`, `$10k+`)
+- `project_type`: TEXT (`new_app`, `upgrade_redesign`, `landing_optimization`, `site_rescue`)
+- `budget_range`: TEXT (e.g., `₹2,999 (Site Rescue)`, `₹10k–₹15k (Starter)`, `₹21k–₹30k (Business)`, `₹42k–₹60k (Store)`, `₹1,00,000+ (Custom)`)
 - `target_timeline`: TEXT
 - `scope_details`: TEXT
-- `status`: TEXT (`pending_review`, `reviewed`, `replied`, `closed`)
+- `status`: TEXT (`request`, `pending_review`, `reviewed`, `replied`, `in_progress`, `completed`, `closed`)
 - `dev_notes`: TEXT
+- `reviewed_by`: TEXT
+- `replied_by`: TEXT
+- `approved_by`: TEXT
+- `approved_at`: TIMESTAMPTZ
 - `replied_at`: TIMESTAMPTZ
 - `reply_email_subject`: TEXT
 - `reply_email_body`: TEXT
@@ -148,6 +152,9 @@ AI-generated cold pitch emails tailored specifically to each outbound lead.
 - `subject`: TEXT NOT NULL
 - `body`: TEXT NOT NULL
 - `status`: TEXT (`draft`, `approved`, `sent`, `rejected`)
+- `approved_by`: TEXT
+- `approved_at`: TIMESTAMPTZ
+- `dispatched_by`: TEXT
 - `sent_at`: TIMESTAMPTZ
 - `error_message`: TEXT
 
@@ -166,6 +173,6 @@ Audit trails for all inbound notifications, CSV imports, and dispatch actions.
 ## 3. Row Level Security (RLS) & Access Control
 
 - **PostgreSQL Role**: `admin_user` with `BYPASSRLS`.
-- **Role Assignment**: Assigned directly to admin users in `auth.users.role`. PostgREST assumes this role via JWT claim, bypassing RLS across all tables.
+- **Two-User Auth**: Strictly 2 seeded developer accounts (`ricksnap@localhoststudio.app`, `victorbravo9er@localhoststudio.app`) with `admin_user` role and `public.user_roles` entries; public signups are disabled (`enable_signup = false`). Both developers share identical read/write visibility.
 - **Grants**: Full permissions (`ALL`) granted to `admin_user` across all tables, sequences, and routines in schema `public`.
-- **Public Ingestion**: `anon` and `authenticated` roles can `INSERT` into `clients`, `inbound_inquiries`, and `automation_audit_logs` to support portfolio intake submissions.
+- **Public Ingestion & Portfolio**: `anon` has **zero** direct access to `clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, and `automation_audit_logs`. Public intake routes exclusively through the `inbound-intake` Edge Function (`service_role`). `anon` can only `SELECT` published rows (`is_published = true`) from `portfolio_items`.
