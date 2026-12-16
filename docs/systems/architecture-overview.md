@@ -89,10 +89,10 @@ make dev
 pnpm run dev
 ```
 
-Requires `.env.local` copied from [`.env.example.dev`](../../.env.example.dev):
+Requires `.env.local` copied from [`.env.dev.example`](../../.env.dev.example):
 
 ```bash
-cp .env.example.dev .env.local
+cp .env.dev.example .env.local
 ```
 This configures `VITE_DEV_SUPABASE_URL` (`http://127.0.0.1:54321`) and `VITE_DEV_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_...`).
 
@@ -120,7 +120,7 @@ The [`scripts/`](../../scripts/) directory provides a Python CLI harness leverag
 
 ### Environment Configuration & Precedence
 
-- **Local Dev (`.env.example.dev` → `.env.local`)**: Uses `DEV_` prefixes (`DEV_POSTGRES_URI`, `DEV_SUPABASE_SECRET_KEY`, `VITE_DEV_SUPABASE_URL`, `VITE_DEV_SUPABASE_PUBLISHABLE_KEY`) to prevent accidental collisions with remote production credentials.
+- **Local Dev (`.env.dev.example` → `.env.local`)**: Uses `DEV_` prefixes (`DEV_POSTGRES_URI`, `DEV_SUPABASE_SECRET_KEY`, `VITE_DEV_SUPABASE_URL`, `VITE_DEV_SUPABASE_PUBLISHABLE_KEY`) to prevent accidental collisions with remote production credentials.
 - **Production (`.env.example`)**: Contains the standard production environment template with modern publishable and secret keys (`VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`).
 
 | Script                                                                       | Purpose                                                                                                |

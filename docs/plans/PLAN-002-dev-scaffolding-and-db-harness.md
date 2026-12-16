@@ -25,5 +25,5 @@
   - [x] [`scripts/db_dump.py`](../../scripts/db_dump.py) — DDL schema + seed data dump tool (`--local` vs `--linked`)
   - [x] [`scripts/deploy_edge_functions.py`](../../scripts/deploy_edge_functions.py) — incremental Edge Function deployment with drift detection
 - [x] **Documentation & Environments**
-  - [x] [`.env.example`](../../.env.example) & [`.env.example.dev`](../../.env.example.dev) — split into remote production template and `DEV_` prefixed local dev template
+  - [x] [`.env.example`](../../.env.example) & [`.env.dev.example`](../../.env.dev.example) — split into remote production template and `DEV_` prefixed local dev template
   - [x] [`docs/systems/architecture-overview.md`](../systems/architecture-overview.md) — updated with local dev modes, `DEV_` prefixes, and remote vs dev Makefile target matrix
