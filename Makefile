@@ -1,5 +1,5 @@
 # ==============================================================================
-# R&V Studio — Task Automation Makefile
+# LocalHost Studio — Task Automation Makefile
 # ==============================================================================
 
 .PHONY: help check lint test build \
@@ -13,7 +13,7 @@
 .DEFAULT_GOAL := help
 
 help:
-	@echo "R&V Studio Development Commands:"
+	@echo "LocalHost Studio Development Commands:"
 	@echo "  make check                     Run linter and test suite"
 	@echo "  make lint                      Run ESLint on the frontend source"
 	@echo "  make test                      Run unit tests with Vitest"

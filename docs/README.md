@@ -1,6 +1,6 @@
 # Documentation Hub
 
-Welcome to the **R&V Studio** documentation hub.
+Welcome to the **LocalHost Studio** documentation hub.
 
 ## Structure
 

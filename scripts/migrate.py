@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R&V Studio — Database Migration Runner
+"""LocalHost Studio — Database Migration Runner
 
 Uses the official Supabase CLI (`npx -y supabase db push` and `migration list`)
 to apply incremental SQL migrations from `supabase/migrations/` against
@@ -53,7 +53,7 @@ def run_migrations(
 
     if not quiet:
         print("=" * 60)
-        print("🚀 R&V Studio — Database Migration Tool (Supabase CLI)")
+        print("🚀 LocalHost Studio — Database Migration Tool (Supabase CLI)")
         print("=" * 60)
 
     if status_only:

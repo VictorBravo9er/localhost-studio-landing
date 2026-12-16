@@ -1,6 +1,6 @@
 # Database Schema & Data Models Specification
 
-This document details the PostgreSQL schema implemented in Supabase for **R&V Studio**.
+This document details the PostgreSQL schema implemented in Supabase for **LocalHost Studio**.
 The authoritative migration files are tracked under [`supabase/migrations/`](../../supabase/migrations/), starting with the initial migration [`20261017000001_initial_schema.sql`](../../supabase/migrations/20261017000001_initial_schema.sql).
 
 ## 1. Relational Entity Relationship Diagram

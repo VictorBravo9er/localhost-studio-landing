@@ -1,8 +1,8 @@
-# R&V Studio Architecture Overview
+# LocalHost Studio Architecture Overview
 
 ## 1. System Topology & Architecture
 
-R&V Studio is an agency web application and autonomous client outreach platform built for high performance, local business conversions, and automated client lifecycle management.
+LocalHost Studio is an agency web application and autonomous client outreach platform built for high performance, local business conversions, and automated client lifecycle management.
 
 ```mermaid
 flowchart TD
@@ -43,7 +43,7 @@ flowchart TD
 
 - **Frontend & App Framework**: Vite 6+ with React 19, React Router v7, and TypeScript (hosted on Vercel)
 - **Code-Splitting & Routing**: On-demand route splitting with `React.lazy()` and `<Suspense>` (`HomePage` vs. `AdminPage`) for minimal initial client payload
-- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) with custom R&V design tokens (warm stone `#F2E7CB`, `#C9C0A9`, `#9C9583`, `#787265`, `#4F4B42` and obsidian taupe `#1A1917`, `#282622`)
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) with custom LocalHost Studio design tokens (warm stone `#F2E7CB`, `#C9C0A9`, `#9C9583`, `#787265`, `#4F4B42` and obsidian taupe `#1A1917`, `#282622`)
 - **Icons & Visuals**: Lucide React
 - **Validation & Parsing**: Zod & PapaParse
 - **Testing**: Vitest for unit tests and schema contract validation (`make test`, `pnpm run test`)

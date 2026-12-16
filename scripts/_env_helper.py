@@ -1,4 +1,4 @@
-"""R&V Studio — Script Environment Helper
+"""LocalHost Studio — Script Environment Helper
 
 Loads environment variables from project .env files and exposes
 common database connection values used across all scripts/.

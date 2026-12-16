@@ -1,6 +1,6 @@
 # Autonomous Intake & Outreach Pipeline Specification
 
-This document details the mechanics and integration patterns of the two core R&V Studio pipelines.
+This document details the mechanics and integration patterns of the two core LocalHost Studio pipelines.
 
 ---
 

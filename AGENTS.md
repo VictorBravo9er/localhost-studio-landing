@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Operating procedures and mandatory rules for AI agents in **R&V Studio**.
+Operating procedures and mandatory rules for AI agents in **LocalHost Studio**.
 
 ---
 

@@ -1,6 +1,6 @@
 # Systems & Architecture Documentation
 
-This directory contains system architectures, integration patterns, and data contracts for **R&V Studio**.
+This directory contains system architectures, integration patterns, and data contracts for **LocalHost Studio**.
 
 > [!IMPORTANT]
 > **Agent & Developer Rule**:

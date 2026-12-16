@@ -1,6 +1,6 @@
 # Plans & Execution Tracker
 
-This file indexes all architectural specifications, technical proposals, and implementation plans for **R&V Studio**. Detailed milestones and checklists live in each individual plan file.
+This file indexes all architectural specifications, technical proposals, and implementation plans for **LocalHost Studio**. Detailed milestones and checklists live in each individual plan file.
 
 ---
 

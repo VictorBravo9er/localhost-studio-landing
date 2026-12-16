@@ -1,6 +1,6 @@
-# R&V Studio
+# LocalHost Studio
 
-Agency platform and autonomous client intake engine for **R&V Studio**.
+Agency platform and autonomous client intake engine for **LocalHost Studio**.
 
 - **Frontend**: React 19, Vite 6, React Router v7, Tailwind CSS v4, Lucide Icons
 - **Backend / Data**: Supabase (PostgreSQL, Row Level Security, Edge Functions)
