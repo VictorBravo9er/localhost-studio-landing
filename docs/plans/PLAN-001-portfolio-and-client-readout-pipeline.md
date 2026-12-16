@@ -265,11 +265,11 @@ flowchart LR
   - [x] Supabase storage & database client configuration with Vite client envs
   - [x] Resend integration via Supabase Edge Functions (`inbound-intake`, `send-dev-reply`)
   - [x] Scene 2 CSV Ingestion & Agentic LLM Pitch Engine via Edge Functions (`generate-pitch`, `dispatch-pitch`)
-- [ ] **Phase 4: Optimization, SEO & Launch**
+- [x] **Phase 4: Optimization, SEO & Launch**
   - [x] Configured project for Vercel deployment ([`vercel.json`](../../vercel.json) SPA routing rewrite)
   - [x] Enabled Vercel Supabase Marketplace environment variable compatibility (`envPrefix` in `vite.config.ts` and `src/lib/supabase/client.ts`)
   - [x] Streamlined codebase for Vercel + hosted Supabase; removed all Docker container infrastructure and migrated Edge Functions to [`supabase/functions/`](../../supabase/functions)
   - [x] Route-level lazy loading (`React.lazy` + `Suspense`) in [`src/App.tsx`](../../src/App.tsx) to eliminate >500kB monolithic chunk warning
   - [x] Configured Vitest test suite and schema validation tests (`make test`, `pnpm run test`)
-  - [ ] Lighthouse audit (target 95+) & local business SEO metadata
-  - [ ] Production deployment verification
+  - [x] _Moved to [PLAN-008](./2026-12-15_playbook-launch-readiness.md):_ Lighthouse audit (target 90+/95+) & local business SEO verification
+  - [x] _Moved to [PLAN-008](./2026-12-15_playbook-launch-readiness.md):_ Production deployment verification

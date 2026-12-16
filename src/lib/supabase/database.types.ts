@@ -98,6 +98,8 @@ export type Database = {
       };
       inbound_inquiries: {
         Row: {
+          approved_at: string | null;
+          approved_by: string | null;
           budget_range: string;
           business_type: string;
           client_id: string;
@@ -106,14 +108,18 @@ export type Database = {
           id: string;
           project_type: string;
           replied_at: string | null;
+          replied_by: string | null;
           reply_email_body: string | null;
           reply_email_subject: string | null;
+          reviewed_by: string | null;
           scope_details: string;
           status: string;
           target_timeline: string | null;
         };
         ComputedFields: never;
         Insert: {
+          approved_at?: string | null;
+          approved_by?: string | null;
           budget_range: string;
           business_type: string;
           client_id: string;
@@ -122,13 +128,17 @@ export type Database = {
           id?: string;
           project_type: string;
           replied_at?: string | null;
+          replied_by?: string | null;
           reply_email_body?: string | null;
           reply_email_subject?: string | null;
+          reviewed_by?: string | null;
           scope_details: string;
           status?: string;
           target_timeline?: string | null;
         };
         Update: {
+          approved_at?: string | null;
+          approved_by?: string | null;
           budget_range?: string;
           business_type?: string;
           client_id?: string;
@@ -137,8 +147,10 @@ export type Database = {
           id?: string;
           project_type?: string;
           replied_at?: string | null;
+          replied_by?: string | null;
           reply_email_body?: string | null;
           reply_email_subject?: string | null;
+          reviewed_by?: string | null;
           scope_details?: string;
           status?: string;
           target_timeline?: string | null;
@@ -201,8 +213,11 @@ export type Database = {
       };
       outbound_pitches: {
         Row: {
+          approved_at: string | null;
+          approved_by: string | null;
           body: string;
           created_at: string;
+          dispatched_by: string | null;
           error_message: string | null;
           id: string;
           lead_id: string;
@@ -214,8 +229,11 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          approved_at?: string | null;
+          approved_by?: string | null;
           body: string;
           created_at?: string;
+          dispatched_by?: string | null;
           error_message?: string | null;
           id?: string;
           lead_id: string;
@@ -226,8 +244,11 @@ export type Database = {
           subject: string;
         };
         Update: {
+          approved_at?: string | null;
+          approved_by?: string | null;
           body?: string;
           created_at?: string;
+          dispatched_by?: string | null;
           error_message?: string | null;
           id?: string;
           lead_id?: string;
@@ -247,15 +268,97 @@ export type Database = {
           },
         ];
       };
+      portfolio_items: {
+        Row: {
+          category: string;
+          created_at: string;
+          id: string;
+          inquiry_id: string | null;
+          is_published: boolean;
+          live_url: string | null;
+          location: string;
+          slug: string;
+          sort_order: number;
+          status: string;
+          summary: string;
+          tags: string[];
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          created_at?: string;
+          id?: string;
+          inquiry_id?: string | null;
+          is_published?: boolean;
+          live_url?: string | null;
+          location: string;
+          slug: string;
+          sort_order?: number;
+          status: string;
+          summary: string;
+          tags?: string[];
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          category?: string;
+          created_at?: string;
+          id?: string;
+          inquiry_id?: string | null;
+          is_published?: boolean;
+          live_url?: string | null;
+          location?: string;
+          slug?: string;
+          sort_order?: number;
+          status?: string;
+          summary?: string;
+          tags?: string[];
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_items_inquiry_id_fkey";
+            columns: ["inquiry_id"];
+            isOneToOne: false;
+            referencedRelation: "inbound_inquiries";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      user_roles: {
+        Row: {
+          created_at: string;
+          id: string;
+          role: Database["public"]["Enums"]["app_role"];
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          role?: Database["public"]["Enums"]["app_role"];
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          role?: Database["public"]["Enums"]["app_role"];
+          user_id?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
     };
     Enums: {
-      [_ in never]: never;
+      app_role: "admin_user";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -388,6 +491,8 @@ export const Constants = {
     Enums: {},
   },
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin_user"],
+    },
   },
 } as const;

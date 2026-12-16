@@ -14,7 +14,7 @@
     "check:fix-unsafe": "biome check --write --unsafe .",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "prepare": "git config core.hooksPath .githooks"
+    "prepare": "command -v git >/dev/null 2>&1 && git rev-parse --is-inside-work-tree >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
@@ -41,5 +41,5 @@
     "vite": "^6.4.6",
     "vitest": "^5.1.0"
   },
-  "packageManager": "pnpm@11.3.0"
+  "packageManager": "pnpm@12.29.0"
 }

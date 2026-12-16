@@ -93,7 +93,7 @@ export default function InboundIntakeForm() {
     <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-sm md:p-8">
       <div className="mb-6 flex items-center justify-between border-b border-(--border-subtle) pb-4">
         <div>
-          <span className="font-mono text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+          <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
             Step {step} of 3
           </span>
           <h3 className="font-serif text-lg font-bold text-(--text-primary)">

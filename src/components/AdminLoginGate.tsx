@@ -78,7 +78,7 @@ export default function AdminLoginGate({
             <h1 className="font-serif text-xl font-bold text-(--text-primary)">
               LocalHost Studio
             </h1>
-            <p className="font-mono text-xs text-(--text-secondary)">
+            <p className="text-xs text-(--text-secondary)">
               Dev Control Room &bull; 2-User Auth
             </p>
           </div>

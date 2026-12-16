@@ -26,7 +26,46 @@ REVOKE ALL ON TABLE
     public.automation_audit_logs
 FROM anon;
 
--- 2. Ensure admin_user can manage all portfolio_items (including unpublished/archived)
+-- 2. Ensure public.app_role, public.user_roles, and public.is_admin() exist,
+--    and grant admin_user access to all portfolio_items (including unpublished/archived)
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'app_role') THEN
+        CREATE TYPE public.app_role AS ENUM ('admin_user');
+    END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS public.user_roles (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+    role public.app_role NOT NULL DEFAULT 'admin_user',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT unique_user_role UNIQUE (user_id, role)
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_roles_user_id ON public.user_roles(user_id);
+CREATE INDEX IF NOT EXISTS idx_user_roles_role ON public.user_roles(role);
+ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
+
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public, auth, pg_temp
+AS $$
+    SELECT (
+        auth.jwt() ->> 'role' = 'service_role'
+        OR (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin_user'
+        OR EXISTS (
+            SELECT 1
+            FROM public.user_roles
+            WHERE user_id = auth.uid()
+              AND role = 'admin_user'
+        )
+    );
+$$;
+
 DROP POLICY IF EXISTS "Admin full access on portfolio_items" ON public.portfolio_items;
 CREATE POLICY "Admin full access on portfolio_items"
     ON public.portfolio_items
@@ -97,7 +136,14 @@ BEGIN
                 raw_user_meta_data,
                 created_at,
                 updated_at,
-                confirmation_token
+                confirmation_token,
+                recovery_token,
+                email_change_token_new,
+                email_change,
+                email_change_token_current,
+                phone_change,
+                phone_change_token,
+                reauthentication_token
             ) VALUES (
                 '00000000-0000-0000-0000-000000000000',
                 _dev.id,
@@ -110,7 +156,14 @@ BEGIN
                 jsonb_build_object('name', _dev.display_name),
                 now(),
                 now(),
-                encode(gen_random_bytes(32), 'hex')
+                encode(gen_random_bytes(32), 'hex'),
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                ''
             );
 
             INSERT INTO auth.identities (
@@ -138,6 +191,14 @@ BEGIN
                 role = 'admin_user',
                 raw_app_meta_data = raw_app_meta_data || '{"role": "admin_user"}'::jsonb,
                 raw_user_meta_data = raw_user_meta_data || jsonb_build_object('name', _dev.display_name),
+                confirmation_token = COALESCE(confirmation_token, ''),
+                recovery_token = COALESCE(recovery_token, ''),
+                email_change_token_new = COALESCE(email_change_token_new, ''),
+                email_change = COALESCE(email_change, ''),
+                email_change_token_current = COALESCE(email_change_token_current, ''),
+                phone_change = COALESCE(phone_change, ''),
+                phone_change_token = COALESCE(phone_change_token, ''),
+                reauthentication_token = COALESCE(reauthentication_token, ''),
                 updated_at = now()
             WHERE email = _dev.email;
         END IF;

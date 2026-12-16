@@ -432,10 +432,10 @@ export default function AdminPage() {
               <span className="font-serif text-2xl font-bold text-(--text-primary)">
                 LocalHost Studio
               </span>
-              <span className="rounded-full border border-(--border-line) bg-(--bg-surface) px-3 py-0.5 font-mono text-xs font-medium text-(--text-secondary)">
+              <span className="rounded-full border border-(--border-line) bg-(--bg-surface) px-3 py-0.5 text-xs font-medium text-(--text-secondary)">
                 Admin Control Room
               </span>
-              <span className="rounded-full border border-(--border-line) bg-(--bg-card) px-3 py-0.5 font-mono text-xs font-semibold text-(--text-primary)">
+              <span className="rounded-full border border-(--border-line) bg-(--bg-card) px-3 py-0.5 text-xs font-semibold text-(--text-primary)">
                 Signed in: {devName}
               </span>
             </div>
@@ -484,7 +484,7 @@ export default function AdminPage() {
             }`}
           >
             <Mail className="size-4" /> Scene 1: Inbound Intake
-            <span className="ml-1 rounded-full bg-(--bg-surface) px-2 py-0.5 font-mono text-[11px]">
+            <span className="ml-1 rounded-full bg-(--bg-surface) px-2 py-0.5 text-[11px]">
               {inquiries.length}
             </span>
           </button>
@@ -498,7 +498,7 @@ export default function AdminPage() {
             }`}
           >
             <Sparkles className="size-4" /> Scene 2: Outbound Pitches
-            <span className="ml-1 rounded-full bg-(--bg-surface) px-2 py-0.5 font-mono text-[11px]">
+            <span className="ml-1 rounded-full bg-(--bg-surface) px-2 py-0.5 text-[11px]">
               {leads.length}
             </span>
           </button>
@@ -512,7 +512,7 @@ export default function AdminPage() {
             }`}
           >
             <FolderKanban className="size-4" /> Portfolio Items
-            <span className="ml-1 rounded-full bg-(--bg-surface) px-2 py-0.5 font-mono text-[11px]">
+            <span className="ml-1 rounded-full bg-(--bg-surface) px-2 py-0.5 text-[11px]">
               {portfolioItems.length}
             </span>
           </button>
@@ -554,17 +554,17 @@ export default function AdminPage() {
                           <span className="font-serif text-base font-bold text-(--text-primary)">
                             {inq.client?.company_name || "Unknown Company"}
                           </span>
-                          <span className="ml-3 font-mono text-xs text-(--text-secondary)">
+                          <span className="ml-3 text-xs text-(--text-secondary)">
                             {inq.client?.name} &bull; {inq.client?.email}{" "}
                             {inq.client?.phone ? `(${inq.client.phone})` : ""}
                           </span>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded border border-(--border-line) bg-(--bg-card) px-2.5 py-0.5 font-mono text-[11px] text-(--text-primary)">
+                          <span className="rounded border border-(--border-line) bg-(--bg-card) px-2.5 py-0.5 text-[11px] text-(--text-primary)">
                             {inq.budget_range}
                           </span>
                           <span
-                            className={`rounded px-2.5 py-0.5 font-mono text-[11px] font-bold ${
+                            className={`rounded px-2.5 py-0.5 text-[11px] font-bold ${
                               inq.status === "completed" ||
                               inq.status === "replied"
                                 ? "bg-green-100 text-green-800"
@@ -578,7 +578,7 @@ export default function AdminPage() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 gap-2 font-mono text-xs text-(--text-secondary) sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-2 text-xs text-(--text-secondary) sm:grid-cols-2">
                         <div>
                           <strong>Category:</strong> {inq.business_type}
                         </div>
@@ -604,7 +604,7 @@ export default function AdminPage() {
                       {(inq.reviewed_by ||
                         inq.replied_by ||
                         inq.approved_by) && (
-                        <div className="flex flex-wrap gap-3 font-mono text-[11px] text-(--text-secondary)">
+                        <div className="flex flex-wrap gap-3 text-[11px] text-(--text-secondary)">
                           {inq.reviewed_by && (
                             <span>Reviewed by: {inq.reviewed_by}</span>
                           )}
@@ -717,7 +717,7 @@ export default function AdminPage() {
                       rows={8}
                       value={replyBody}
                       onChange={(e) => setReplyBody(e.target.value)}
-                      className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2 font-mono text-xs text-(--text-primary)"
+                      className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2 text-xs text-(--text-primary)"
                     />
                   </div>
 
@@ -800,7 +800,7 @@ export default function AdminPage() {
                         required
                         value={promoteSlug}
                         onChange={(e) => setPromoteSlug(e.target.value)}
-                        className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3 py-2 font-mono text-sm"
+                        className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
@@ -937,7 +937,7 @@ export default function AdminPage() {
                 rows={4}
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
-                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) p-3 font-mono text-xs text-(--text-primary)"
+                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) p-3 text-xs text-(--text-primary)"
                 placeholder="Paste CSV rows here..."
               />
 
@@ -995,14 +995,14 @@ export default function AdminPage() {
                             <span className="font-serif text-base font-bold text-(--text-primary)">
                               {lead.company_name}
                             </span>
-                            <span className="ml-3 font-mono text-xs text-(--text-secondary)">
+                            <span className="ml-3 text-xs text-(--text-secondary)">
                               {lead.owner_name ? `${lead.owner_name} • ` : ""}
                               {lead.location} &bull; {lead.business_type}
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
                             <span
-                              className={`rounded px-2.5 py-0.5 font-mono text-[11px] font-bold ${
+                              className={`rounded px-2.5 py-0.5 text-[11px] font-bold ${
                                 lead.has_website
                                   ? "bg-blue-100 text-blue-800"
                                   : "bg-purple-100 text-purple-800"
@@ -1010,7 +1010,7 @@ export default function AdminPage() {
                             >
                               {lead.has_website ? "HAS WEBSITE" : "NO WEBSITE"}
                             </span>
-                            <span className="rounded border border-(--border-line) bg-(--bg-card) px-2.5 py-0.5 font-mono text-[11px] text-(--text-primary)">
+                            <span className="rounded border border-(--border-line) bg-(--bg-card) px-2.5 py-0.5 text-[11px] text-(--text-primary)">
                               {lead.status.toUpperCase()}
                             </span>
                           </div>
@@ -1024,12 +1024,12 @@ export default function AdminPage() {
                         {latestPitch ? (
                           <div className="space-y-2 rounded-md border border-(--border-line) bg-(--bg-card) p-4">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="rounded bg-(--bg-surface) px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-(--text-primary) uppercase">
+                              <span className="rounded bg-(--bg-surface) px-2 py-0.5 text-[10px] font-bold tracking-wider text-(--text-primary) uppercase">
                                 Strategy: {latestPitch.pitch_angle} &bull;{" "}
                                 {latestPitch.llm_model} &bull;{" "}
                                 {latestPitch.status}
                               </span>
-                              <div className="flex items-center gap-3 font-mono text-[11px] text-(--text-secondary)">
+                              <div className="flex items-center gap-3 text-[11px] text-(--text-secondary)">
                                 {latestPitch.approved_by && (
                                   <span>
                                     Approved by: {latestPitch.approved_by}
@@ -1052,7 +1052,7 @@ export default function AdminPage() {
                             <div className="text-xs font-bold text-(--text-primary)">
                               Subject: {latestPitch.subject}
                             </div>
-                            <div className="rounded border border-(--border-subtle) bg-(--bg-canvas) p-3 font-mono text-xs whitespace-pre-line text-(--text-secondary)">
+                            <div className="rounded border border-(--border-subtle) bg-(--bg-canvas) p-3 text-xs whitespace-pre-line text-(--text-secondary)">
                               {latestPitch.body}
                             </div>
 

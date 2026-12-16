@@ -168,17 +168,17 @@ export default function AdminPortfolioTab({
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs text-(--text-secondary)">
+                    <span className="text-xs text-(--text-secondary)">
                       #{item.sort_order}
                     </span>
                     <span className="font-serif text-base font-bold text-(--text-primary)">
                       {item.title}
                     </span>
-                    <span className="rounded border border-(--border-line) bg-(--bg-card) px-2 py-0.5 font-mono text-[10px] uppercase">
+                    <span className="rounded border border-(--border-line) bg-(--bg-card) px-2 py-0.5 text-[10px] uppercase">
                       {item.status}
                     </span>
                     <span
-                      className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                      className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
                         item.is_published
                           ? "bg-green-100 text-green-800"
                           : "bg-zinc-200 text-zinc-700"
@@ -187,7 +187,7 @@ export default function AdminPortfolioTab({
                       {item.is_published ? "Published" : "Hidden"}
                     </span>
                   </div>
-                  <p className="font-mono text-xs text-(--text-secondary)">
+                  <p className="text-xs text-(--text-secondary)">
                     {item.category} &bull; {item.location}
                   </p>
                   <p className="text-xs text-(--text-secondary)">
@@ -293,7 +293,7 @@ export default function AdminPortfolioTab({
                   required
                   value={form.slug}
                   onChange={(e) => setForm({ ...form, slug: e.target.value })}
-                  className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3 py-2 font-mono text-sm"
+                  className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3 py-2 text-sm"
                 />
               </div>
               <div>

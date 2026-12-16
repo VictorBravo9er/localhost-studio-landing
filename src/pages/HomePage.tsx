@@ -9,6 +9,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import InboundIntakeForm from "@/components/InboundIntakeForm";
 import { SITE_CONFIG } from "@/config/site";
 import {
@@ -90,7 +91,7 @@ export default function HomePage() {
             onClick={() => scrollToSection("#")}
             className="group flex w-fit cursor-pointer items-center gap-2.5"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-(--border-line) bg-(--bg-card) px-2.5 py-1 font-mono text-xs font-semibold text-(--text-primary)">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-(--border-line) bg-(--bg-card) px-2.5 py-1 text-xs font-semibold text-(--text-primary)">
               <Terminal className="size-3.5 text-[#B8860B]" />
               <span>{SITE_CONFIG.brand.promptPrefix}</span>
               <span
@@ -192,7 +193,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="mx-auto max-w-6xl px-6 pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="max-w-3xl">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-(--border-line) bg-(--bg-card) px-3.5 py-1 font-mono text-xs text-(--text-secondary)">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-(--border-line) bg-(--bg-card) px-3.5 py-1 text-xs text-(--text-secondary)">
             <MapPin className="size-3.5 text-[#B8860B]" />
             <span>{SITE_CONFIG.location.serviceAreaText}</span>
           </div>
@@ -246,7 +247,7 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-6xl px-6">
           <div className="mb-12">
-            <span className="font-mono text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+            <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
               Built for Upper Assam
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
@@ -276,7 +277,7 @@ export default function HomePage() {
       {/* Packages, Founding Offer & Care Plans */}
       <section id="packages" className="mx-auto max-w-6xl px-6 py-20">
         <div className="mb-10">
-          <span className="font-mono text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+          <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
             Fixed Upfront Pricing
           </span>
           <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
@@ -287,7 +288,7 @@ export default function HomePage() {
         {/* 30% Founding-Client Offer Banner */}
         <div className="mb-10 flex flex-col gap-4 rounded-xl border border-[#B8860B]/40 bg-[#B8860B]/10 p-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-[#B8860B] uppercase">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#B8860B] uppercase">
               <Sparkles className="size-3.5" />
               <span>{SITE_CONFIG.foundingOffer.badge}</span>
             </div>
@@ -323,24 +324,24 @@ export default function HomePage() {
                     {pkg.name}
                   </h3>
                   {pkg.featured && (
-                    <span className="rounded-full bg-[#B8860B]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#B8860B]">
+                    <span className="rounded-full bg-[#B8860B]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#B8860B]">
                       Popular
                     </span>
                   )}
                 </div>
 
                 <div className="mt-3 flex items-baseline gap-2.5">
-                  <span className="font-mono text-2xl font-bold text-(--text-primary)">
+                  <span className="text-2xl font-bold text-(--text-primary)">
                     {pkg.foundingPrice ?? pkg.regularPrice}
                   </span>
                   {pkg.foundingPrice && (
-                    <span className="font-mono text-sm text-(--text-secondary) line-through">
+                    <span className="text-sm text-(--text-secondary) line-through">
                       {pkg.regularPrice}
                     </span>
                   )}
                 </div>
                 {pkg.foundingPrice && (
-                  <p className="mt-0.5 font-mono text-[11px] text-[#B8860B]">
+                  <p className="mt-0.5 text-[11px] text-[#B8860B]">
                     Founding-client rate (30% off)
                   </p>
                 )}
@@ -380,7 +381,7 @@ export default function HomePage() {
                 <h3 className="font-serif text-2xl font-bold text-(--text-primary)">
                   Maintenance &amp; Care Plans
                 </h3>
-                <span className="rounded-full border border-(--border-line) bg-(--bg-card) px-2.5 py-0.5 font-mono text-[11px] tracking-wider text-(--text-secondary) uppercase">
+                <span className="rounded-full border border-(--border-line) bg-(--bg-card) px-2.5 py-0.5 text-[11px] tracking-wider text-(--text-secondary) uppercase">
                   {SITE_CONFIG.carePlans.statusLabel}
                 </span>
               </div>
@@ -400,11 +401,11 @@ export default function HomePage() {
                   <h4 className="font-serif text-lg font-bold text-(--text-primary)">
                     {plan.name}
                   </h4>
-                  <span className="font-mono text-sm font-semibold text-(--text-primary)">
+                  <span className="text-sm font-semibold text-(--text-primary)">
                     {plan.monthlyPrice}
                   </span>
                 </div>
-                <p className="mt-0.5 font-mono text-[11px] text-(--text-secondary)">
+                <p className="mt-0.5 text-[11px] text-(--text-secondary)">
                   {plan.yearlyNote}
                 </p>
                 <p className="mt-2.5 text-xs leading-relaxed text-(--text-secondary)">
@@ -423,7 +424,7 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-6xl px-6">
           <div className="mb-12">
-            <span className="font-mono text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+            <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
               Portfolio &amp; Founding Slots
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
@@ -453,11 +454,11 @@ export default function HomePage() {
                 >
                   <div className="p-6">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-(--text-secondary) uppercase">
+                      <span className="text-xs text-(--text-secondary) uppercase">
                         {item.category}
                       </span>
                       <span
-                        className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] ${
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] ${
                           item.status === "live"
                             ? "bg-emerald-500/15 text-emerald-700"
                             : "bg-[#B8860B]/15 text-[#B8860B]"
@@ -469,7 +470,7 @@ export default function HomePage() {
                     <h4 className="mt-2 font-serif text-2xl font-bold text-(--text-primary)">
                       {item.title}
                     </h4>
-                    <p className="mt-0.5 font-mono text-xs text-(--text-secondary)">
+                    <p className="mt-0.5 text-xs text-(--text-secondary)">
                       {item.location}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
@@ -479,7 +480,7 @@ export default function HomePage() {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded bg-(--bg-surface) px-2.5 py-1 font-mono text-[11px] text-(--text-primary)"
+                          className="rounded bg-(--bg-surface) px-2.5 py-1 text-[11px] text-(--text-primary)"
                         >
                           {tag}
                         </span>
@@ -490,7 +491,7 @@ export default function HomePage() {
                         href={item.live_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 inline-flex items-center gap-1 font-mono text-xs font-medium text-(--text-primary) underline-offset-4 hover:underline"
+                        className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-(--text-primary) underline-offset-4 hover:underline"
                       >
                         Visit live site
                         <ArrowUpRight className="size-3.5" />
@@ -501,6 +502,68 @@ export default function HomePage() {
               ))}
             </div>
           )}
+
+          {/* Sample Demo Suite */}
+          <div className="mt-12 rounded-xl border border-(--border-line) bg-(--bg-card) p-6 md:p-8">
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span className="text-[11px] font-semibold tracking-widest text-(--accent-gold) uppercase">
+                  Interactive Phone Demos
+                </span>
+                <h3 className="mt-1 font-serif text-2xl font-bold text-(--text-primary)">
+                  Try our 3 sample sites for Upper Assam businesses
+                </h3>
+              </div>
+              <p className="text-xs text-(--text-secondary)">
+                Invented brands &bull; Mobile-first
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {[
+                {
+                  to: "/demos/restaurant",
+                  title: "Ahom Kitchen",
+                  type: "Restaurant · Sibsagar",
+                  desc: "Digital menu, cart total, and one-tap WhatsApp pickup ordering.",
+                },
+                {
+                  to: "/demos/clinic",
+                  title: "Brahmaputra Dental Care",
+                  type: "Clinic · Dibrugarh",
+                  desc: "Treatment fees, doctor bio, and WhatsApp appointment slot booking.",
+                },
+                {
+                  to: "/demos/shop",
+                  title: "Muga Loom & Craft House",
+                  type: "Retail Shop · Jorhat",
+                  desc: "Product showcase, UPI ID checkout, and Assamese / English toggle.",
+                },
+              ].map((demo) => (
+                <Link
+                  key={demo.to}
+                  to={demo.to}
+                  className="group flex flex-col justify-between rounded-lg border border-(--border-subtle) bg-(--bg-surface)/50 p-4 transition-colors hover:border-(--accent-gold)"
+                >
+                  <div>
+                    <span className="text-[11px] text-(--text-secondary) uppercase">
+                      {demo.type}
+                    </span>
+                    <h4 className="mt-1 font-serif text-lg font-bold text-(--text-primary) group-hover:underline">
+                      {demo.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-(--text-secondary)">
+                      {demo.desc}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-(--text-primary)">
+                    Open sample demo
+                    <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -508,7 +571,7 @@ export default function HomePage() {
       <section id="team" className="border-t border-(--border-subtle) py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="mb-12">
-            <span className="font-mono text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+            <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
               Founders
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
@@ -530,7 +593,7 @@ export default function HomePage() {
                     <h4 className="font-serif text-lg font-bold text-(--text-primary)">
                       {founder.name}
                     </h4>
-                    <p className="font-mono text-xs text-(--text-secondary)">
+                    <p className="text-xs text-(--text-secondary)">
                       {founder.role}
                     </p>
                   </div>
@@ -551,7 +614,7 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-4xl px-6">
           <div className="mb-10 text-center">
-            <span className="font-mono text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+            <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
               Direct Project Intake
             </span>
             <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
@@ -577,12 +640,28 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="border-t border-(--border-subtle) py-8 text-center text-xs text-(--text-secondary)">
-        <p>
-          &copy; 2026 {SITE_CONFIG.brand.name} &bull;{" "}
-          {SITE_CONFIG.founders.map((f) => f.name).join(" & ")} &bull;{" "}
-          {SITE_CONFIG.location.serviceAreaText} &bull;{" "}
-          {SITE_CONFIG.brand.domain}
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 sm:flex-row">
+          <p>
+            &copy; 2026 {SITE_CONFIG.brand.name} &bull;{" "}
+            {SITE_CONFIG.founders.map((f) => f.name).join(" & ")} &bull;{" "}
+            {SITE_CONFIG.location.serviceAreaText} &bull;{" "}
+            {SITE_CONFIG.brand.domain}
+          </p>
+          <nav aria-label="Legal" className="flex items-center gap-4 text-xs">
+            <Link
+              to="/privacy"
+              className="underline-offset-4 hover:text-(--text-primary) hover:underline"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              to="/terms"
+              className="underline-offset-4 hover:text-(--text-primary) hover:underline"
+            >
+              Terms of Service
+            </Link>
+          </nav>
+        </div>
       </footer>
     </div>
   );
