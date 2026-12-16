@@ -14,7 +14,7 @@
     "check:fix-unsafe": "biome check --write --unsafe .",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "prepare": "command -v git >/dev/null 2>&1 && git rev-parse --is-inside-work-tree >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
+    "prepare": "node scripts/setup-git-hooks.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
