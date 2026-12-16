@@ -1,5 +1,32 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-latin-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 :root {
   /* Warm Parchment Light Mode */
   --bg-canvas: #f2e7cb;
@@ -12,10 +39,26 @@
   --text-muted: #9c9583;
   --accent-gold: #b8860b;
   --accent-hover: #3e3b34;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  /* Obsidian Taupe Dark Mode */
+  --bg-canvas: #1a1917;
+  --bg-surface: #22201d;
+  --bg-card: #282622;
+  --border-line: #4f4b42;
+  --border-subtle: #383530;
+  --text-primary: #f2e7cb;
+  --text-secondary: #c9c0a9;
+  --text-muted: #9c9583;
+  --accent-gold: #d4af37;
+  --accent-hover: #f2e7cb;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     /* Obsidian Taupe Dark Mode */
     --bg-canvas: #1a1917;
     --bg-surface: #22201d;
@@ -27,6 +70,7 @@
     --text-muted: #9c9583;
     --accent-gold: #d4af37;
     --accent-hover: #f2e7cb;
+    color-scheme: dark;
   }
 }
 
@@ -34,7 +78,8 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family:
-    Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
@@ -44,8 +89,18 @@ body {
     color 0.2s ease;
 }
 
+/* Preserve the existing display-heading utility while using the site's
+   self-hosted Instrument Sans variable font. */
 .font-serif {
-  font-family: Cinzel, Georgia, serif;
+  font-family:
+    "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+.font-mono {
+  font-family:
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 }
 
 ::selection {
