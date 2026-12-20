@@ -27,7 +27,9 @@ USER node
 # Copy dependency manifests first for layer caching
 # pnpm-workspace.yaml must be included so pnpm reads the allowBuilds list
 # (e.g. esbuild: true) inside the container — without it pnpm blocks postinstall scripts.
+# scripts/setup-git-hooks.mjs is required because package.json's `prepare` script invokes it.
 COPY --chmod=0555 package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY --chmod=0555 scripts/setup-git-hooks.mjs ./scripts/setup-git-hooks.mjs
 RUN pnpm install --frozen-lockfile
 
 
