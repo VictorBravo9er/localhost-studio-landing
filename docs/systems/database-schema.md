@@ -2,6 +2,7 @@
 
 This document details the PostgreSQL schema implemented in Supabase for **LocalHost Studio**.
 The authoritative migration files are tracked under [`supabase/migrations/`](../../supabase/migrations/), starting with the initial migration [`20261017000001_initial_schema.sql`](../../supabase/migrations/20261017000001_initial_schema.sql).
+Native PostgreSQL `COMMENT ON` descriptions for all `public` types, functions, tables, columns, indexes, constraints, and RLS policies are maintained in [`20261220065500_add_database_descriptions.sql`](../../supabase/migrations/20261220065500_add_database_descriptions.sql).
 
 ## 1. Relational Entity Relationship Diagram
 
