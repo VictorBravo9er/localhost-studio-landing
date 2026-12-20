@@ -1,6 +1,7 @@
 import {
   ArrowUpRight,
   Check,
+  ChevronRight,
   Loader2,
   MapPin,
   MessageCircle,
@@ -11,6 +12,7 @@ import {
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import InboundIntakeForm from "@/components/InboundIntakeForm";
+import ThemeToggle from "@/components/ThemeToggle";
 import { SITE_CONFIG } from "@/config/site";
 import {
   getPublishedPortfolioItems,
@@ -23,6 +25,7 @@ export default function HomePage() {
   );
   const [loadingPortfolio, setLoadingPortfolio] = useState(true);
   const [portfolioError, setPortfolioError] = useState<string | null>(null);
+  const [isDesktopNavOpen, setIsDesktopNavOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -44,65 +47,53 @@ export default function HomePage() {
     };
   }, []);
   const scrollToSection = (targetId: string) => {
-    if (targetId === "#") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    const el = document.querySelector(targetId);
-    if (!el) return;
-
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const headerOffset = 72;
-    const targetY =
-      el.getBoundingClientRect().top + window.scrollY - headerOffset;
 
-    if (prefersReducedMotion) {
-      window.scrollTo(0, targetY);
+    if (targetId === "#") {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
       return;
     }
 
-    const startY = window.scrollY;
-    const distance = targetY - startY;
-    const duration = 350;
-    const startTime = performance.now();
+    const el = document.querySelector(targetId);
+    if (!el) return;
 
-    const step = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const easeOut = 1 - (1 - progress) ** 3;
-      window.scrollTo(0, startY + distance * easeOut);
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
-    };
-
-    requestAnimationFrame(step);
+    el.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   return (
     <div className="min-h-screen">
       {/* Top Header */}
       <header className="sticky top-0 z-50 border-b border-(--border-subtle) bg-(--bg-canvas)/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2.5 px-6 py-3 md:h-16 md:flex-row md:items-center md:justify-between md:py-0">
-          <button
-            type="button"
-            onClick={() => scrollToSection("#")}
-            className="group flex w-fit cursor-pointer items-center gap-2.5"
-          >
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-(--border-line) bg-(--bg-card) px-2.5 py-1 text-xs font-semibold text-(--text-primary)">
-              <Terminal className="size-3.5 text-[#B8860B]" />
-              <span>{SITE_CONFIG.brand.promptPrefix}</span>
-              <span
-                className="inline-block h-3.5 w-1.5 animate-pulse bg-[#B8860B]"
-                aria-hidden="true"
-              />
-            </span>
-            <span className="font-serif text-lg font-bold tracking-tight text-(--text-primary)">
-              {SITE_CONFIG.brand.name}
-            </span>
-          </button>
+        <div className="flex w-full flex-col gap-2.5 px-4 py-3 sm:px-6 md:h-16 md:py-0 lg:px-8">
+          <div className="flex min-h-12 w-full items-center justify-between gap-4 md:min-h-16">
+            <button
+              type="button"
+              onClick={() => scrollToSection("#")}
+              className="group flex w-fit cursor-pointer items-center gap-2.5"
+            >
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-(--border-line) bg-(--bg-card) px-2.5 py-1 font-mono text-xs font-semibold text-(--text-primary)">
+                <Terminal className="size-3.5 text-[#B8860B]" />
+                <span>{SITE_CONFIG.brand.promptPrefix}</span>
+                <span
+                  className="inline-block h-3.5 w-1.5 animate-pulse bg-[#B8860B]"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="font-serif text-lg font-bold tracking-tight text-(--text-primary)">
+                {SITE_CONFIG.brand.name}
+              </span>
+            </button>
+
+            <ThemeToggle />
+          </div>
 
           {/* Mobile Navigation (listed under logo) */}
           <nav
@@ -148,50 +139,69 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Desktop Vertical Right-Border Navigation */}
-      <nav
-        aria-label="Desktop navigation"
-        className="fixed top-1/2 right-5 z-40 hidden -translate-y-1/2 flex-col items-end gap-8 rounded-xl border border-(--border-subtle) bg-(--bg-card)/85 px-5 py-6 text-sm font-medium tracking-wider text-(--text-secondary) uppercase shadow-sm backdrop-blur-md md:flex"
-      >
+      {/* Desktop navigation revealed by the circular right-edge trigger */}
+      <div className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 md:block">
         <button
           type="button"
-          onClick={() => scrollToSection("#differentiators")}
-          className="cursor-pointer transition-colors hover:text-(--text-primary)"
+          aria-label="Toggle desktop navigation"
+          aria-expanded={isDesktopNavOpen}
+          onClick={() => setIsDesktopNavOpen((open) => !open)}
+          className="flex size-12 cursor-pointer items-center justify-center rounded-full border border-(--border-line) bg-(--bg-card)/90 text-(--text-primary) shadow-md backdrop-blur-md transition-colors hover:border-(--accent-gold) hover:text-(--accent-gold) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent-gold)"
         >
-          Why Local
+          <ChevronRight
+            className={`size-5 transition-transform duration-200 ${isDesktopNavOpen ? "rotate-0" : "rotate-180"}`}
+            aria-hidden="true"
+          />
         </button>
-        <button
-          type="button"
-          onClick={() => scrollToSection("#packages")}
-          className="cursor-pointer transition-colors hover:text-(--text-primary)"
+
+        <nav
+          aria-label="Desktop navigation"
+          className={`absolute top-1/2 right-14 flex max-h-[calc(100vh-2rem)] -translate-y-1/2 flex-col items-end overflow-hidden rounded-xl border border-(--border-subtle) bg-(--bg-card)/90 text-sm font-medium tracking-wider text-(--text-secondary) uppercase shadow-lg backdrop-blur-md transition-[max-width,padding,opacity,transform,visibility] duration-300 ease-out ${
+            isDesktopNavOpen
+              ? "visible max-w-48 translate-x-0 gap-8 px-5 py-6 opacity-100"
+              : "pointer-events-none invisible max-w-0 translate-x-3 gap-0 p-0 opacity-0"
+          }`}
         >
-          Packages
-        </button>
-        <button
-          type="button"
-          onClick={() => scrollToSection("#portfolio")}
-          className="cursor-pointer transition-colors hover:text-(--text-primary)"
-        >
-          Portfolio
-        </button>
-        <button
-          type="button"
-          onClick={() => scrollToSection("#team")}
-          className="cursor-pointer transition-colors hover:text-(--text-primary)"
-        >
-          Founders
-        </button>
-        <button
-          type="button"
-          onClick={() => scrollToSection("#intake")}
-          className="cursor-pointer transition-colors hover:text-(--text-primary)"
-        >
-          Project Intake
-        </button>
-      </nav>
+          <button
+            type="button"
+            onClick={() => scrollToSection("#differentiators")}
+            className="cursor-pointer transition-colors hover:text-(--text-primary)"
+          >
+            Why Local
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection("#packages")}
+            className="cursor-pointer transition-colors hover:text-(--text-primary)"
+          >
+            Packages
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection("#portfolio")}
+            className="cursor-pointer transition-colors hover:text-(--text-primary)"
+          >
+            Portfolio
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection("#team")}
+            className="cursor-pointer transition-colors hover:text-(--text-primary)"
+          >
+            Founders
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection("#intake")}
+            className="cursor-pointer transition-colors hover:text-(--text-primary)"
+          >
+            Project Intake
+          </button>
+        </nav>
+      </div>
 
       {/* Hero Section */}
-      <section className="mx-auto max-w-6xl px-6 pt-20 pb-16 md:pt-28 md:pb-24">
+      <section className="w-full px-8 pt-20 pb-16 sm:px-10 md:pt-28 md:pb-24 lg:px-12">
         <div className="max-w-3xl">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-(--border-line) bg-(--bg-card) px-3.5 py-1 text-xs text-(--text-secondary)">
             <MapPin className="size-3.5 text-[#B8860B]" />
@@ -245,7 +255,7 @@ export default function HomePage() {
         id="differentiators"
         className="border-t border-(--border-subtle) bg-(--bg-surface)/40 py-20"
       >
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="w-full px-8 sm:px-10 lg:px-12">
           <div className="mb-12">
             <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
               Built for Upper Assam
@@ -275,7 +285,7 @@ export default function HomePage() {
       </section>
 
       {/* Packages, Founding Offer & Care Plans */}
-      <section id="packages" className="mx-auto max-w-6xl px-6 py-20">
+      <section id="packages" className="w-full px-8 py-20 sm:px-10 lg:px-12">
         <div className="mb-10">
           <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
             Fixed Upfront Pricing
@@ -422,7 +432,7 @@ export default function HomePage() {
         id="portfolio"
         className="border-t border-(--border-subtle) bg-(--bg-surface)/30 py-20"
       >
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="w-full px-8 sm:px-10 lg:px-12">
           <div className="mb-12">
             <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
               Portfolio &amp; Founding Slots
@@ -569,7 +579,7 @@ export default function HomePage() {
 
       {/* Team Bios */}
       <section id="team" className="border-t border-(--border-subtle) py-20">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="w-full px-8 sm:px-10 lg:px-12">
           <div className="mb-12">
             <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
               Founders
@@ -612,7 +622,7 @@ export default function HomePage() {
         id="intake"
         className="border-t border-(--border-subtle) bg-(--bg-surface)/40 py-20"
       >
-        <div className="mx-auto max-w-4xl px-6">
+        <div className="w-full px-8 sm:px-10 lg:px-12">
           <div className="mb-10 text-center">
             <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
               Direct Project Intake
@@ -640,7 +650,7 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="border-t border-(--border-subtle) py-8 text-center text-xs text-(--text-secondary)">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 sm:flex-row">
+        <div className="flex w-full flex-col items-center justify-between gap-3 px-8 sm:flex-row sm:px-10 lg:px-12">
           <p>
             &copy; 2026 {SITE_CONFIG.brand.name} &bull;{" "}
             {SITE_CONFIG.founders.map((f) => f.name).join(" & ")} &bull;{" "}

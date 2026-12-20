@@ -44,7 +44,10 @@ flowchart TD
 - **Frontend & App Framework**: Vite 6+ with React 19, React Router v7, and TypeScript (hosted on Vercel)
 - **Code-Splitting & Routing**: On-demand route splitting with `React.lazy()` and `<Suspense>` (`HomePage` vs. `AdminPage`) for minimal initial client payload
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) with custom LocalHost Studio design tokens (warm stone `#F2E7CB`, `#C9C0A9`, `#9C9583`, `#787265`, `#4F4B42` and obsidian taupe `#1A1917`, `#282622`)
+- **Typography**: Self-hosted Instrument Sans (variable, weights 400–700) for primary/display text and IBM Plex Mono Regular for terminal-style accents; both are distributed under the SIL Open Font License 1.1 from `public/fonts/`.
+- **Public Layout**: The homepage uses the full available viewport width, with `16–32px` header edge padding and `32–48px` main-content edge padding. Desktop section navigation is opened by an accessible circular right-edge click toggle and remains open until the trigger is clicked again; its arrow rotates from left to right while the panel expands and retracts, and mobile navigation remains directly beneath the brand header.
 - **Icons & Visuals**: Lucide React
+- **Theme**: Global Auto/Dark/Light theme controlled by `data-theme` on the root HTML element and persisted in `localStorage`; Auto mode follows the visitor's OS preference, and the public header exposes an accessible segmented pill control.
 - **Validation & Parsing**: Zod & PapaParse
 - **Testing**: Vitest for unit tests and schema contract validation (`make test`, `pnpm run test`)
 - **Database & Backend**: Hosted Supabase PostgreSQL (`clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `automation_audit_logs`) with modern opaque keys and ES256 verification.

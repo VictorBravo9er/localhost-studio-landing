@@ -37,6 +37,10 @@ Per [Launch & Legal](../playbook/launch-and-legal.md) (Week 2) and [Outreach & S
   - [x] Local shop / retail sample site (`/demos/shop`) — product showcase, UPI/WhatsApp enquiry flow, Assamese/English toggle
 - [x] Register lazy-loaded `/demos/*` routes in [src/App.tsx](../../src/App.tsx) with a visible `"Sample Demo · LocalHost Studio"` banner and back-to-studio navigation.
 - [x] Link the 3 sample demos from the portfolio/work section on [src/pages/HomePage.tsx](../../src/pages/HomePage.tsx) alongside the founding-client slots.
+- [x] Add a persistent, accessible Auto/Dark/Light theme selector to the global site header, with Auto mode following system preference.
+- [x] Restore homepage navigation smooth scrolling in Microsoft Edge using the native browser scroll API with sticky-header and reduced-motion support.
+- [x] Replace the previous Roboto/Cinzel web-font dependency with self-hosted Instrument Sans and IBM Plex Mono under the SIL Open Font License, matching the typography direction of the Claviq reference.
+- [x] Expand the public homepage to the full available viewport width and replace the persistent desktop rail with a circular right-edge click toggle that keeps the navigation panel open until clicked again.
 
 ### Phase 3: Quality Gates, Lighthouse Audit & SEO Verification
 
