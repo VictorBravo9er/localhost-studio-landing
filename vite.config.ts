@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-const rootDir = __dirname;
+const rootDir = import.meta.dirname;
 const watchedPrefixes = [
   path.join(rootDir, "src"),
   path.join(rootDir, "public"),
@@ -22,7 +22,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(rootDir, "./src"),
     },
   },
   server: {
