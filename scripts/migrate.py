@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R&V Studio — Database Migration Runner
+"""LocalHost Studio — Database Migration Runner
 
 Uses the official Supabase CLI (`npx -y supabase db push` and `migration list`)
 to apply incremental SQL migrations from `supabase/migrations/` against
@@ -40,10 +40,11 @@ def run_migrations(
     no_types: bool = False,
     yes: bool = False,
     quiet: bool = False,
+    db_url: str | None = None,
 ) -> int:
     root_dir = Path(__file__).resolve().parent.parent
     migrations_dir = root_dir / "supabase" / "migrations"
-    db_url = _env_helper.POSTGRES_URI
+    target_db_url = db_url or _env_helper.POSTGRES_URI
 
     migration_files = list_migration_files(migrations_dir)
     if not migration_files:
@@ -52,13 +53,13 @@ def run_migrations(
 
     if not quiet:
         print("=" * 60)
-        print("🚀 R&V Studio — Database Migration Tool (Supabase CLI)")
+        print("🚀 LocalHost Studio — Database Migration Tool (Supabase CLI)")
         print("=" * 60)
 
     if status_only:
         print("\n📊 Querying migration status via Supabase CLI...")
         result = subprocess.run(
-            ["npx", "-y", "--quiet", "supabase", "migration", "list", f"--remote={db_url}"],
+            ["npx", "-y", "--quiet", "supabase", "migration", "list", f"--remote={target_db_url}"],
             cwd=str(root_dir),
         )
         if result.returncode == 0:
@@ -76,7 +77,7 @@ def run_migrations(
     cmd_push = [
         "npx", "-y", "--quiet", "supabase", "db", "push",
         "--include-all",
-        f"--remote={db_url}",
+        f"--remote={target_db_url}",
     ]
     if yes or quiet:
         cmd_push.insert(6, "--yes")
@@ -101,7 +102,7 @@ def run_migrations(
         if not quiet:
             print("\n▶️  Regenerating TypeScript types via Supabase CLI...")
         types_result = subprocess.run(
-            ["npx", "-y", "--quiet", "supabase", "gen", "types", "typescript", f"--remote={db_url}"],
+            ["npx", "-y", "--quiet", "supabase", "gen", "types", "typescript", f"--remote={target_db_url}"],
             cwd=str(root_dir),
             capture_output=True,
             text=True,
@@ -121,6 +122,7 @@ def run_migrations(
 
 
 class _MigrateCLIArgs(argparse.Namespace):
+    db_url: str | None = None
     status: bool = False
     no_types: bool = False
     yes: bool = False
@@ -129,6 +131,11 @@ class _MigrateCLIArgs(argparse.Namespace):
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Apply incremental SQL migrations from supabase/migrations/ via Supabase CLI.",
+    )
+    _ = parser.add_argument(
+        "--db-url",
+        default=None,
+        help="Custom Postgres connection URL to run migrations against. Overrides environment default.",
     )
     _ = parser.add_argument(
         "--status",
@@ -150,6 +157,7 @@ def main() -> None:
         status_only=args.status,
         no_types=args.no_types,
         yes=args.yes,
+        db_url=args.db_url,
     )
     sys.exit(code)
 

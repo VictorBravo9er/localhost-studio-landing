@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import type React from "react";
+import { useState } from "react";
 import { submitInboundIntakeAction } from "@/lib/services/inbound";
-import { InboundIntakeInput } from "@/lib/validations/schemas";
-import { CheckCircle2, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
+import type { InboundIntakeInput } from "@/lib/validations/schemas";
 
 export default function InboundIntakeForm() {
   const [step, setStep] = useState(1);
@@ -17,9 +18,10 @@ export default function InboundIntakeForm() {
     website: "",
     business_type: "Restaurant / Hospitality",
     project_type: "upgrade_redesign",
-    budget_range: "$5k-$10k",
+    budget_range: "₹21k–₹30k (Business)",
     target_timeline: "Within 1-2 months",
     scope_details: "",
+    website_hp: "",
   });
 
   const updateField = (key: keyof InboundIntakeInput, value: string) => {
@@ -29,7 +31,9 @@ export default function InboundIntakeForm() {
   const handleNext = () => {
     if (step === 1) {
       if (!formData.company_name || !formData.name || !formData.email) {
-        setErrorMsg("Please provide your business name, contact name, and a valid email.");
+        setErrorMsg(
+          "Please provide your business name, contact name, and a valid email.",
+        );
         return;
       }
     }
@@ -40,7 +44,9 @@ export default function InboundIntakeForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.scope_details.trim().length < 15) {
-      setErrorMsg("Please describe your requirements in a little more detail (at least 15 characters).");
+      setErrorMsg(
+        "Please describe your requirements in a little more detail (at least 15 characters).",
+      );
       return;
     }
 
@@ -59,20 +65,23 @@ export default function InboundIntakeForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-8 text-center shadow-sm">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-[#9C9583]" />
-        <h3 className="mt-4 text-2xl font-serif font-bold text-[var(--text-primary)]">
+      <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-8 text-center shadow-sm">
+        <CheckCircle2 className="mx-auto size-12 text-[#9C9583]" />
+        <h3 className="mt-4 font-serif text-2xl font-bold text-(--text-primary)">
           Inquiry Successfully Dispatched
         </h3>
-        <p className="mt-2 text-sm text-[var(--text-secondary)] max-w-md mx-auto">
-          Thank you! RickSnap & VictorBravo9er have received your project details. We will inspect your requirements and send a technical review & proposal to <strong>{formData.email}</strong>.
+        <p className="mx-auto mt-2 max-w-md text-sm text-(--text-secondary)">
+          Thank you! RickSnap & VictorBravo9er have received your project
+          details. We will inspect your requirements and send a technical review
+          & proposal to <strong>{formData.email}</strong>.
         </p>
         <button
+          type="button"
           onClick={() => {
             setSubmitted(false);
             setStep(1);
           }}
-          className="mt-6 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity"
+          className="mt-6 rounded-md bg-(--text-primary) px-5 py-2.5 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90"
         >
           Submit Another Request
         </button>
@@ -81,13 +90,13 @@ export default function InboundIntakeForm() {
   }
 
   return (
-    <div className="rounded-xl border border-[var(--border-line)] bg-[var(--bg-card)] p-6 md:p-8 shadow-sm">
-      <div className="mb-6 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+    <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-sm md:p-8">
+      <div className="mb-6 flex items-center justify-between border-b border-(--border-subtle) pb-4">
         <div>
-          <span className="text-xs font-mono font-medium uppercase tracking-widest text-[var(--text-secondary)]">
+          <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
             Step {step} of 3
           </span>
-          <h3 className="text-lg font-serif font-bold text-[var(--text-primary)]">
+          <h3 className="font-serif text-lg font-bold text-(--text-primary)">
             {step === 1 && "Business & Contact Info"}
             {step === 2 && "Project Category & Goals"}
             {step === 3 && "Timeline & Scope Details"}
@@ -98,7 +107,7 @@ export default function InboundIntakeForm() {
             <div
               key={s}
               className={`h-2 w-6 rounded-full transition-colors ${
-                s <= step ? "bg-[var(--text-primary)]" : "bg-[var(--border-subtle)]"
+                s <= step ? "bg-(--text-primary)" : "bg-(--border-subtle)"
               }`}
             />
           ))}
@@ -112,76 +121,109 @@ export default function InboundIntakeForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Honeypot anti-spam field (hidden from human users) */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="intake-website-hp">Leave this field empty</label>
+          <input
+            id="intake-website-hp"
+            name="website_hp"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={formData.website_hp ?? ""}
+            onChange={(e) => updateField("website_hp", e.target.value)}
+          />
+        </div>
         {step === 1 && (
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+              <label
+                htmlFor="intake-company-name"
+                className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
+              >
                 Company / Business Name *
               </label>
               <input
+                id="intake-company-name"
                 type="text"
                 required
                 placeholder="e.g. Bella Tavola Ristorante"
                 value={formData.company_name}
                 onChange={(e) => updateField("company_name", e.target.value)}
-                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                <label
+                  htmlFor="intake-contact-name"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
+                >
                   Contact Person Name *
                 </label>
                 <input
+                  id="intake-contact-name"
                   type="text"
                   required
                   placeholder="e.g. Marco Rossi"
                   value={formData.name}
                   onChange={(e) => updateField("name", e.target.value)}
-                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                  className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                <label
+                  htmlFor="intake-email"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
+                >
                   Email Address *
                 </label>
                 <input
+                  id="intake-email"
                   type="email"
                   required
                   placeholder="marco@bellatavola.com"
                   value={formData.email}
                   onChange={(e) => updateField("email", e.target.value)}
-                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                  className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                <label
+                  htmlFor="intake-phone"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
+                >
                   Phone (Optional)
                 </label>
                 <input
+                  id="intake-phone"
                   type="tel"
                   placeholder="+1 (555) 234-5678"
                   value={formData.phone}
                   onChange={(e) => updateField("phone", e.target.value)}
-                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                  className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+                <label
+                  htmlFor="intake-website"
+                  className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
+                >
                   Current Website (If any)
                 </label>
                 <input
+                  id="intake-website"
                   type="text"
                   placeholder="https://..."
                   value={formData.website}
                   onChange={(e) => updateField("website", e.target.value)}
-                  className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                  className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
                 />
               </div>
             </div>
@@ -191,63 +233,105 @@ export default function InboundIntakeForm() {
         {step === 2 && (
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+              <label
+                htmlFor="intake-business-type"
+                className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
+              >
                 Industry / Business Sector
               </label>
               <select
+                id="intake-business-type"
                 value={formData.business_type}
                 onChange={(e) => updateField("business_type", e.target.value)}
-                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none"
+                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none"
               >
-                <option value="Restaurant / Hospitality">Restaurant / Hospitality / Cafe</option>
-                <option value="Healthcare & Dental">Medical / Dental / Wellness Clinic</option>
-                <option value="Boutique Retail">Boutique & Specialty Retail</option>
-                <option value="Trade & Professional Services">Trade / Contracting / Legal Services</option>
-                <option value="Real Estate & Franchise">Real Estate & Regional Franchise</option>
+                <option value="Restaurant / Hospitality">
+                  Restaurant / Hospitality / Cafe
+                </option>
+                <option value="Healthcare & Dental">
+                  Medical / Dental / Wellness Clinic
+                </option>
+                <option value="Boutique Retail">
+                  Boutique & Specialty Retail
+                </option>
+                <option value="Trade & Professional Services">
+                  Trade / Contracting / Legal Services
+                </option>
+                <option value="Real Estate & Franchise">
+                  Real Estate & Regional Franchise
+                </option>
                 <option value="Other Commercial">Other Local Commercial</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+              <div className="mb-2 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase">
                 Project Classification
-              </label>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              </div>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {[
-                  { id: "new_app", title: "New Custom Web App", desc: "Built from scratch: booking, ordering, or client portal." },
-                  { id: "upgrade_redesign", title: "Modernization & Redesign", desc: "Revamp slow WordPress or legacy site into modern Next.js." },
-                  { id: "landing_optimization", title: "Landing & Upkeep", desc: "High-converting single-page experience with monthly maintenance." },
+                  {
+                    id: "new_app",
+                    title: "New Storefront / Web App",
+                    desc: "Online store with UPI, WhatsApp ordering, or custom booking portal.",
+                  },
+                  {
+                    id: "upgrade_redesign",
+                    title: "Business Website / Redesign",
+                    desc: "Multi-page local business site or revamp of a slow legacy site.",
+                  },
+                  {
+                    id: "landing_optimization",
+                    title: "Starter: Online Presence",
+                    desc: "Fast mobile-first site with Google Maps & WhatsApp click-to-chat.",
+                  },
+                  {
+                    id: "site_rescue",
+                    title: "Site Rescue Audit (₹2,999)",
+                    desc: "Speed, mobile & SEO audit—credited 100% toward a redesign.",
+                  },
                 ].map((opt) => (
-                  <div
+                  <button
                     key={opt.id}
+                    type="button"
                     onClick={() => updateField("project_type", opt.id)}
-                    className={`cursor-pointer rounded-lg border p-3.5 transition-all ${
+                    className={`cursor-pointer rounded-lg border p-3.5 text-left transition-all ${
                       formData.project_type === opt.id
-                        ? "border-[var(--text-primary)] bg-[var(--bg-surface)]"
-                        : "border-[var(--border-subtle)] hover:border-[var(--border-line)]"
+                        ? "border-(--text-primary) bg-(--bg-surface)"
+                        : "border-(--border-subtle) hover:border-(--border-line)"
                     }`}
                   >
-                    <div className="text-xs font-bold text-[var(--text-primary)]">{opt.title}</div>
-                    <div className="mt-1 text-[11px] text-[var(--text-secondary)]">{opt.desc}</div>
-                  </div>
+                    <div className="text-xs font-bold text-(--text-primary)">
+                      {opt.title}
+                    </div>
+                    <div className="mt-1 text-[11px] text-(--text-secondary)">
+                      {opt.desc}
+                    </div>
+                  </button>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+              <div className="mb-2 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase">
                 Budget Allocation
-              </label>
-              <div className="grid grid-cols-3 gap-3">
-                {["$2k-$5k", "$5k-$10k", "$10k+"].map((b) => (
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  "₹2,999 (Site Rescue)",
+                  "₹10k–₹15k (Starter)",
+                  "₹21k–₹30k (Business)",
+                  "₹42k–₹60k (Store)",
+                  "₹1,00,000+ (Custom)",
+                ].map((b) => (
                   <button
                     key={b}
                     type="button"
                     onClick={() => updateField("budget_range", b)}
                     className={`rounded-md border py-2 text-xs font-semibold transition-all ${
                       formData.budget_range === b
-                        ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-canvas)]"
-                        : "border-[var(--border-line)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
+                        ? "border-(--text-primary) bg-(--text-primary) text-(--bg-canvas)"
+                        : "border-(--border-line) text-(--text-primary) hover:bg-(--bg-surface)"
                     }`}
                   >
                     {b}
@@ -261,44 +345,58 @@ export default function InboundIntakeForm() {
         {step === 3 && (
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+              <label
+                htmlFor="intake-target-timeline"
+                className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
+              >
                 Target Launch Timeline
               </label>
               <select
+                id="intake-target-timeline"
                 value={formData.target_timeline}
                 onChange={(e) => updateField("target_timeline", e.target.value)}
-                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none"
+                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none"
               >
-                <option value="Urgent (Within 2-3 weeks)">Urgent (Within 2-3 weeks)</option>
-                <option value="Within 1-2 months">Standard (Within 1-2 months)</option>
-                <option value="Flexible / Exploring (Q2/Q3)">Flexible / Exploratory</option>
+                <option value="Urgent (Within 2-3 weeks)">
+                  Urgent (Within 2-3 weeks)
+                </option>
+                <option value="Within 1-2 months">
+                  Standard (Within 1-2 months)
+                </option>
+                <option value="Flexible / Exploring (Q2/Q3)">
+                  Flexible / Exploratory
+                </option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+              <label
+                htmlFor="intake-scope-details"
+                className="mb-1 block text-xs font-semibold tracking-wider text-(--text-secondary) uppercase"
+              >
                 Project Scope & Pain Points *
               </label>
               <textarea
+                id="intake-scope-details"
                 required
                 rows={4}
                 placeholder="What challenges are you looking to solve? (e.g. mobile conversion, sluggish loading, automated bookings, refreshed brand look...)"
                 value={formData.scope_details}
                 onChange={(e) => updateField("scope_details", e.target.value)}
-                className="w-full rounded-md border border-[var(--border-line)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[var(--text-primary)]"
+                className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
               />
             </div>
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-4 border-t border-[var(--border-subtle)]">
+        <div className="flex items-center justify-between border-t border-(--border-subtle) pt-4">
           {step > 1 ? (
             <button
               type="button"
               onClick={() => setStep((s) => s - 1)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-(--text-secondary) uppercase hover:text-(--text-primary)"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back
+              <ArrowLeft className="size-3.5" /> Back
             </button>
           ) : (
             <div />
@@ -308,23 +406,23 @@ export default function InboundIntakeForm() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-1.5 rounded-md bg-(--text-primary) px-5 py-2.5 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90"
             >
-              Continue <ArrowRight className="h-3.5 w-3.5" />
+              Continue <ArrowRight className="size-3.5" />
             </button>
           ) : (
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--bg-canvas)] hover:opacity-90 transition-opacity disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md bg-(--text-primary) px-6 py-2.5 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {loading ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" /> Submitting...
+                  <Loader2 className="size-3.5 animate-spin" /> Submitting...
                 </>
               ) : (
                 <>
-                  Dispatch Inquiry <ArrowRight className="h-3.5 w-3.5" />
+                  Dispatch Inquiry <ArrowRight className="size-3.5" />
                 </>
               )}
             </button>

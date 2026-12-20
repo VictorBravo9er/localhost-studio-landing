@@ -1,5 +1,5 @@
 -- ==============================================================================
--- R&V Studio Schema Migration (Supabase / PostgreSQL)
+-- LocalHost Studio Schema Migration (Supabase / PostgreSQL)
 -- Description: Core tables for Scene 1 (Inbound Intake) and Scene 2 (Outbound Leads)
 -- ==============================================================================
 

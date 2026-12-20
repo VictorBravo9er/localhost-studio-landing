@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R&V Studio — Supabase Edge Functions Incremental Deployment Script
+"""LocalHost Studio — Supabase Edge Functions Incremental Deployment Script
 
 Uses the official Supabase CLI (`npx -y supabase functions list` and
 `npx -y supabase functions deploy`) alongside a tracked JSON state manifest
@@ -292,7 +292,7 @@ def deploy_modified_functions(
 
     if not quiet:
         _safe_print("\n" + "=" * 60)
-        _safe_print("⚡ R&V Studio — Edge Functions Deployment Manager (Supabase CLI)")
+        _safe_print("⚡ LocalHost Studio — Edge Functions Deployment Manager (Supabase CLI)")
         _safe_print("=" * 60)
 
     deployed_records = load_local_state(project_key)
@@ -434,7 +434,7 @@ class _DeployCLIArgs(argparse.Namespace):
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Deploy modified R&V Supabase Edge Functions via `npx -y supabase functions deploy`.",
+        description="Deploy modified LocalHost Studio Supabase Edge Functions via `npx -y supabase functions deploy`.",
     )
     _ = parser.add_argument("--status", action="store_true", help="Show status without deploying.")
     _ = parser.add_argument("--force", "--all", dest="force", action="store_true", help="Force deploy all functions.")

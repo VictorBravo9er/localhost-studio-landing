@@ -10,10 +10,10 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict OTtY8iB1Zaif9elrkrHv6weuc1xqoGEIn8U9YtGga0kUMb9CB40yJ09jteyWeEV
+-- \restrict EwOaR6CQZbRYPzYecOAVVGGhNoZdCkxcGxqn7JBK1hU8phrleYudblY9Qs7FVFz
 
--- Dumped from database version 17.11
--- Dumped by pg_dump version 17.11
+-- Dumped from database version 17.12
+-- Dumped by pg_dump version 17.12
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -28,9 +28,187 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
+-- Data for Name: automation_audit_logs; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."automation_audit_logs" ("id", "pipeline_scene", "reference_id", "step", "status", "response_payload", "created_at") VALUES
+	('6239222d-4603-445f-943a-a9b4a345a40a', 'scene_1_inbound', '647ac71f-28b4-441c-8217-f95dca3ef31d', 'intake_submission', 'success', '{"company": "Acme", "client_email": "test@example.com"}', '2026-11-04 07:41:03.787159+00'),
+	('80f39923-dac2-425f-9eae-09c78da2c3e8', 'scene_1_inbound', 'fc9f4506-76db-4776-8a2b-33b55d5551d0', 'intake_submission', 'success', '{"company": "Acme", "client_email": "test@example.com"}', '2026-11-04 07:42:32.106072+00'),
+	('6507c44a-8c6d-4506-9de8-9bb6d7e96239', 'scene_1_inbound', '53e42328-1fac-47ea-b7f9-36bca7357cb6', 'intake_submission', 'success', '{"company": "Victor Test Agency", "client_email": "victor-test@rvstudio.site"}', '2026-11-04 07:52:52.017761+00'),
+	('d764f4f5-2ce6-4868-9718-9ece68e8a00e', 'scene_1_inbound', 'bb38e9bf-a479-491b-81eb-9559e36f66f1', 'intake_submission', 'success', '{"company": "dfges e ", "client_email": "fsad@f.sdas"}', '2026-11-04 07:57:09.13328+00'),
+	('94f31696-44cb-4f99-b1ea-67ba6055a473', 'scene_1_inbound', 'ded0afce-07ca-48fb-a417-0bfb61aff5fe', 'intake_submission', 'success', '{"company": "awae dsad ", "client_email": "asd@rease.com"}', '2026-11-04 17:41:40.207488+00')
+ON CONFLICT DO NOTHING;
+
+
+--
+-- Data for Name: clients; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."clients" ("id", "created_at", "name", "email", "phone", "company_name", "website") VALUES
+	('68f8911f-8e49-4a99-8d07-d6e8e226bfef', '2026-11-04 07:41:03.769954+00', 'Test User', 'test@example.com', NULL, 'Acme', NULL),
+	('f9b61af9-dd65-49f0-87e6-5f7362e88a12', '2026-11-04 07:42:40.161796+00', 'Direct Test', 'direct@test.com', NULL, 'Direct Corp', NULL),
+	('01c2c277-072a-41c1-b5cb-2ae741ee4979', '2026-11-04 07:52:52.006752+00', 'Victor Test', 'victor-test@rvstudio.site', '+1 555 0192', 'Victor Test Agency', 'https://rvstudio.site'),
+	('a2c3e9d3-2e6a-42cb-899f-af2eb2647b9d', '2026-11-04 07:57:09.121656+00', 'fsf sdf ', 'fsad@f.sdas', '3246342342', 'dfges e ', 'https://sasd.sd'),
+	('77615276-c006-43d8-8a72-c26f4394a126', '2026-11-04 17:41:40.194575+00', 'asd asd ', 'asd@rease.com', '7812683908', 'awae dsad ', 'https://asd.ds')
+ON CONFLICT DO NOTHING;
+
+
+--
+-- Data for Name: inbound_inquiries; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."inbound_inquiries" ("id", "client_id", "created_at", "business_type", "project_type", "budget_range", "target_timeline", "scope_details", "status", "dev_notes", "replied_at", "reply_email_subject", "reply_email_body") VALUES
+	('647ac71f-28b4-441c-8217-f95dca3ef31d', '68f8911f-8e49-4a99-8d07-d6e8e226bfef', '2026-11-04 07:41:03.781058+00', 'Other Commercial', 'new_app', '$5k-$10k', 'Within 1-2 months', 'Testing inbound', 'pending_review', NULL, NULL, NULL, NULL),
+	('fc9f4506-76db-4776-8a2b-33b55d5551d0', '68f8911f-8e49-4a99-8d07-d6e8e226bfef', '2026-11-04 07:42:32.09954+00', 'Other Commercial', 'new_app', '$5k-$10k', 'Within 1-2 months', 'Testing inbound', 'pending_review', NULL, NULL, NULL, NULL),
+	('53e42328-1fac-47ea-b7f9-36bca7357cb6', '01c2c277-072a-41c1-b5cb-2ae741ee4979', '2026-11-04 07:52:52.011791+00', 'Restaurant / Hospitality', 'upgrade_redesign', '$5k-$10k', 'Within 1-2 months', 'Testing inbound intake action directly in dev browser console to verify database and edge function connectivity.', 'pending_review', NULL, NULL, NULL, NULL),
+	('bb38e9bf-a479-491b-81eb-9559e36f66f1', 'a2c3e9d3-2e6a-42cb-899f-af2eb2647b9d', '2026-11-04 07:57:09.126925+00', 'Restaurant / Hospitality', 'upgrade_redesign', '$5k-$10k', 'Within 1-2 months', 'jads kahsd oiiasdhaksd ', 'pending_review', NULL, NULL, NULL, NULL),
+	('ded0afce-07ca-48fb-a417-0bfb61aff5fe', '77615276-c006-43d8-8a72-c26f4394a126', '2026-11-04 17:41:40.200942+00', 'Restaurant / Hospitality', 'upgrade_redesign', '$5k-$10k', 'Within 1-2 months', 'hiah kahsd hasdgs ahdka sd as', 'pending_review', NULL, NULL, NULL, NULL)
+ON CONFLICT DO NOTHING;
+
+
+--
+-- Data for Name: outbound_leads; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+
+
+--
+-- Data for Name: outbound_pitches; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+
+
+--
+-- Data for Name: portfolio_items; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."portfolio_items" ("id", "inquiry_id", "slug", "title", "category", "location", "status", "summary", "tags", "live_url", "sort_order", "is_published", "created_at", "updated_at") VALUES
+	('3a34e8a8-0cb5-4c59-8e34-6a4000e93aea', NULL, 'founding-slot-1', 'Founding Client Slot #1', 'Hospitality / Local Dining', 'Bay Area, CA', 'founding-slot', 'Reserved for an inaugural Bay Area restaurant, cafe, or hospitality partner seeking a custom web presence, menu experience, and direct reservation flow.', '{"Founding Rate","Custom Build","SEO & Maps"}', NULL, 1, true, '2026-12-15 13:49:31.932513+00', '2026-12-15 13:49:31.932513+00'),
+	('369815fc-6e85-4891-9b51-a465d7938de0', NULL, 'founding-slot-2', 'Founding Client Slot #2', 'Health & Wellness / Clinic', 'Bay Area, CA', 'founding-slot', 'Reserved for a local clinic, dental practice, or wellness studio ready to modernize patient intake, booking, and mobile performance.', '{"Founding Rate","Booking Flow",Mobile-First}', NULL, 2, true, '2026-12-15 13:49:31.932513+00', '2026-12-15 13:49:31.932513+00'),
+	('94ba1091-9008-4d5f-b772-74187e04b46e', NULL, 'founding-slot-3', 'Founding Client Slot #3', 'Home Services / Trades', 'Bay Area, CA', 'founding-slot', 'Reserved for a local contractor, auto shop, or service business needing a fast lead-capture site and automated quote request pipeline.', '{"Founding Rate","Lead Capture","Fast Turnaround"}', NULL, 3, true, '2026-12-15 13:49:31.932513+00', '2026-12-15 13:49:31.932513+00')
+ON CONFLICT ("slug") DO NOTHING;
+
+
+--
+-- Data for Name: auth.users, auth.identities & public.user_roles (Admin Logins)
+--
+
+SELECT pg_catalog.set_config('search_path', 'public, extensions, auth', false);
+
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+DELETE FROM "auth"."users" WHERE "email" = 'admin@localhoststudio.app';
+
+DO $$
+DECLARE
+    _dev RECORD;
+    _encrypted_pw TEXT;
+    _default_pw TEXT := 'localhost_admin_change_me_2026!';
+BEGIN
+    _encrypted_pw := crypt(_default_pw, gen_salt('bf'));
+
+    FOR _dev IN
+        SELECT * FROM (VALUES
+            ('a0000000-0000-0000-0000-000000000002'::uuid, 'ricksnap@localhoststudio.app', 'RickSnap'),
+            ('a0000000-0000-0000-0000-000000000003'::uuid, 'victorbravo9er@localhoststudio.app', 'VictorBravo9er')
+        ) AS t(id, email, display_name)
+    LOOP
+        IF NOT EXISTS (SELECT 1 FROM "auth"."users" WHERE "email" = _dev.email) THEN
+            INSERT INTO "auth"."users" (
+                "instance_id",
+                "id",
+                "aud",
+                "role",
+                "email",
+                "encrypted_password",
+                "email_confirmed_at",
+                "raw_app_meta_data",
+                "raw_user_meta_data",
+                "created_at",
+                "updated_at",
+                "confirmation_token",
+                "recovery_token",
+                "email_change_token_new",
+                "email_change",
+                "email_change_token_current",
+                "phone_change",
+                "phone_change_token",
+                "reauthentication_token"
+            ) VALUES (
+                '00000000-0000-0000-0000-000000000000',
+                _dev.id,
+                'authenticated',
+                'admin_user',
+                _dev.email,
+                _encrypted_pw,
+                now(),
+                '{"provider": "email", "providers": ["email"], "role": "admin_user"}'::jsonb,
+                jsonb_build_object('name', _dev.display_name),
+                now(),
+                now(),
+                encode(gen_random_bytes(32), 'hex'),
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                ''
+            );
+
+            INSERT INTO "auth"."identities" (
+                "id",
+                "user_id",
+                "identity_data",
+                "provider",
+                "provider_id",
+                "last_sign_in_at",
+                "created_at",
+                "updated_at"
+            ) VALUES (
+                _dev.id,
+                _dev.id,
+                format('{"sub":"%s","email":"%s"}', _dev.id, _dev.email)::jsonb,
+                'email',
+                _dev.email,
+                now(),
+                now(),
+                now()
+            )
+            ON CONFLICT DO NOTHING;
+        ELSE
+            UPDATE "auth"."users"
+            SET
+                "role" = 'admin_user',
+                "raw_app_meta_data" = "raw_app_meta_data" || '{"role": "admin_user"}'::jsonb,
+                "raw_user_meta_data" = "raw_user_meta_data" || jsonb_build_object('name', _dev.display_name),
+                "confirmation_token" = COALESCE("confirmation_token", ''),
+                "recovery_token" = COALESCE("recovery_token", ''),
+                "email_change_token_new" = COALESCE("email_change_token_new", ''),
+                "email_change" = COALESCE("email_change", ''),
+                "email_change_token_current" = COALESCE("email_change_token_current", ''),
+                "phone_change" = COALESCE("phone_change", ''),
+                "phone_change_token" = COALESCE("phone_change_token", ''),
+                "reauthentication_token" = COALESCE("reauthentication_token", ''),
+                "updated_at" = now()
+            WHERE "email" = _dev.email;
+        END IF;
+
+        IF to_regclass('public.user_roles') IS NOT NULL THEN
+            INSERT INTO "public"."user_roles" ("user_id", "role")
+            SELECT "id", 'admin_user'::public.app_role
+            FROM "auth"."users"
+            WHERE "email" = _dev.email
+            ON CONFLICT ("user_id", "role") DO NOTHING;
+        END IF;
+    END LOOP;
+END $$;
+
+
+--
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict OTtY8iB1Zaif9elrkrHv6weuc1xqoGEIn8U9YtGga0kUMb9CB40yJ09jteyWeEV
+-- \unrestrict EwOaR6CQZbRYPzYecOAVVGGhNoZdCkxcGxqn7JBK1hU8phrleYudblY9Qs7FVFz
 
 RESET ALL;

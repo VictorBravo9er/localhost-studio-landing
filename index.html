@@ -4,13 +4,64 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>R&amp;V Studio &bull; Bespoke Web Engineering &amp; Client Growth</title>
-    <meta name="description" content="We build, modernize, and maintain high-performing websites for local businesses. Founders RickSnap &amp; VictorBravo9er." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>LocalHost Studio &bull; Your shop, online. Built close to home.</title>
+    <meta name="description" content="LocalHost Studio builds fast, bilingual websites with WhatsApp ordering &amp; UPI for small businesses in Sibsagar, Dibrugarh, and Jorhat (Upper Assam)." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://localhoststudio.app/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LocalHost Studio" />
+    <meta property="og:title" content="LocalHost Studio &bull; Your shop, online. Built close to home." />
+    <meta property="og:description" content="Websites, WhatsApp ordering, and UPI storefronts for small businesses in Sibsagar, Dibrugarh, and Jorhat (Upper Assam). Founders RickSnap &amp; VictorBravo9er." />
+    <meta property="og:url" content="https://localhoststudio.app/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="LocalHost Studio &bull; Your shop, online. Built close to home." />
+    <meta name="twitter:description" content="Websites, WhatsApp ordering, and UPI storefronts for small businesses in Sibsagar, Dibrugarh, and Jorhat (Upper Assam)." />
+
+    <!-- Local Business / Agency Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "LocalHost Studio",
+        "url": "https://localhoststudio.app",
+        "description": "Your shop, online. Built close to home. Bilingual Assamese & English websites, WhatsApp ordering, and UPI storefronts for small businesses in Upper Assam.",
+        "areaServed": [
+          { "@type": "City", "name": "Sibsagar" },
+          { "@type": "City", "name": "Dibrugarh" },
+          { "@type": "City", "name": "Jorhat" },
+          { "@type": "AdministrativeArea", "name": "Upper Assam" }
+        ],
+        "founders": [
+          { "@type": "Person", "name": "RickSnap" },
+          { "@type": "Person", "name": "VictorBravo9er" }
+        ],
+        "serviceType": [
+          "Web Design & Engineering",
+          "WhatsApp Ordering & UPI Storefronts",
+          "Bilingual Assamese & English Websites",
+          "Local Business SEO",
+          "Site Rescue Audit"
+        ]
+      }
+    </script>
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          if (savedTheme === "dark" || savedTheme === "light") {
+            document.documentElement.dataset.theme = savedTheme;
+          }
+        } catch {
+          delete document.documentElement.dataset.theme;
+        }
+      })();
+    </script>
   </head>
-  <body class="min-h-full flex flex-col antialiased">
+  <body class="flex min-h-full flex-col antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

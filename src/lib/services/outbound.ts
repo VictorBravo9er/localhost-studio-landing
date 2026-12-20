@@ -1,10 +1,13 @@
 import Papa from "papaparse";
-import { OutboundLeadCsvSchema, OutboundLeadCsvRow } from "@/lib/validations/schemas";
 import { supabase } from "@/lib/supabase/client";
+import {
+  type OutboundLeadCsvRow,
+  OutboundLeadCsvSchema,
+} from "@/lib/validations/schemas";
 
 export async function parseAndIngestCsvAction(csvContent: string) {
   try {
-    const parseResult = Papa.parse<Record<string, any>>(csvContent, {
+    const parseResult = Papa.parse<Record<string, unknown>>(csvContent, {
       header: true,
       skipEmptyLines: true,
     });
@@ -14,7 +17,10 @@ export async function parseAndIngestCsvAction(csvContent: string) {
     }
 
     const validLeads: OutboundLeadCsvRow[] = [];
-    const invalidRows: any[] = [];
+    const invalidRows: Array<{
+      row: Record<string, unknown>;
+      errors: unknown;
+    }> = [];
 
     for (const row of parseResult.data) {
       const result = OutboundLeadCsvSchema.safeParse(row);
@@ -48,7 +54,7 @@ export async function parseAndIngestCsvAction(csvContent: string) {
           location: lead.location,
           notes_and_pain_points: lead.notes_and_pain_points || null,
           status: "imported",
-        }))
+        })),
       )
       .select("id, company_name");
 
@@ -60,7 +66,10 @@ export async function parseAndIngestCsvAction(csvContent: string) {
       pipeline_scene: "scene_2_outbound",
       step: "csv_ingestion",
       status: "success",
-      response_payload: { count: validLeads.length, invalidCount: invalidRows.length },
+      response_payload: {
+        count: validLeads.length,
+        invalidCount: invalidRows.length,
+      },
     });
 
     return {
@@ -69,24 +78,33 @@ export async function parseAndIngestCsvAction(csvContent: string) {
       invalidCount: invalidRows.length,
       insertedLeads: inserted || [],
     };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("CSV Ingestion Error:", err);
-    return { success: false, error: err.message || "Failed to parse CSV" };
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to parse CSV",
+    };
   }
 }
 
 export async function generatePitchForLeadAction(leadId: string) {
   try {
     // Invoke Supabase Edge Function
-    const { data: fnData, error: fnError } = await supabase.functions.invoke("generate-pitch", {
-      body: { lead_id: leadId },
-    });
+    const { data: fnData, error: fnError } = await supabase.functions.invoke(
+      "generate-pitch",
+      {
+        body: { lead_id: leadId },
+      },
+    );
 
     if (!fnError && fnData?.success) {
       return fnData;
     }
 
-    console.warn("generate-pitch function warning, falling back to local deterministic generation:", fnError);
+    console.warn(
+      "generate-pitch function warning, falling back to local deterministic generation:",
+      fnError,
+    );
 
     // Fallback: Fetch lead and generate deterministic pitch locally
     const { data: lead } = await supabase
@@ -99,13 +117,15 @@ export async function generatePitchForLeadAction(leadId: string) {
       return { success: false, error: "Lead not found" };
     }
 
-    const pitch_angle = lead.has_website ? "modernization_and_upkeep" : "new_website_creation";
+    const pitch_angle = lead.has_website
+      ? "modernization_and_upkeep"
+      : "new_website_creation";
     const subject = !lead.has_website
       ? `Elevating ${lead.company_name}'s web presence & local footfall`
       : `Performance & modern revamp proposal for ${lead.company_name}`;
     const body = !lead.has_website
-      ? `Hi ${lead.owner_name || "there"},\n\nWe noticed that ${lead.company_name} in ${lead.location} doesn't currently have a dedicated, mobile-optimized website for customers to explore your offerings and get directions easily.\n\nAt R&V Studio, we build blazing-fast, custom websites for local ${lead.business_type} businesses designed specifically to rank on Google Maps and convert local visitors into loyal clients.\n\nWould you be open to a quick 10-minute chat or seeing a complimentary interactive mockup we put together for ${lead.company_name}?\n\nBest regards,\nRickSnap & VictorBravo9er\nR&V Studio (rvstudio.site)`
-      : `Hi ${lead.owner_name || "there"},\n\nWe reviewed ${lead.company_name}'s current website (${lead.current_website_url || "online presence"})${lead.notes_and_pain_points ? ` and noticed a few quick wins around ${lead.notes_and_pain_points}` : ""}.\n\nAt R&V Studio, we help local ${lead.business_type} businesses in ${lead.location} modernize their web presence with instant load times, seamless mobile booking, and hands-off ongoing maintenance so you never have to worry about plugin crashes or downtime.\n\nWe'd love to share a free performance readout and modernization plan with you this week.\n\nBest regards,\nRickSnap & VictorBravo9er\nR&V Studio (rvstudio.site)`;
+      ? `Hi ${lead.owner_name || "there"},\n\nWe noticed that ${lead.company_name} in ${lead.location} doesn't currently have a dedicated, mobile-optimized website for customers to explore your offerings and get directions easily.\n\nAt LocalHost Studio, we build blazing-fast, custom websites for local ${lead.business_type} businesses designed specifically to rank on Google Maps and convert local visitors into loyal clients.\n\nWould you be open to a quick 10-minute chat or seeing a complimentary interactive mockup we put together for ${lead.company_name}?\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`
+      : `Hi ${lead.owner_name || "there"},\n\nWe reviewed ${lead.company_name}'s current website (${lead.current_website_url || "online presence"})${lead.notes_and_pain_points ? ` and noticed a few quick wins around ${lead.notes_and_pain_points}` : ""}.\n\nAt LocalHost Studio, we help local ${lead.business_type} businesses in ${lead.location} modernize their web presence with instant load times, seamless mobile booking, and hands-off ongoing maintenance so you never have to worry about plugin crashes or downtime.\n\nWe'd love to share a free performance readout and modernization plan with you this week.\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`;
 
     const { data: insertedPitch } = await supabase
       .from("outbound_pitches")
@@ -126,23 +146,32 @@ export async function generatePitchForLeadAction(leadId: string) {
       .eq("id", lead.id);
 
     return { success: true, pitch: insertedPitch };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Generate pitch action error:", err);
-    return { success: false, error: err.message || "Failed to generate pitch" };
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to generate pitch",
+    };
   }
 }
 
 export async function dispatchOutboundPitchAction(pitchId: string) {
   try {
-    const { data: fnData, error: fnError } = await supabase.functions.invoke("dispatch-pitch", {
-      body: { pitch_id: pitchId },
-    });
+    const { data: fnData, error: fnError } = await supabase.functions.invoke(
+      "dispatch-pitch",
+      {
+        body: { pitch_id: pitchId },
+      },
+    );
 
     if (!fnError && fnData?.success) {
       return fnData;
     }
 
-    console.warn("dispatch-pitch function warning, falling back to direct update:", fnError);
+    console.warn(
+      "dispatch-pitch function warning, falling back to direct update:",
+      fnError,
+    );
 
     // Fallback: update status directly in Supabase
     const { data: pitch } = await supabase
@@ -169,9 +198,44 @@ export async function dispatchOutboundPitchAction(pitchId: string) {
       .eq("id", pitch.lead_id);
 
     return { success: true, message: "Pitch marked as sent in database." };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Dispatch outbound pitch action error:", err);
-    return { success: false, error: err.message || "Failed to dispatch email" };
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to dispatch email",
+    };
+  }
+}
+
+export async function updatePitchStatusAction(params: {
+  pitchId: string;
+  status: "approved" | "rejected" | "draft";
+  devName: string;
+}) {
+  try {
+    const updates: Record<string, unknown> = {
+      status: params.status,
+    };
+    if (params.status === "approved") {
+      updates.approved_by = params.devName;
+      updates.approved_at = new Date().toISOString();
+    }
+
+    const { error } = await supabase
+      .from("outbound_pitches")
+      .update(updates)
+      .eq("id", params.pitchId);
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+    return { success: true };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error:
+        err instanceof Error ? err.message : "Failed to update pitch status",
+    };
   }
 }
 
@@ -188,8 +252,12 @@ export async function getOutboundLeadsAction() {
     }
 
     return { success: true, data: leads || [] };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Get outbound leads error:", err);
-    return { success: false, error: err.message || "Failed to fetch leads", data: [] };
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to fetch leads",
+      data: [],
+    };
   }
 }

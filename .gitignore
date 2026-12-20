@@ -13,18 +13,9 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
-
 # production
 /build
 /dist
-
-# local supabase / docker persistence
-volumes/db/data/
-volumes/storage/*
-!volumes/storage/.gitkeep
 
 
 # misc
@@ -42,16 +33,14 @@ logs/*
 
 # env files (can opt-in for committing if needed)
 .env*
-
+!.env.example*
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 # python
 __pycache__/
 *.py[cod]
 *$py.class
-

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R&V Studio — Database Dump Tool (Supabase CLI)
+"""LocalHost Studio — Database Dump Tool (Supabase CLI)
 
 Generates local SQL files from the configured Supabase/PostgreSQL database:
   - Schema DDL:  supabase/schemas/schema.public.sql
@@ -262,7 +262,7 @@ class _DBDumpArgs(argparse.Namespace):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="R&V Studio — Database Dump Tool (Supabase CLI)")
+    parser = argparse.ArgumentParser(description="LocalHost Studio — Database Dump Tool (Supabase CLI)")
     group = parser.add_mutually_exclusive_group()
     _ = group.add_argument("--schema-only", action="store_true", help="Dump DDL schema files.")
     _ = group.add_argument("--data-only", action="store_true", help="Dump table data into seed.sql.")
@@ -293,7 +293,7 @@ def main() -> None:
     args = parser.parse_args(namespace=_DBDumpArgs())
 
     print("=" * 60)
-    print("📦 R&V Studio — Database Dump Tool (Supabase CLI)")
+    print("📦 LocalHost Studio — Database Dump Tool (Supabase CLI)")
     print("=" * 60)
 
     if args.both:

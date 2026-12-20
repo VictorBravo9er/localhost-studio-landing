@@ -1,60 +1,65 @@
 # AGENTS.md
 
-Welcome to the **R&V Studio** project. This file establishes standard operating procedures and mandatory behaviors for AI agents and automated assistants working in this repository.
+Operating procedures and mandatory rules for AI agents in **LocalHost Studio**.
 
 ---
 
-## 1. Context & Architecture-First Rule (Mandatory)
+## 1. Core Operating Principles
 
-Before inspecting source code, writing implementations, or making assumptions:
-1. **Always read system documentation first**:
-   - Inspect [`./systems/`](file:///home/victor/antigravity/R&V/systems) before reviewing or reading any files under `src/` or code directories.
-   - The documentation in [`./systems/`](file:///home/victor/antigravity/R&V/systems) contains the authoritative architectural patterns, domain models, integrations, and contracts.
-2. **Mandatory Documentation Synchronization**:
-   - Whenever any architectural, schema, or system-level modification is planned or executed, you **must** update the relevant documentation in [`./systems/`](file:///home/victor/antigravity/R&V/systems).
-   - Never leave architectural changes undocumented.
+1. **Doc-First Discovery**: Always inspect [`docs/`](./docs/) (including [`docs/systems/`](./docs/systems/) and [`docs/plans/`](./docs/plans/)) before reading source code or implementing changes.
+2. **Context & Architecture First**: Inspect [`docs/systems/`](./docs/systems/) before reading code or implementing changes. It contains authoritative architectural patterns, domain models, integrations, and contracts.
+3. **Mandatory Documentation Sync**: Keep documentation synchronized with reality. Any architectural, schema, or interface change must be immediately documented in [`docs/systems/`](./docs/systems/) and reflected in the active plan checklist in [`docs/plans/`](./docs/plans/).
+4. **Sprint & Plan Alignment**: Consult [`docs/plans/README.md`](./docs/plans/README.md) for current milestones and task specifications before starting work.
 
 ---
 
-## 2. Project Directory Structure & Artifacts
+## 2. Directory Layout & Roles
 
-- **[`./plans/`](file:///home/victor/antigravity/R&V/plans)**:
-  - Contains incremental technical plans, task specifications, and implementation roadmaps (e.g., `PLAN-001-...md`).
-  - Refer to [`./plans/README.md`](file:///home/victor/antigravity/R&V/plans/README.md) for current status tracking, ownership, and milestone checklists.
-- **[`./systems/`](file:///home/victor/antigravity/R&V/systems)**:
-  - Contains system design documents, architectural diagrams, API contracts, database schemas, and integration specifications.
-  - Must remain in sync with real implementation.
-- **[`./supabase/`](file:///home/victor/antigravity/R&V/supabase)**:
-  - Authoritative location for Supabase configuration, Edge Functions, database schemas, DDL definitions, seed scripts, and incremental migrations.
-  - Migrations reside under [`./supabase/migrations/`](file:///home/victor/antigravity/R&V/supabase/migrations), starting with [`supabase/migrations/20261017000001_initial_schema.sql`](file:///home/victor/antigravity/R&V/supabase/migrations/20261017000001_initial_schema.sql).
-  - All future schema additions, alterations, and data migrations **must** be created as timestamped migrations under `supabase/migrations/` using `npx supabase migration new` or sequential SQL files.
-  - Edge Functions reside under [`./supabase/functions/`](file:///home/victor/antigravity/R&V/supabase/functions).
-  - Standalone `schema.sql` files outside migrations must never be used as the source of truth.
-- **`src/`** (Vite React Application):
-  - React application code (pages, components, SDK services, Supabase client).
+- **[`docs/`](./docs/)**: Authoritative documentation hub.
+  - **[`docs/systems/`](./docs/systems/)**: Architecture diagrams, data contracts, and system designs.
+  - **[`docs/plans/`](./docs/plans/)**: Sprint roadmaps, task specs (`PLAN-*.md`), and status tracking.
+  - **[`docs/playbook/`](./docs/playbook/README.md)**: Business, venture, pricing, outreach, contracts, and launch playbook modules.
+- **[`supabase/`](./supabase/)**: Database migrations, DDL definitions, seed scripts, and Edge Functions ([`supabase/functions/`](./supabase/functions/)).
+- **`src/`**: Vite + React 19 frontend application (pages, components, SDK services, Supabase client).
 
 ---
 
-## 3. Database & Migrations Management Rule (Mandatory)
+## 3. Database & Migration Rules (Mandatory)
 
-1. **Migration Source of Truth**:
-   - `supabase/migrations/` is the single source of truth for the database state.
-   - Do NOT maintain loose or standalone `schema.sql` files outside migrations. The initial schema is captured in [`20261017000001_initial_schema.sql`](file:///home/victor/antigravity/R&V/supabase/migrations/20261017000001_initial_schema.sql).
-2. **Sequential Incremental Migrations**:
-   - Whenever a database table, column, index, policy, or schema change is required, generate a new migration file via `npx supabase migration new <name>` in `supabase/migrations/`.
-   - Update [`supabase/migrations/README.md`](file:///home/victor/antigravity/R&V/supabase/migrations/README.md) and [`systems/database-schema.md`](file:///home/victor/antigravity/R&V/systems/database-schema.md) to record the newly applied migration.
-3. **No Mock Fallbacks in DB Actions**:
-   - Server actions querying or mutating the database must directly connect to Supabase and handle errors explicitly; never inject fake/mock records or fall back to mock IDs.
+1. **Single Source of Truth**: [`supabase/migrations/`](./supabase/migrations/) is the sole source of truth for database state (starting with [`20261017000001_initial_schema.sql`](./supabase/migrations/20261017000001_initial_schema.sql)). Never create or maintain loose `schema.sql` files outside migrations.
+2. **Incremental Migrations**: Generate all schema changes via `npx supabase migration new <name>`. After adding migrations, update [`supabase/migrations/README.md`](./supabase/migrations/README.md) and [`docs/systems/database-schema.md`](./docs/systems/database-schema.md).
+3. **Database Descriptions (`COMMENT ON`)**: Every migration that adds or modifies a type, function, table, column, index, constraint, or RLS policy must include or update the matching PostgreSQL `COMMENT ON` statement in the same migration so database metadata stays accurate in Supabase Studio, `psql`, and PostgREST OpenAPI specs.
+4. **No Mock Fallbacks**: Database queries and mutations must connect directly to Supabase and handle errors explicitly. Never inject fake/mock records or fall back to synthetic IDs.
 
 ---
 
-## 4. Workflow Protocol
+## 4. Implementation Protocol
 
-1. **Orientation**:
-   - Check [`./plans/README.md`](file:///home/victor/antigravity/R&V/plans/README.md) to understand current sprint milestones and active plans.
-   - Review related design files in [`./systems/`](file:///home/victor/antigravity/R&V/systems).
-2. **Implementation**:
-   - Follow Next.js, TypeScript, and Tailwind CSS best practices as outlined in the system and plan documents.
-3. **Synchronization**:
-   - If an implementation alters architecture, interfaces, or system constraints, immediately reflect the change in [`./systems/`](file:///home/victor/antigravity/R&V/systems).
-   - Update checklist items in the corresponding plan in [`./plans/`](file:///home/victor/antigravity/R&V/plans).
+1. **Orient**: Check [`docs/plans/README.md`](./docs/plans/README.md) and review relevant specs in [`docs/systems/`](./docs/systems/).
+2. **Implement**: Adhere to Vite, React 19, TypeScript, and Tailwind CSS best practices.
+3. **Sync**: Update docs in [`docs/systems/`](./docs/systems/) and update checklist items in the active plan in [`docs/plans/`](./docs/plans/).
+
+---
+
+## Documentation Guidelines & Maintenance Protocol
+
+- **Doc-First Discovery**: Before analyzing code or wandering through files to figure out the structure of an unfamiliar subsystem, search documentation first (`docs/`).
+
+### Ongoing Maintenance Protocol for Coding Agents & Developers:
+
+1. **On Milestone & Phase Progress (`docs/plans/`)**:
+   - Check off completed deliverables in the active plan (`- [ ]` -> `- [x]`).
+   - When all objectives pass verification, update the status badge to `🟢 COMPLETED` and run `python ~/.gemini/config/plugins/workspace-docs/skills/workspace-docs/scripts/manage_plans.py update <plan_name> --status completed` to sync `docs/plans/README.md`.
+2. **On Cross-Cutting Architectural Shifts (`docs/systems/`)**:
+   - Update `docs/systems/*.md` only when changing system topologies, introducing new services, altering database schemas, or modifying wire communication protocols. Local refactors do not require macro-doc edits.
+
+## Documentation Layer Separation & Conversation-Time Arbitration
+
+This workspace maintains potentially overlapping documentation types. To prevent drift, circular debates, and redundant writes during conversations, adhere to these pre-compiled arbitration gotchas:
+
+### • Arbitration: Architecture Decision Records (ADRs) ⟷ Chronological Developmental Plans
+
+- **⚠️ The Gotcha**: When the user asks to 'plan an architectural change', the agent might dump decision trade-offs inside `docs/plans/` without creating an ADR, or insert task checkboxes into `docs/adr/`.
+- **👑 Precedence / Authority**: `docs/adr/` is the SOLE authority for WHY an architectural choice was made (immutable). `docs/plans/` is the SOLE authority for HOW and WHEN it is executed (living). If a plan contradicts an accepted ADR, the ADR wins until formally superseded.
+- **📐 Invariant**: ADRs (`docs/adr/`) record immutable architectural decisions. Plans (`docs/plans/`) record timestamped execution phases. Plans cross-link to ADR IDs (`> **Related ADR:** [ADR-XXXX](...)`) rather than duplicating decision rationales.
+- **🤖 Conversation-Time Action**: At conversation time: If user request involves architectural design choices, split the output: author the ADR first (`docs/adr/NNNN-*.md`), then author the timestamped plan (`docs/plans/YYYY-MM-DD_*.md`) cross-linking the ADR ID. Never add checklist checkboxes to an ADR.
