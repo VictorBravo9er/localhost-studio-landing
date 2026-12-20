@@ -235,7 +235,7 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
-        specifier: ^6.0.0
+        specifier: ^6.3.1
         version: 6.3.1(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0))
       eslint:
         specifier: ^10.17.0
@@ -247,10 +247,10 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
       typescript:
-        specifier: ^7.0.0
+        specifier: ^7.1.2
         version: 7.1.2
       vite:
-        specifier: ^8.0.0
+        specifier: ^8.4.4
         version: 8.4.4(@types/node@22.20.8)(jiti@2.7.0)
       vitest:
         specifier: ^5.1.2
