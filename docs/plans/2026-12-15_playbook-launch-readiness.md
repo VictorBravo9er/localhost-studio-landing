@@ -3,7 +3,7 @@
 **Status:** 🔵 IN PROGRESS  
 **Owner(s):** RickSnap, VictorBravo9er  
 **Created:** 2026-12-15  
-**Last Updated:** 2026-12-15  
+**Last Updated:** 2026-12-21  
 **Source:** [Web Services Venture Playbook](../playbook/README.md) ([Brand & Strategy](../playbook/brand-and-strategy.md) · [Outreach & Sales](../playbook/outreach-and-sales.md) · [Templates & Contracts](../playbook/templates-and-contracts.md) · [Launch & Legal](../playbook/launch-and-legal.md))  
 **Depends On:** [PLAN-001](./PLAN-001-portfolio-and-client-readout-pipeline.md), [PLAN-003](./PLAN-003-localhost-studio-rebrand-and-playbook-alignment.md), [PLAN-007](./2026-12-11_intake-approvals-and-two-user-admin-auth.md)
 
@@ -54,6 +54,6 @@ Per [Brand & Strategy](../playbook/brand-and-strategy.md) (_"mobile performance 
 
 Per [PLAN-001](./PLAN-001-portfolio-and-client-readout-pipeline.md) Phase 4 and [Launch & Legal](../playbook/launch-and-legal.md) (Week 3):
 
-- [ ] Verify Vercel production deployment on `localhoststudio.app` including SPA fallback routing ([vercel.json](../../vercel.json)) for `/`, `/admin`, `/privacy`, `/terms`, and `/demos/*`.
-- [ ] Verify live Supabase Edge Functions (`inbound-intake`, `send-dev-reply`, `generate-pitch`, `dispatch-pitch`) and two-user `/admin` Supabase Auth login gate.
-- [ ] Smoke-test Scene 1 intake submission end-to-end and mobile viewport rendering of the 3 demo sites.
+- [x] Verify Vercel production deployment on `https://localhost-studio.vercel.app` (temporary live link) including SPA fallback routing ([vercel.json](../../vercel.json)) for `/`, `/admin`, `/privacy`, `/terms`, and `/demos/*` (all returned HTTP `200`).
+- [ ] Verify live Supabase Edge Functions (`inbound-intake`, `send-dev-reply`, `generate-pitch`, `dispatch-pitch`); `/admin` two-user Supabase Auth login gate verified rendering cleanly on `https://localhost-studio.vercel.app/admin`.
+- [ ] Smoke-test Scene 1 intake submission end-to-end (mobile viewport rendering of all 3 demo sites verified on `390×844` with zero horizontal overflow).

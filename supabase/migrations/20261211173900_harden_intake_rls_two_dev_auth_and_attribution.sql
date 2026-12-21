@@ -74,6 +74,46 @@ CREATE POLICY "Admin full access on portfolio_items"
     USING (public.is_admin())
     WITH CHECK (public.is_admin());
 
+DROP POLICY IF EXISTS "Admin full access on clients" ON public.clients;
+CREATE POLICY "Admin full access on clients"
+    ON public.clients
+    FOR ALL
+    TO authenticated
+    USING (public.is_admin())
+    WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admin full access on inbound_inquiries" ON public.inbound_inquiries;
+CREATE POLICY "Admin full access on inbound_inquiries"
+    ON public.inbound_inquiries
+    FOR ALL
+    TO authenticated
+    USING (public.is_admin())
+    WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admin full access on outbound_leads" ON public.outbound_leads;
+CREATE POLICY "Admin full access on outbound_leads"
+    ON public.outbound_leads
+    FOR ALL
+    TO authenticated
+    USING (public.is_admin())
+    WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admin full access on outbound_pitches" ON public.outbound_pitches;
+CREATE POLICY "Admin full access on outbound_pitches"
+    ON public.outbound_pitches
+    FOR ALL
+    TO authenticated
+    USING (public.is_admin())
+    WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admin full access on automation_audit_logs" ON public.automation_audit_logs;
+CREATE POLICY "Admin full access on automation_audit_logs"
+    ON public.automation_audit_logs
+    FOR ALL
+    TO authenticated
+    USING (public.is_admin())
+    WITH CHECK (public.is_admin());
+
 -- 3. Update inbound_inquiries constraints & add dev attribution columns
 ALTER TABLE public.inbound_inquiries
     DROP CONSTRAINT IF EXISTS inbound_inquiries_project_type_check;

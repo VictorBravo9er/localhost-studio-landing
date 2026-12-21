@@ -26,16 +26,8 @@ COMMENT ON SCHEMA "public" IS 'standard public schema';
 
 
 
-CREATE TYPE "public"."app_role" AS ENUM (
-    'admin_user'
-);
-
-
-ALTER TYPE "public"."app_role" OWNER TO "postgres";
-
-
 CREATE OR REPLACE FUNCTION "public"."is_admin"() RETURNS boolean
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+    LANGUAGE "sql" STABLE SECURITY INVOKER
     SET "search_path" TO 'public', 'auth', 'pg_temp'
     AS $$
     SELECT (
@@ -44,14 +36,6 @@ CREATE OR REPLACE FUNCTION "public"."is_admin"() RETURNS boolean
         OR
         -- Auth app_metadata role check
         (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin_user'
-        OR
-        -- Explicit entry in user_roles mapping table
-        EXISTS (
-            SELECT 1
-            FROM public.user_roles
-            WHERE user_id = auth.uid()
-              AND role = 'admin_user'
-        )
     );
 $$;
 
@@ -154,17 +138,6 @@ CREATE TABLE IF NOT EXISTS "public"."outbound_pitches" (
 ALTER TABLE "public"."outbound_pitches" OWNER TO "postgres";
 
 
-CREATE TABLE IF NOT EXISTS "public"."user_roles" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "role" "public"."app_role" DEFAULT 'admin_user'::"public"."app_role" NOT NULL,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
-);
-
-
-ALTER TABLE "public"."user_roles" OWNER TO "postgres";
-
-
 ALTER TABLE ONLY "public"."automation_audit_logs"
     ADD CONSTRAINT "automation_audit_logs_pkey" PRIMARY KEY ("id");
 
@@ -190,16 +163,6 @@ ALTER TABLE ONLY "public"."outbound_pitches"
 
 
 
-ALTER TABLE ONLY "public"."user_roles"
-    ADD CONSTRAINT "unique_user_role" UNIQUE ("user_id", "role");
-
-
-
-ALTER TABLE ONLY "public"."user_roles"
-    ADD CONSTRAINT "user_roles_pkey" PRIMARY KEY ("id");
-
-
-
 CREATE INDEX "idx_automation_audit_ref" ON "public"."automation_audit_logs" USING "btree" ("reference_id");
 
 
@@ -220,14 +183,6 @@ CREATE INDEX "idx_outbound_pitches_lead" ON "public"."outbound_pitches" USING "b
 
 
 
-CREATE INDEX "idx_user_roles_role" ON "public"."user_roles" USING "btree" ("role");
-
-
-
-CREATE INDEX "idx_user_roles_user_id" ON "public"."user_roles" USING "btree" ("user_id");
-
-
-
 ALTER TABLE ONLY "public"."inbound_inquiries"
     ADD CONSTRAINT "inbound_inquiries_client_id_fkey" FOREIGN KEY ("client_id") REFERENCES "public"."clients"("id") ON DELETE CASCADE;
 
@@ -238,32 +193,23 @@ ALTER TABLE ONLY "public"."outbound_pitches"
 
 
 
-ALTER TABLE ONLY "public"."user_roles"
-    ADD CONSTRAINT "user_roles_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."users"("id") ON DELETE CASCADE;
+CREATE POLICY "Admin full access on automation_audit_logs" ON "public"."automation_audit_logs" TO "authenticated" USING ((SELECT "public"."is_admin"())) WITH CHECK ((SELECT "public"."is_admin"()));
 
 
 
-CREATE POLICY "Admin full access on automation_audit_logs" ON "public"."automation_audit_logs" TO "authenticated" USING ("public"."is_admin"()) WITH CHECK ("public"."is_admin"());
+CREATE POLICY "Admin full access on clients" ON "public"."clients" TO "authenticated" USING ((SELECT "public"."is_admin"())) WITH CHECK ((SELECT "public"."is_admin"()));
 
 
 
-CREATE POLICY "Admin full access on clients" ON "public"."clients" TO "authenticated" USING ("public"."is_admin"()) WITH CHECK ("public"."is_admin"());
+CREATE POLICY "Admin full access on inbound_inquiries" ON "public"."inbound_inquiries" TO "authenticated" USING ((SELECT "public"."is_admin"())) WITH CHECK ((SELECT "public"."is_admin"()));
 
 
 
-CREATE POLICY "Admin full access on inbound_inquiries" ON "public"."inbound_inquiries" TO "authenticated" USING ("public"."is_admin"()) WITH CHECK ("public"."is_admin"());
+CREATE POLICY "Admin full access on outbound_leads" ON "public"."outbound_leads" TO "authenticated" USING ((SELECT "public"."is_admin"())) WITH CHECK ((SELECT "public"."is_admin"()));
 
 
 
-CREATE POLICY "Admin full access on outbound_leads" ON "public"."outbound_leads" TO "authenticated" USING ("public"."is_admin"()) WITH CHECK ("public"."is_admin"());
-
-
-
-CREATE POLICY "Admin full access on outbound_pitches" ON "public"."outbound_pitches" TO "authenticated" USING ("public"."is_admin"()) WITH CHECK ("public"."is_admin"());
-
-
-
-CREATE POLICY "Admins can view and manage user roles" ON "public"."user_roles" TO "authenticated" USING ("public"."is_admin"()) WITH CHECK ("public"."is_admin"());
+CREATE POLICY "Admin full access on outbound_pitches" ON "public"."outbound_pitches" TO "authenticated" USING ((SELECT "public"."is_admin"())) WITH CHECK ((SELECT "public"."is_admin"()));
 
 
 
@@ -296,9 +242,6 @@ ALTER TABLE "public"."outbound_leads" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."outbound_pitches" ENABLE ROW LEVEL SECURITY;
-
-
-ALTER TABLE "public"."user_roles" ENABLE ROW LEVEL SECURITY;
 
 
 GRANT USAGE ON SCHEMA "public" TO "postgres";
@@ -341,12 +284,6 @@ GRANT ALL ON TABLE "public"."outbound_leads" TO "service_role";
 GRANT ALL ON TABLE "public"."outbound_pitches" TO "anon";
 GRANT ALL ON TABLE "public"."outbound_pitches" TO "authenticated";
 GRANT ALL ON TABLE "public"."outbound_pitches" TO "service_role";
-
-
-
-GRANT ALL ON TABLE "public"."user_roles" TO "anon";
-GRANT ALL ON TABLE "public"."user_roles" TO "authenticated";
-GRANT ALL ON TABLE "public"."user_roles" TO "service_role";
 
 
 

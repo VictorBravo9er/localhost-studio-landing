@@ -77,18 +77,7 @@ export async function requireAdminDev(
   const emailLower = user.email.toLowerCase();
   const hasAppRole = user.app_metadata?.role === "admin_user";
 
-  let hasTableRole = false;
   if (!hasAppRole) {
-    const { data: roleRow } = await supabaseAdmin
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", user.id)
-      .eq("role", "admin_user")
-      .maybeSingle();
-    hasTableRole = Boolean(roleRow);
-  }
-
-  if (!hasAppRole && !hasTableRole) {
     return {
       errorResponse: new Response(
         JSON.stringify({ success: false, error: "Admin privileges required" }),
