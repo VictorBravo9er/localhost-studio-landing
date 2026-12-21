@@ -173,7 +173,7 @@ Audit trails for all inbound notifications, CSV imports, and dispatch actions.
 
 ## 3. Row Level Security (RLS) & Access Control
 
-- **PostgreSQL Role**: `admin_user` with `BYPASSRLS`.
-- **Two-User Auth**: Strictly 2 seeded developer accounts (`ricksnap@localhoststudio.app`, `victorbravo9er@localhoststudio.app`) with `admin_user` role and `public.user_roles` entries; public signups are disabled (`enable_signup = false`). Both developers share identical read/write visibility.
-- **Grants**: Full permissions (`ALL`) granted to `admin_user` across all tables, sequences, and routines in schema `public`.
+- **Single Source of Truth**: Admin authorization relies exclusively on JWT claims inside `public.is_admin()` (`SECURITY INVOKER`), which returns `true` when `auth.jwt() ->> 'role' = 'service_role'` or `auth.jwt() -> 'app_metadata' ->> 'role' = 'admin_user'`.
+- **Two-User Auth**: Strictly 2 seeded developer accounts (`ricksnap@localhoststudio.app`, `victorbravo9er@localhoststudio.app`) with `auth.users.role = 'authenticated'` and `app_metadata.role = 'admin_user'`; public signups are disabled (`enable_signup = false`). Both developers share identical read/write visibility.
+- **RLS Policies**: All `"Admin full access on ..."` policies evaluate `(SELECT public.is_admin())` for per-statement InitPlan caching. No native PostgreSQL `admin_user` (`BYPASSRLS`) role or `public.user_roles` table is used.
 - **Public Ingestion & Portfolio**: `anon` has **zero** direct access to `clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, and `automation_audit_logs`. Public intake routes exclusively through the `inbound-intake` Edge Function (`service_role`). `anon` can only `SELECT` published rows (`is_published = true`) from `portfolio_items`.

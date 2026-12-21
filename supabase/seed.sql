@@ -90,7 +90,7 @@ ON CONFLICT ("slug") DO NOTHING;
 
 
 --
--- Data for Name: auth.users, auth.identities & public.user_roles (Admin Logins)
+-- Data for Name: auth.users & auth.identities (Admin Logins)
 --
 
 SELECT pg_catalog.set_config('search_path', 'public, extensions, auth', false);
@@ -138,7 +138,7 @@ BEGIN
                 '00000000-0000-0000-0000-000000000000',
                 _dev.id,
                 'authenticated',
-                'admin_user',
+                'authenticated',
                 _dev.email,
                 _encrypted_pw,
                 now(),
@@ -179,7 +179,7 @@ BEGIN
         ELSE
             UPDATE "auth"."users"
             SET
-                "role" = 'admin_user',
+                "role" = 'authenticated',
                 "raw_app_meta_data" = "raw_app_meta_data" || '{"role": "admin_user"}'::jsonb,
                 "raw_user_meta_data" = "raw_user_meta_data" || jsonb_build_object('name', _dev.display_name),
                 "confirmation_token" = COALESCE("confirmation_token", ''),
@@ -192,14 +192,6 @@ BEGIN
                 "reauthentication_token" = COALESCE("reauthentication_token", ''),
                 "updated_at" = now()
             WHERE "email" = _dev.email;
-        END IF;
-
-        IF to_regclass('public.user_roles') IS NOT NULL THEN
-            INSERT INTO "public"."user_roles" ("user_id", "role")
-            SELECT "id", 'admin_user'::public.app_role
-            FROM "auth"."users"
-            WHERE "email" = _dev.email
-            ON CONFLICT ("user_id", "role") DO NOTHING;
         END IF;
     END LOOP;
 END $$;
