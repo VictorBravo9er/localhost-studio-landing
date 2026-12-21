@@ -10,11 +10,8 @@
 -- 1. CUSTOM TYPES & HELPER FUNCTIONS
 -- ------------------------------------------------------------------------------
 
-COMMENT ON TYPE public.app_role IS
-    'Application-level authorization roles assigned to Supabase Auth users. Currently restricted to admin_user.';
-
 COMMENT ON FUNCTION public.is_admin() IS
-    'SECURITY DEFINER helper returning true when the caller is service_role, carries app_metadata.role = ''admin_user'', or has an ''admin_user'' row in public.user_roles.';
+    'SECURITY DEFINER helper returning true when the caller is service_role or carries app_metadata.role = ''admin_user'' in their JWT.';
 
 -- ------------------------------------------------------------------------------
 -- 2. TABLE: public.clients (Scene 1: Inbound Intake)
@@ -169,23 +166,7 @@ COMMENT ON COLUMN public.automation_audit_logs.created_at IS
     'Timestamp when the audit log entry was recorded.';
 
 -- ------------------------------------------------------------------------------
--- 7. TABLE: public.user_roles
--- ------------------------------------------------------------------------------
-
-COMMENT ON TABLE public.user_roles IS
-    'Maps Supabase auth.users accounts to application roles (public.app_role) for authorization and RLS checks.';
-
-COMMENT ON COLUMN public.user_roles.id IS
-    'Primary key (UUID, generated via gen_random_uuid()).';
-COMMENT ON COLUMN public.user_roles.user_id IS
-    'Foreign key referencing auth.users(id); cascades on user deletion.';
-COMMENT ON COLUMN public.user_roles.role IS
-    'Assigned application role from public.app_role (defaults to admin_user).';
-COMMENT ON COLUMN public.user_roles.created_at IS
-    'Timestamp when the role assignment was created.';
-
--- ------------------------------------------------------------------------------
--- 8. TABLE: public.portfolio_items
+-- 7. TABLE: public.portfolio_items
 -- ------------------------------------------------------------------------------
 
 COMMENT ON TABLE public.portfolio_items IS
@@ -234,10 +215,6 @@ COMMENT ON INDEX public.idx_outbound_pitches_lead IS
     'Speeds up lookups of generated pitches by lead_id.';
 COMMENT ON INDEX public.idx_automation_audit_ref IS
     'Speeds up retrieving audit log trails for a given reference_id.';
-COMMENT ON INDEX public.idx_user_roles_user_id IS
-    'Speeds up role lookups by auth user_id (used by public.is_admin()).';
-COMMENT ON INDEX public.idx_user_roles_role IS
-    'Speeds up listing users assigned to a specific app_role.';
 COMMENT ON INDEX public.idx_portfolio_items_published_order IS
     'Optimizes public portfolio queries filtered by is_published and ordered by sort_order, created_at.';
 
@@ -259,8 +236,6 @@ COMMENT ON CONSTRAINT automation_audit_logs_pipeline_scene_check ON public.autom
     'Restricts pipeline_scene to scene_1_inbound or scene_2_outbound.';
 COMMENT ON CONSTRAINT automation_audit_logs_status_check ON public.automation_audit_logs IS
     'Restricts status to success or failed.';
-COMMENT ON CONSTRAINT unique_user_role ON public.user_roles IS
-    'Prevents duplicate assignments of the same app_role to the same auth user.';
 COMMENT ON CONSTRAINT portfolio_items_status_check ON public.portfolio_items IS
     'Restricts status to live, founding-slot, or archived.';
 
@@ -268,8 +243,6 @@ COMMENT ON CONSTRAINT portfolio_items_status_check ON public.portfolio_items IS
 -- 11. ROW LEVEL SECURITY (RLS) POLICIES
 -- ------------------------------------------------------------------------------
 
-COMMENT ON POLICY "Admins can view and manage user roles" ON public.user_roles IS
-    'Grants full CRUD access on user_roles to authenticated users passing public.is_admin().';
 COMMENT ON POLICY "Admin full access on clients" ON public.clients IS
     'Grants full CRUD access on clients to authenticated admin_user accounts.';
 COMMENT ON POLICY "Admin full access on inbound_inquiries" ON public.inbound_inquiries IS
