@@ -1,4 +1,4 @@
-import { createClient, type SupabaseClient } from "jsr:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -14,16 +14,24 @@ export interface VerifiedAdminDev {
 }
 
 const DEV_DISPLAY_NAMES: Record<string, string> = {
-  "ricksnap@localhoststudio.app": "RickSnap",
-  "victorbravo9er@localhoststudio.app": "VictorBravo9er",
+  "rupam.krishna999@gmail.com": "Rupam Krishna Bharali",
+  "vikramjitborah@gmail.com": "Vikramjit Borah",
 };
+
+export function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
 
 export function createServiceClient(): SupabaseClient {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") || "http://api-gw:8000";
-  const supabaseServiceKey =
+  const supabaseServiceKey = (
     Deno.env.get("SUPABASE_SECRET_KEY") ||
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ||
-    "";
+    ""
+  ).trim();
 
   if (!supabaseServiceKey) {
     throw new Error("Missing SUPABASE_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY");
@@ -43,15 +51,12 @@ export async function requireAdminDev(
 
   if (!token) {
     return {
-      errorResponse: new Response(
-        JSON.stringify({
+      errorResponse: jsonResponse(
+        {
           success: false,
           error: "Missing authorization token",
-        }),
-        {
-          status: 401,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
         },
+        401,
       ),
     };
   }
@@ -64,12 +69,9 @@ export async function requireAdminDev(
 
   if (authError || !user || !user.email) {
     return {
-      errorResponse: new Response(
-        JSON.stringify({ success: false, error: "Invalid or expired session" }),
-        {
-          status: 401,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        },
+      errorResponse: jsonResponse(
+        { success: false, error: "Invalid or expired session" },
+        401,
       ),
     };
   }
@@ -79,12 +81,9 @@ export async function requireAdminDev(
 
   if (!hasAppRole) {
     return {
-      errorResponse: new Response(
-        JSON.stringify({ success: false, error: "Admin privileges required" }),
-        {
-          status: 403,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        },
+      errorResponse: jsonResponse(
+        { success: false, error: "Admin privileges required" },
+        403,
       ),
     };
   }

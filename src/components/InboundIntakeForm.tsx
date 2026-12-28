@@ -71,9 +71,9 @@ export default function InboundIntakeForm() {
           Inquiry Successfully Dispatched
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm text-(--text-secondary)">
-          Thank you! RickSnap & VictorBravo9er have received your project
-          details. We will inspect your requirements and send a technical review
-          & proposal to <strong>{formData.email}</strong>.
+          Thank you! Rupam Krishna Bharali &amp; Vikramjit Borah have received
+          your project details. We will inspect your requirements and send a
+          technical review &amp; proposal to <strong>{formData.email}</strong>.
         </p>
         <button
           type="button"
@@ -147,7 +147,7 @@ export default function InboundIntakeForm() {
                 id="intake-company-name"
                 type="text"
                 required
-                placeholder="e.g. Bella Tavola Ristorante"
+                placeholder="e.g. Brahmaputra Tea House"
                 value={formData.company_name}
                 onChange={(e) => updateField("company_name", e.target.value)}
                 className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
@@ -166,7 +166,7 @@ export default function InboundIntakeForm() {
                   id="intake-contact-name"
                   type="text"
                   required
-                  placeholder="e.g. Marco Rossi"
+                  placeholder="e.g. Ankur Saikia"
                   value={formData.name}
                   onChange={(e) => updateField("name", e.target.value)}
                   className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
@@ -184,7 +184,7 @@ export default function InboundIntakeForm() {
                   id="intake-email"
                   type="email"
                   required
-                  placeholder="marco@bellatavola.com"
+                  placeholder="ankur@brahmaputratea.in"
                   value={formData.email}
                   onChange={(e) => updateField("email", e.target.value)}
                   className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
@@ -203,7 +203,7 @@ export default function InboundIntakeForm() {
                 <input
                   id="intake-phone"
                   type="tel"
-                  placeholder="+1 (555) 234-5678"
+                  placeholder="+91 98765 43210"
                   value={formData.phone}
                   onChange={(e) => updateField("phone", e.target.value)}
                   className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"
@@ -289,6 +289,11 @@ export default function InboundIntakeForm() {
                     id: "site_rescue",
                     title: "Site Rescue Audit (₹2,999)",
                     desc: "Speed, mobile & SEO audit—credited 100% toward a redesign.",
+                  },
+                  {
+                    id: "other",
+                    title: "Other / Custom Inquiry",
+                    desc: "Not sure which fits? Describe your goal and we'll recommend the best scope.",
                   },
                 ].map((opt) => (
                   <button

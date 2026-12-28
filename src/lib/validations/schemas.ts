@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+export const InquiryStatusSchema = z.enum([
+  "request",
+  "replied",
+  "in_progress",
+  "completed",
+  "closed",
+]);
+
+export type InquiryStatus = z.infer<typeof InquiryStatusSchema>;
+
 export const InboundIntakeSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please provide a valid email address"),
@@ -12,6 +22,7 @@ export const InboundIntakeSchema = z.object({
     "upgrade_redesign",
     "landing_optimization",
     "site_rescue",
+    "other",
   ]),
   budget_range: z.enum([
     "₹2,999 (Site Rescue)",

@@ -393,6 +393,23 @@ deno_version = 2
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 
+# Explicit Edge Function gateway JWT verification settings (PLAN-010 Step 2.7)
+[functions.inbound-intake]
+# Public intake endpoint protected by server-side validation and honeypot field.
+verify_jwt = false
+
+[functions.send-dev-reply]
+# Admin-only; reinforced inside handler by requireAdminDev().
+verify_jwt = true
+
+[functions.generate-pitch]
+# Admin-only; reinforced inside handler by requireAdminDev().
+verify_jwt = true
+
+[functions.dispatch-pitch]
+# Admin-only; reinforced inside handler by requireAdminDev().
+verify_jwt = true
+
 [analytics]
 enabled = true
 port = 54327
