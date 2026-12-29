@@ -512,68 +512,6 @@ export default function HomePage() {
               ))}
             </div>
           )}
-
-          {/* Sample Demo Suite */}
-          <div className="mt-12 rounded-xl border border-(--border-line) bg-(--bg-card) p-6 md:p-8">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <span className="text-[11px] font-semibold tracking-widest text-(--accent-gold) uppercase">
-                  Interactive Phone Demos
-                </span>
-                <h3 className="mt-1 font-serif text-2xl font-bold text-(--text-primary)">
-                  Try our 3 sample sites for Upper Assam businesses
-                </h3>
-              </div>
-              <p className="text-xs text-(--text-secondary)">
-                Invented brands &bull; Mobile-first
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {[
-                {
-                  to: "/demos/restaurant",
-                  title: "Ahom Kitchen",
-                  type: "Restaurant · Sibsagar",
-                  desc: "Digital menu, cart total, and one-tap WhatsApp pickup ordering.",
-                },
-                {
-                  to: "/demos/clinic",
-                  title: "Brahmaputra Dental Care",
-                  type: "Clinic · Dibrugarh",
-                  desc: "Treatment fees, doctor bio, and WhatsApp appointment slot booking.",
-                },
-                {
-                  to: "/demos/shop",
-                  title: "Muga Loom & Craft House",
-                  type: "Retail Shop · Jorhat",
-                  desc: "Product showcase, UPI ID checkout, and Assamese / English toggle.",
-                },
-              ].map((demo) => (
-                <Link
-                  key={demo.to}
-                  to={demo.to}
-                  className="group flex flex-col justify-between rounded-lg border border-(--border-subtle) bg-(--bg-surface)/50 p-4 transition-colors hover:border-(--accent-gold)"
-                >
-                  <div>
-                    <span className="text-[11px] text-(--text-secondary) uppercase">
-                      {demo.type}
-                    </span>
-                    <h4 className="mt-1 font-serif text-lg font-bold text-(--text-primary) group-hover:underline">
-                      {demo.title}
-                    </h4>
-                    <p className="mt-1.5 text-xs leading-relaxed text-(--text-secondary)">
-                      {demo.desc}
-                    </p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-(--text-primary)">
-                    Open sample demo
-                    <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
