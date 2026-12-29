@@ -2,12 +2,14 @@ import {
   ArrowUpRight,
   Check,
   ChevronRight,
+  Globe,
+  Layers,
+  Layout,
   Loader2,
-  MapPin,
   MessageCircle,
-  Sparkles,
-  Store,
+  Target,
   Terminal,
+  Zap,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -102,17 +104,17 @@ export default function HomePage() {
           >
             <button
               type="button"
-              onClick={() => scrollToSection("#differentiators")}
+              onClick={() => scrollToSection("#services")}
               className="cursor-pointer transition-colors hover:text-(--text-primary)"
             >
-              Why Local
+              Services
             </button>
             <button
               type="button"
-              onClick={() => scrollToSection("#packages")}
+              onClick={() => scrollToSection("#pricing")}
               className="cursor-pointer transition-colors hover:text-(--text-primary)"
             >
-              Packages
+              Pricing
             </button>
             <button
               type="button"
@@ -164,17 +166,17 @@ export default function HomePage() {
         >
           <button
             type="button"
-            onClick={() => scrollToSection("#differentiators")}
+            onClick={() => scrollToSection("#services")}
             className="cursor-pointer transition-colors hover:text-(--text-primary)"
           >
-            Why Local
+            Services
           </button>
           <button
             type="button"
-            onClick={() => scrollToSection("#packages")}
+            onClick={() => scrollToSection("#pricing")}
             className="cursor-pointer transition-colors hover:text-(--text-primary)"
           >
-            Packages
+            Pricing
           </button>
           <button
             type="button"
@@ -200,391 +202,409 @@ export default function HomePage() {
         </nav>
       </div>
 
-      {/* Hero Section */}
-      <section className="w-full px-8 pt-20 pb-16 sm:px-10 md:pt-28 md:pb-24 lg:px-12">
-        <div className="max-w-3xl">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-(--border-line) bg-(--bg-card) px-3.5 py-1 text-xs text-(--text-secondary)">
-            <MapPin className="size-3.5 text-[#B8860B]" />
-            <span>{SITE_CONFIG.location.serviceAreaText}</span>
-          </div>
-
-          <h1 className="font-serif text-4xl leading-[1.15] font-bold tracking-tight text-(--text-primary) sm:text-5xl md:text-6xl">
-            {SITE_CONFIG.brand.tagline}
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-(--text-secondary) sm:text-lg">
-            We build fast, bilingual (Assamese &amp; English) websites with
-            built-in WhatsApp ordering and UPI for small physical businesses
-            across Sibsagar, Dibrugarh, and Jorhat.
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {SITE_CONFIG.targetBusinesses.map((biz) => (
-              <span
-                key={biz}
-                className="rounded-full border border-(--border-subtle) bg-(--bg-surface) px-3 py-1 text-xs text-(--text-secondary)"
-              >
-                {biz}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => scrollToSection("#intake")}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-(--text-primary) px-6 py-3 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90"
-            >
-              Book a Free Shop Visit / Call <ArrowUpRight className="size-4" />
-            </button>
-            <a
-              href={SITE_CONFIG.brand.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-(--border-line) bg-(--bg-card) px-6 py-3 text-xs font-semibold tracking-wider text-(--text-primary) uppercase transition-colors hover:bg-(--bg-surface)"
-            >
-              <MessageCircle className="size-4 text-emerald-600" />
-              Chat on WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Local Differentiators */}
-      <section
-        id="differentiators"
-        className="border-t border-(--border-subtle) bg-(--bg-surface)/40 py-20"
-      >
-        <div className="w-full px-8 sm:px-10 lg:px-12">
-          <div className="mb-12">
-            <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
-              Built for Upper Assam
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
-              Why local shops choose {SITE_CONFIG.brand.name}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {SITE_CONFIG.differentiators.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-sm"
-              >
-                <Store className="mb-4 size-6 text-[#B8860B]" />
-                <h3 className="font-serif text-lg font-bold text-(--text-primary)">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Packages, Founding Offer & Care Plans */}
-      <section id="packages" className="w-full px-8 py-20 sm:px-10 lg:px-12">
-        <div className="mb-10">
-          <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
-            Fixed Upfront Pricing
-          </span>
-          <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
-            Build Packages &amp; Site Rescue
-          </h2>
-        </div>
-
-        {/* 30% Founding-Client Offer Banner */}
-        <div className="mb-10 flex flex-col gap-4 rounded-xl border border-[#B8860B]/40 bg-[#B8860B]/10 p-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#B8860B] uppercase">
-              <Sparkles className="size-3.5" />
-              <span>{SITE_CONFIG.foundingOffer.badge}</span>
+      <main>
+        {/* Hero Section */}
+        <section className="w-full px-8 pt-20 pb-16 sm:px-10 md:pt-28 md:pb-24 lg:px-12">
+          <div className="max-w-3xl">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-(--border-line) bg-(--bg-card) px-3.5 py-1 text-xs text-(--text-secondary)">
+              <Globe className="size-3.5 text-(--accent-gold)" />
+              <span>{SITE_CONFIG.location.serviceAreaText}</span>
             </div>
-            <h3 className="mt-1 font-serif text-xl font-bold text-(--text-primary)">
-              {SITE_CONFIG.foundingOffer.headline}
-            </h3>
-            <p className="mt-1 text-sm text-(--text-secondary)">
-              {SITE_CONFIG.foundingOffer.details}
+
+            <span className="mb-3 inline-block rounded-full border border-(--border-line) bg-(--bg-card) px-3 py-1 text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+              Business Systems &amp; Digital Experience
+            </span>
+            <h1 className="font-serif text-4xl leading-[1.15] font-bold tracking-tight text-(--text-primary) sm:text-5xl md:text-6xl">
+              {SITE_CONFIG.positioning.headline}
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-(--text-secondary) sm:text-lg">
+              {SITE_CONFIG.positioning.supportingCopy}
             </p>
-          </div>
-          <a
-            href="#intake"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-(--text-primary) px-5 py-2.5 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90"
-          >
-            Claim Founding Slot <ArrowUpRight className="size-4" />
-          </a>
-        </div>
 
-        {/* Build Packages Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {SITE_CONFIG.packages.map((pkg) => (
-            <div
-              key={pkg.id}
-              className={`flex flex-col justify-between rounded-xl border bg-(--bg-card) p-6 ${
-                pkg.featured
-                  ? "border-[#B8860B] shadow-md"
-                  : "border-(--border-line) shadow-sm"
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-serif text-xl font-bold text-(--text-primary)">
-                    {pkg.name}
-                  </h3>
-                  {pkg.featured && (
-                    <span className="rounded-full bg-[#B8860B]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#B8860B]">
-                      Popular
-                    </span>
-                  )}
-                </div>
-
-                <div className="mt-3 flex items-baseline gap-2.5">
-                  <span className="text-2xl font-bold text-(--text-primary)">
-                    {pkg.foundingPrice ?? pkg.regularPrice}
-                  </span>
-                  {pkg.foundingPrice && (
-                    <span className="text-sm text-(--text-secondary) line-through">
-                      {pkg.regularPrice}
-                    </span>
-                  )}
-                </div>
-                {pkg.foundingPrice && (
-                  <p className="mt-0.5 text-[11px] text-[#B8860B]">
-                    Founding-client rate (30% off)
-                  </p>
-                )}
-
-                <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
-                  {pkg.description}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {pkg.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-xs text-(--text-secondary)"
-                    >
-                      <Check className="mt-0.5 size-3.5 shrink-0 text-emerald-600" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <a
-                href="#intake"
-                className="mt-6 inline-flex items-center justify-center gap-1.5 rounded-md border border-(--border-line) bg-(--bg-surface) px-4 py-2 text-xs font-semibold tracking-wider text-(--text-primary) uppercase transition-colors hover:bg-(--bg-canvas)"
-              >
-                Select {pkg.name} <ArrowUpRight className="size-3.5" />
-              </a>
-            </div>
-          ))}
-        </div>
-
-        {/* Maintenance / Care Plans (Coming Soon) */}
-        <div className="mt-14 rounded-xl border border-(--border-line) bg-(--bg-surface)/50 p-6 md:p-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="inline-flex items-center gap-2">
-                <h3 className="font-serif text-2xl font-bold text-(--text-primary)">
-                  Maintenance &amp; Care Plans
-                </h3>
-                <span className="rounded-full border border-(--border-line) bg-(--bg-card) px-2.5 py-0.5 text-[11px] tracking-wider text-(--text-secondary) uppercase">
-                  {SITE_CONFIG.carePlans.statusLabel}
-                </span>
-              </div>
-              <p className="mt-1 text-sm text-(--text-secondary)">
-                {SITE_CONFIG.carePlans.note}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {SITE_CONFIG.carePlans.plans.map((plan) => (
-              <div
-                key={plan.id}
-                className="rounded-lg border border-(--border-subtle) bg-(--bg-card) p-5"
-              >
-                <div className="flex items-baseline justify-between">
-                  <h4 className="font-serif text-lg font-bold text-(--text-primary)">
-                    {plan.name}
-                  </h4>
-                  <span className="text-sm font-semibold text-(--text-primary)">
-                    {plan.monthlyPrice}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[11px] text-(--text-secondary)">
-                  {plan.yearlyNote}
-                </p>
-                <p className="mt-2.5 text-xs leading-relaxed text-(--text-secondary)">
-                  {plan.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Portfolio & Founding Client Slots */}
-      <section
-        id="portfolio"
-        className="border-t border-(--border-subtle) bg-(--bg-surface)/30 py-20"
-      >
-        <div className="w-full px-8 sm:px-10 lg:px-12">
-          <div className="mb-12">
-            <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
-              Portfolio &amp; Founding Slots
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
-              Selected client work &amp; founding-client slots
-            </h2>
-          </div>
-
-          {loadingPortfolio ? (
-            <div className="flex items-center justify-center rounded-xl border border-(--border-line) bg-(--bg-card) p-12 text-sm text-(--text-secondary)">
-              <Loader2 className="mr-2 size-4 animate-spin" />
-              Loading portfolio…
-            </div>
-          ) : portfolioError ? (
-            <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-6 text-sm text-red-700">
-              Unable to load portfolio items: {portfolioError}
-            </div>
-          ) : portfolioItems.length === 0 ? (
-            <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-8 text-center text-sm text-(--text-secondary)">
-              No published portfolio items yet.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {portfolioItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-xl border border-(--border-line) bg-(--bg-card)"
+            <div className="mt-8 flex flex-wrap gap-2">
+              {SITE_CONFIG.problems.map((problem) => (
+                <span
+                  key={problem.id}
+                  className="rounded-full border border-(--border-subtle) bg-(--bg-surface) px-3 py-1 text-xs text-(--text-secondary)"
                 >
-                  <div className="p-6">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-(--text-secondary) uppercase">
-                        {item.category}
-                      </span>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] ${
-                          item.status === "live"
-                            ? "bg-emerald-500/15 text-emerald-700"
-                            : "bg-[#B8860B]/15 text-[#B8860B]"
-                        }`}
-                      >
-                        {item.status === "live" ? "Live" : "Open Slot"}
-                      </span>
-                    </div>
-                    <h4 className="mt-2 font-serif text-2xl font-bold text-(--text-primary)">
-                      {item.title}
-                    </h4>
-                    <p className="mt-0.5 text-xs text-(--text-secondary)">
-                      {item.location}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
-                      {item.summary}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded bg-(--bg-surface) px-2.5 py-1 text-[11px] text-(--text-primary)"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    {item.live_url && (
-                      <a
-                        href={item.live_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-(--text-primary) underline-offset-4 hover:underline"
-                      >
-                        Visit live site
-                        <ArrowUpRight className="size-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
+                  {problem.text}
+                </span>
               ))}
             </div>
-          )}
-        </div>
-      </section>
 
-      {/* Team Bios */}
-      <section id="team" className="border-t border-(--border-subtle) py-20">
-        <div className="w-full px-8 sm:px-10 lg:px-12">
-          <div className="mb-12">
-            <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
-              Founders
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
-              Work directly with the builders &bull; No middle managers
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {SITE_CONFIG.founders.map((founder) => (
-              <div
-                key={founder.name}
-                className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6"
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => scrollToSection("#intake")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-(--text-primary) px-6 py-3 text-xs font-semibold tracking-wider text-(--bg-canvas) uppercase transition-opacity hover:opacity-90"
               >
-                <div className="flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-full bg-(--text-primary) text-sm font-bold text-(--bg-canvas)">
-                    {founder.name.slice(0, 2).toUpperCase()}
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-lg font-bold text-(--text-primary)">
-                      {founder.name}
-                    </h4>
-                    <p className="text-xs text-(--text-secondary)">
-                      {founder.role}
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-(--text-secondary)">
-                  {founder.bio}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Project Intake Section */}
-      <section
-        id="intake"
-        className="border-t border-(--border-subtle) bg-(--bg-surface)/40 py-20"
-      >
-        <div className="w-full px-8 sm:px-10 lg:px-12">
-          <div className="mb-10 text-center">
-            <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
-              Direct Project Intake
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
-              Request a free shop visit or discovery call
-            </h2>
-            <p className="mt-2 text-sm text-(--text-secondary)">
-              Submit your shop details below or{" "}
+                {SITE_CONFIG.positioning.primaryCta}{" "}
+                <ArrowUpRight className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("#portfolio")}
+                className="inline-flex items-center gap-2 rounded-md border border-(--border-line) bg-(--bg-card) px-6 py-3 text-xs font-semibold tracking-wider text-(--text-primary) uppercase transition-colors hover:bg-(--bg-surface)"
+              >
+                {SITE_CONFIG.positioning.secondaryCta}{" "}
+                <ArrowUpRight className="size-4" />
+              </button>
               <a
                 href={SITE_CONFIG.brand.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-(--text-primary) underline"
+                className="inline-flex items-center gap-2 rounded-md border border-(--border-line) bg-(--bg-card) px-6 py-3 text-xs font-semibold tracking-wider text-(--text-primary) uppercase transition-colors hover:bg-(--bg-surface)"
               >
-                message us directly on WhatsApp
+                <MessageCircle className="size-4 text-emerald-600" />
+                Chat on WhatsApp
               </a>
-              . We respond within 24 hours.
-            </p>
+            </div>
           </div>
+        </section>
 
-          <InboundIntakeForm />
-        </div>
-      </section>
+        {/* Services / Business Pillars */}
+        <section
+          id="services"
+          className="border-t border-(--border-subtle) bg-(--bg-surface)/40 py-20"
+        >
+          <div className="w-full px-8 sm:px-10 lg:px-12">
+            <div className="mb-12">
+              <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+                What we work on
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
+                Business systems, not just websites
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {SITE_CONFIG.servicePillars.map((pillar) => (
+                <div
+                  key={pillar.id}
+                  className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-sm"
+                >
+                  <div className="flex size-10 items-center justify-center rounded-full bg-[#B8860B]/10 text-(--accent-gold) mb-4">
+                    {pillar.id === "digital-experience" ? (
+                      <Layout className="size-5" />
+                    ) : pillar.id === "business-automation" ? (
+                      <Zap className="size-5" />
+                    ) : (
+                      <Layers className="size-5" />
+                    )}
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-(--text-primary)">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
+                    {pillar.shortDescription}
+                  </p>
+                  <ul className="mt-4 space-y-2">
+                    {pillar.examples.map((example) => (
+                      <li
+                        key={example}
+                        className="flex items-start gap-2 text-xs text-(--text-secondary)"
+                      >
+                        <Check className="mt-0.5 size-3 shrink-0 text-emerald-600" />
+                        <span>{example}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-xs font-medium text-(--text-secondary) uppercase tracking-wider">
+                    Outcome: {pillar.outcome}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Problems we remove */}
+        <section
+          id="problems"
+          className="border-t border-(--border-subtle) py-20"
+        >
+          <div className="w-full px-8 sm:px-10 lg:px-12">
+            <div className="mb-12">
+              <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+                The friction we remove
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
+                Stop wrestling with broken processes
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {SITE_CONFIG.problems.map((problem) => (
+                <div
+                  key={problem.id}
+                  className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-sm"
+                >
+                  <div className="flex size-9 items-center justify-center rounded-full bg-red-500/10 text-(--accent-gold) mb-3">
+                    <Target className="size-5" />
+                  </div>
+                  <p className="text-sm leading-relaxed text-(--text-secondary)">
+                    {problem.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Global Pricing */}
+        <section
+          id="pricing"
+          className="border-t border-(--border-subtle) bg-(--bg-surface)/30 py-20"
+        >
+          <div className="w-full px-8 sm:px-10 lg:px-12">
+            <div className="mb-12">
+              <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+                Transparent starting prices
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
+                Global USD starting prices, scoped per project
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
+                {SITE_CONFIG.pricing.intro}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {SITE_CONFIG.pricing.services.map((svc) => (
+                <div
+                  key={svc.service}
+                  className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6 shadow-sm"
+                >
+                  <h3 className="font-serif text-xl font-bold text-(--text-primary)">
+                    {svc.service}
+                  </h3>
+                  <div className="mt-3 flex items-baseline gap-2">
+                    <span className="text-2xl font-bold text-(--text-primary)">
+                      {svc.startingPriceUsd}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-(--accent-gold)">
+                    {svc.scopeSignal}
+                  </p>
+                  <p className="mt-4 text-xs text-(--text-secondary) uppercase tracking-wider">
+                    Scope signal
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 rounded-xl border border-(--border-line) bg-(--bg-surface)/40 p-6">
+              <p className="text-sm text-(--text-secondary) italic">
+                {SITE_CONFIG.pricing.indiaNote}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Performance Proof */}
+        <section id="proof" className="border-t border-(--border-subtle) py-20">
+          <div className="w-full px-8 sm:px-10 lg:px-12">
+            <div className="mb-12">
+              <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+                Real results
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
+                {SITE_CONFIG.performanceProof.headline}
+              </h2>
+              <p className="mt-2 text-sm text-(--text-secondary)">
+                {SITE_CONFIG.performanceProof.supportingCopy}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-8 md:grid-cols-4 items-center">
+              <div className="text-center">
+                <div className="text-5xl font-serif font-bold text-(--text-primary)">
+                  {SITE_CONFIG.performanceProof.heroStat}
+                </div>
+                <p className="mt-2 text-sm text-(--text-secondary)">
+                  {SITE_CONFIG.performanceProof.heroStatLabel}
+                </p>
+              </div>
+              <div className="text-center">
+                <div className="text-5xl font-serif font-bold text-(--text-primary)">
+                  {SITE_CONFIG.performanceProof.supportingStat}
+                </div>
+                <p className="mt-2 text-sm text-(--text-secondary)">
+                  {SITE_CONFIG.performanceProof.supportingStatLabel}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-10 rounded-xl border border-(--border-line) bg-(--bg-card) p-6 text-sm text-(--text-secondary)">
+              <p className="italic">
+                Figures reflect implementation experience on selected projects
+                and are not guaranteed or average outcomes. Every engagement is
+                quoted after a discovery call and written scope.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Portfolio & Founding Client Slots */}
+        <section
+          id="portfolio"
+          className="border-t border-(--border-subtle) bg-(--bg-surface)/30 py-20"
+        >
+          <div className="w-full px-8 sm:px-10 lg:px-12">
+            <div className="mb-12">
+              <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+                Portfolio &amp; Founding Slots
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
+                Selected client work &amp; founding-client slots
+              </h2>
+            </div>
+
+            {loadingPortfolio ? (
+              <div className="flex items-center justify-center rounded-xl border border-(--border-line) bg-(--bg-card) p-12 text-sm text-(--text-secondary)">
+                <Loader2 className="mr-2 size-4 animate-spin" />
+                Loading portfolio…
+              </div>
+            ) : portfolioError ? (
+              <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-6 text-sm text-red-700">
+                Unable to load portfolio items: {portfolioError}
+              </div>
+            ) : portfolioItems.length === 0 ? (
+              <div className="rounded-xl border border-(--border-line) bg-(--bg-card) p-8 text-center text-sm text-(--text-secondary)">
+                No published portfolio items yet.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {portfolioItems.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex flex-col justify-between overflow-hidden rounded-xl border border-(--border-line) bg-(--bg-card)"
+                  >
+                    <div className="p-6">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs text-(--text-secondary) uppercase">
+                          {item.category}
+                        </span>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] ${
+                            item.status === "live"
+                              ? "bg-emerald-500/15 text-emerald-700"
+                              : "bg-[#B8860B]/15 text-(--accent-gold)"
+                          }`}
+                        >
+                          {item.status === "live" ? "Live" : "Open Slot"}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 font-serif text-2xl font-bold text-(--text-primary)">
+                        {item.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-(--text-secondary)">
+                        {item.location}
+                      </p>
+                      <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
+                        {item.summary}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {item.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded bg-(--bg-surface) px-2.5 py-1 text-[11px] text-(--text-primary)"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      {item.live_url && (
+                        <a
+                          href={item.live_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-(--text-primary) underline-offset-4 hover:underline"
+                        >
+                          Visit live site
+                          <ArrowUpRight className="size-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Team Bios */}
+        <section id="team" className="border-t border-(--border-subtle) py-20">
+          <div className="w-full px-8 sm:px-10 lg:px-12">
+            <div className="mb-12">
+              <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+                Founders
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
+                Work directly with the builders &bull; No middle managers
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {SITE_CONFIG.founders.map((founder) => (
+                <div
+                  key={founder.name}
+                  className="rounded-xl border border-(--border-line) bg-(--bg-card) p-6"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-10 items-center justify-center rounded-full bg-(--text-primary) text-sm font-bold text-(--bg-canvas)">
+                      {founder.name.slice(0, 2).toUpperCase()}
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-lg font-bold text-(--text-primary)">
+                        {founder.name}
+                      </h3>
+                      <p className="text-xs text-(--text-secondary)">
+                        {founder.role}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-(--text-secondary)">
+                    {founder.bio}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Project Intake Section */}
+        <section
+          id="intake"
+          className="border-t border-(--border-subtle) bg-(--bg-surface)/40 py-20"
+        >
+          <div className="w-full px-8 sm:px-10 lg:px-12">
+            <div className="mb-10 text-center">
+              <span className="text-xs font-medium tracking-widest text-(--text-secondary) uppercase">
+                Direct Project Intake
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-(--text-primary)">
+                Request a free shop visit or discovery call
+              </h2>
+              <p className="mt-2 text-sm text-(--text-secondary)">
+                Submit your shop details below or{" "}
+                <a
+                  href={SITE_CONFIG.brand.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-(--text-primary) underline"
+                >
+                  message us directly on WhatsApp
+                </a>
+                . We respond within 24 hours.
+              </p>
+            </div>
+
+            <InboundIntakeForm />
+          </div>
+        </section>
+      </main>
 
       {/* Footer */}
       <footer className="border-t border-(--border-subtle) py-8 text-center text-xs text-(--text-secondary)">

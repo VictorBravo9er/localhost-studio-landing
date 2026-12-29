@@ -11,6 +11,7 @@ This file indexes all architectural specifications, technical proposals, and imp
 - 🔵 **IN PROGRESS**: Currently being implemented.
 - 🟣 **COMPLETED**: Fully delivered and verified.
 - 🔴 **SUPERSEDED / ARCHIVED**: Deprecated or replaced.
+- 🟡 **DEFERRED**: deferred due to incomplete or pending dependencies
 
 ---
 

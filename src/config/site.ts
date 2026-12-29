@@ -9,6 +9,32 @@ export interface BuildPackage {
   featured?: boolean;
 }
 
+export interface ServicePillar {
+  id: string;
+  title: string;
+  shortDescription: string;
+  examples: string[];
+  outcome: string;
+}
+
+export interface ProblemItem {
+  id: string;
+  text: string;
+}
+
+export interface PricingService {
+  service: string;
+  startingPriceUsd: string;
+  scopeSignal: string;
+}
+
+export interface PerformanceProof {
+  headline: string;
+  supportingCopy: string;
+  heroStat: string;
+  supportingStat: string;
+}
+
 export interface CarePlan {
   id: string;
   name: string;
@@ -205,5 +231,137 @@ export const SITE_CONFIG = {
           "Priority support, catalogue/feature updates, and database health monitoring.",
       },
     ] satisfies CarePlan[],
+  },
+
+  // --- Playbook alignment: global business-systems positioning ---
+  // Local Upper Assam context is retained as a market note where relevant.
+
+  positioning: {
+    headline: "Your business deserves better systems.",
+    supportingCopy:
+      "We improve websites, automate everyday workflows and connect the systems behind growing businesses — so your team spends less time managing processes and more time moving the business forward.",
+    primaryCta: "Book a Call",
+    secondaryCta: "Explore Our Work",
+  },
+
+  servicePillars: [
+    {
+      id: "digital-experience",
+      title: "Digital Experience",
+      shortDescription:
+        "Upgrade, rebuild and optimize the digital experiences customers use to discover and engage with your business.",
+      examples: [
+        "Website upgrades and redesigns",
+        "New website and ecommerce builds",
+        "UX and conversion journey improvements",
+        "Mobile responsiveness, accessibility and performance",
+        "Technical SEO foundations, analytics and integrations",
+      ],
+      outcome: "A faster, clearer and more effective digital front door.",
+    },
+    {
+      id: "business-automation",
+      title: "Business Automation",
+      shortDescription:
+        "Remove repetitive manual work by connecting the tools, people and steps involved in everyday business processes.",
+      examples: [
+        "Lead capture, routing and follow-up",
+        "Customer onboarding and notifications",
+        "Order, invoice and document workflows",
+        "Data synchronization between business tools",
+        "Approval flows, scheduled tasks and reporting",
+      ],
+      outcome:
+        "Less repetitive administration, fewer handoff gaps and more consistent execution.",
+    },
+    {
+      id: "business-control-systems",
+      title: "Business Control Systems",
+      shortDescription:
+        "Bring important business operations into connected systems that make activity, status and performance easier to manage.",
+      examples: [
+        "Operational dashboards and management views",
+        "CRM, order and inventory workflows",
+        "Role-based access and internal tools",
+        "Reporting and cross-system visibility",
+        "Custom portals and end-to-end business applications",
+      ],
+      outcome:
+        "Better operational visibility and control. (Not a full ERP replacement unless in scope.)",
+    },
+  ],
+
+  problems: [
+    {
+      id: "scattered-enquiries",
+      text: "Enquiries are scattered across forms, email and messaging apps.",
+    },
+    {
+      id: "manual-copying",
+      text: "Staff copy information between spreadsheets and tools.",
+    },
+    {
+      id: "manual-chasing",
+      text: "Orders, customer updates or approvals require manual chasing.",
+    },
+    {
+      id: "dated-website",
+      text: "The website looks dated, loads slowly or fails to convert.",
+    },
+    {
+      id: "no-operational-visibility",
+      text: "Owners cannot see operational status without asking several people.",
+    },
+  ],
+
+  pricing: {
+    intro:
+      "Published global USD starting prices filter out very small or mismatched enquiries. Each project is quoted after discovery; final quotes follow a discovery call and written scope. India-based projects are scoped to a locally appropriate budget rather than a blanket discount.",
+    services: [
+      {
+        service: "Digital Experience",
+        startingPriceUsd: "From $1,500",
+        scopeSignal:
+          "Focused website upgrade, redesign or compact business website. Larger rebuilds, ecommerce and complex integrations are quoted separately.",
+      },
+      {
+        service: "Performance Improvement",
+        startingPriceUsd: "From $500",
+        scopeSignal:
+          "Audit plus a defined optimization sprint for one website. Complex WordPress stacks, hosting issues and ongoing monitoring cost more.",
+      },
+      {
+        service: "Business Automation",
+        startingPriceUsd: "From $1,500",
+        scopeSignal:
+          "One clearly scoped workflow with agreed triggers, integrations, exception handling and handover.",
+      },
+      {
+        service: "Business Control System",
+        startingPriceUsd: "From $4,000",
+        scopeSignal:
+          "A small custom operational system or dashboard with defined users, data sources and workflows. Larger platforms are custom-scoped.",
+      },
+      {
+        service: "Ongoing Care",
+        startingPriceUsd: "From $150/month",
+        scopeSignal:
+          "Defined maintenance, monitoring or improvement allocation. Hosting, software licences and third-party usage billed separately.",
+      },
+    ],
+    indiaNote:
+      "India/local pricing approach: offer locally scoped quotations (e.g. approximately ₹35,000+ for a focused website upgrade, ₹75,000+ for a compact rebuild, ₹40,000+ for a single workflow automation and ₹1.5 lakh+ for a small custom control system). These are test prices, not fixed commitments.",
+  },
+
+  performanceProof: {
+    headline:
+      "Performance improvements backed by real implementation experience.",
+    supportingCopy:
+      "We have optimized more than 200 WordPress websites, focusing on faster mobile experiences, cleaner front-end delivery and measurable performance improvements.",
+    heroStat: "200+",
+    heroStatLabel: "WordPress sites optimized",
+    supportingStat: "up to +100",
+    supportingStatLabel:
+      "PageSpeed points on selected projects, where verified (not a guaranteed or average outcome)",
   },
 } as const;
