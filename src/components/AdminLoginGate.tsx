@@ -1,13 +1,15 @@
+import type { User } from "@supabase/supabase-js";
 import { Loader2, Lock } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/lib/supabase/client";
 
-export const ALLOWED_ADMIN_EMAILS = new Set([
-  "rupam.krishna999@gmail.com",
-  "vikramjitborah@gmail.com",
-]);
+export const ADMIN_ROLE = "admin_user";
+
+export function isAdminUser(user?: User | null): boolean {
+  return user?.app_metadata?.role === ADMIN_ROLE;
+}
 
 export function resolveDevDisplayName(
   email?: string | null,
@@ -38,13 +40,6 @@ export default function AdminLoginGate({
     e.preventDefault();
     const normalizedEmail = email.trim().toLowerCase();
 
-    if (!ALLOWED_ADMIN_EMAILS.has(normalizedEmail)) {
-      setErrorMsg(
-        "Access is restricted to authorized LocalHost Studio developer accounts.",
-      );
-      return;
-    }
-
     setLoading(true);
     setErrorMsg("");
 
@@ -60,10 +55,11 @@ export default function AdminLoginGate({
       return;
     }
 
-    const signedInEmail = data.user?.email?.toLowerCase() || "";
-    if (!ALLOWED_ADMIN_EMAILS.has(signedInEmail)) {
+    if (!isAdminUser(data.user)) {
       await supabase.auth.signOut();
-      setErrorMsg("Unauthorized account.");
+      setErrorMsg(
+        "Access is restricted to authorized LocalHost Studio administrator accounts.",
+      );
     }
   };
 
@@ -85,7 +81,10 @@ export default function AdminLoginGate({
         </div>
 
         {errorMsg && (
-          <div className="mb-4 rounded-md border border-red-300 bg-red-50/70 p-3 text-xs text-red-700">
+          <div
+            role="alert"
+            className="mb-4 rounded-md border border-red-300 bg-red-50/80 p-3 text-xs text-red-800 dark:border-red-800 dark:bg-red-950/40 dark:text-red-200"
+          >
             {errorMsg}
           </div>
         )}
