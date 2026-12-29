@@ -81,7 +81,8 @@ sequenceDiagram
 
 ### Server-Authoritative Authority & Audit Logging
 
-- **No Client-Side Fallbacks**: [`src/lib/services/outbound.ts`](../../src/lib/services/outbound.ts) delegates pitch generation and email dispatch strictly to the Edge Functions (`generate-pitch` and `dispatch-pitch`). On failure, the service surfaces `{ success: false, error }` explicitly rather than writing draft pitches or `'sent'` statuses directly from the browser.
+- **No Client-Side Fallbacks**: [`src/lib/services/outbound.ts`](../../src/lib/services/outbound.ts) delegates pitch generation and email dispatch strictly to the Edge Functions (`generate-pitch` and `dispatch-pitch`). On failure, the service surfaces `{ success: false, error }` explicitly rather than writing draft pitches or `'sent'` statuses directly from the browser. Nested `outbound_pitches` are sorted newest-first (`created_at DESC`), drafts can be edited inline via `updatePitchDraftAction()` before approval/dispatch, dispatch is blocked when `contact_email` is missing (with an explicit confirmation step), rejected pitches can be regenerated, and lead outcomes (`responded`, `bounced`) can be updated via `updateLeadStatusAction()`.
+- **Audit Inspection UI**: [`src/lib/services/audit.ts`](../../src/lib/services/audit.ts) and [`AdminAuditTab.tsx`](../../src/components/admin/AdminAuditTab.tsx) expose paginated read-only views of `automation_audit_logs` filterable by `reference_table` and `status`, with expandable JSON `response_payload` inspection and a quick failures filter.
 - **Audit Targeting (`reference_table`)**: Every `automation_audit_logs` entry identifies the target table via `reference_table` (`public.audit_reference_table`):
   - `inbound-intake` (`intake_submission`): `reference_table = 'inbound_inquiries'`, `reference_id = inquiryId`
   - `send-dev-reply` (`dev_reply_dispatched`): `reference_table = 'inbound_inquiries'`, `reference_id = inquiry_id`

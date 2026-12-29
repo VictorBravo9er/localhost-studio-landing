@@ -6,6 +6,7 @@ This directory tracks the active database schema and all forward-compatible migr
 
 - `supabase/migrations/`: Incremental, timestamped SQL migration files tracking all DDL schema definitions.
   - [`20261228000001_baseline_schema.sql`](./20261228000001_baseline_schema.sql): Squashed baseline schema migration defining the 8 PostgreSQL enums, 6 core tables (`clients`, `inbound_inquiries`, `outbound_leads`, `outbound_pitches`, `portfolio_items`, `automation_audit_logs`), indexes, `public.is_admin()`, and RLS policies.
+  - [`20261229052000_grant_authenticated_table_privileges.sql`](./20261229052000_grant_authenticated_table_privileges.sql): Grants table-level `SELECT, INSERT, UPDATE, DELETE` on all 6 `public` tables to `authenticated` so RLS policies enforcing `public.is_admin()` can evaluate without `permission denied` errors.
 
 ---
 
@@ -47,6 +48,7 @@ Keep concise PostgreSQL `COMMENT ON` descriptions for enums, tables, functions, 
 
 ## Applied Migrations History
 
-| Version          | Migration File                                                               | Description                                                                                                                                                                       | Created    |
-| :--------------- | :--------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------- |
-| `20261228000001` | [`20261228000001_baseline_schema.sql`](./20261228000001_baseline_schema.sql) | Squashed baseline replacing the 10 historical migrations (`20261017000001`–`20261221153900`): `pgcrypto`, 8 enums, 6 tables, 6 indexes, `SECURITY INVOKER` `is_admin()`, and RLS. | 2026-12-28 |
+| Version          | Migration File                                                                                                         | Description                                                                                                                                                                       | Created    |
+| :--------------- | :--------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------- |
+| `20261228000001` | [`20261228000001_baseline_schema.sql`](./20261228000001_baseline_schema.sql)                                           | Squashed baseline replacing the 10 historical migrations (`20261017000001`–`20261221153900`): `pgcrypto`, 8 enums, 6 tables, 6 indexes, `SECURITY INVOKER` `is_admin()`, and RLS. | 2026-12-28 |
+| `20261229052000` | [`20261229052000_grant_authenticated_table_privileges.sql`](./20261229052000_grant_authenticated_table_privileges.sql) | Grants `SELECT, INSERT, UPDATE, DELETE` on all 6 `public` tables to `authenticated` (row-level access remains strictly gated by `public.is_admin()`).                             | 2026-12-29 |
