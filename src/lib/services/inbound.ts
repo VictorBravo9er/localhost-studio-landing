@@ -9,6 +9,13 @@ import {
 
 export type InquiryLifecycleStatus =
   Database["public"]["Enums"]["inquiry_status"];
+export type ProjectType = Database["public"]["Enums"]["project_type"];
+export type ClientRecord = Database["public"]["Tables"]["clients"]["Row"];
+export type InquiryRow =
+  Database["public"]["Tables"]["inbound_inquiries"]["Row"];
+export type InquiryRecord = InquiryRow & {
+  client: ClientRecord | null;
+};
 
 export async function submitInboundIntakeAction(formData: InboundIntakeInput) {
   try {
@@ -122,7 +129,11 @@ export async function updateInquiryStatusAction(params: {
   }
 }
 
-export async function getInboundInquiriesAction() {
+export async function getInboundInquiriesAction(): Promise<{
+  success: boolean;
+  data: InquiryRecord[];
+  error?: string;
+}> {
   try {
     const { data, error } = await supabase
       .from("inbound_inquiries")
@@ -134,7 +145,7 @@ export async function getInboundInquiriesAction() {
       return { success: false, error: error.message, data: [] };
     }
 
-    return { success: true, data: data || [] };
+    return { success: true, data: (data ?? []) as InquiryRecord[] };
   } catch (err: unknown) {
     return {
       success: false,

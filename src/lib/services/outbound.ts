@@ -6,6 +6,28 @@ import {
   OutboundLeadCsvSchema,
 } from "@/lib/validations/schemas";
 
+export type OutboundLeadStatus =
+  Database["public"]["Enums"]["outbound_lead_status"];
+export type OutboundPitchStatus =
+  Database["public"]["Enums"]["outbound_pitch_status"];
+export type PitchAngle = Database["public"]["Enums"]["pitch_angle"];
+export type OutboundPitchRecord =
+  Database["public"]["Tables"]["outbound_pitches"]["Row"];
+export type OutboundLeadRow =
+  Database["public"]["Tables"]["outbound_leads"]["Row"];
+export type OutboundLeadRecord = OutboundLeadRow & {
+  pitches: OutboundPitchRecord[];
+};
+
+export function sortPitchesByNewest(
+  pitches?: OutboundPitchRecord[] | null,
+): OutboundPitchRecord[] {
+  if (!pitches || pitches.length === 0) return [];
+  return [...pitches].sort(
+    (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at),
+  );
+}
+
 export async function parseAndIngestCsvAction(csvContent: string) {
   try {
     const parseResult = Papa.parse<Record<string, unknown>>(csvContent, {
@@ -189,7 +211,87 @@ export async function updatePitchStatusAction(params: {
   }
 }
 
-export async function getOutboundLeadsAction() {
+export async function updatePitchDraftAction(params: {
+  pitchId: string;
+  subject: string;
+  body: string;
+}): Promise<{ success: boolean; error?: string }> {
+  const subject = params.subject.trim();
+  const body = params.body.trim();
+
+  if (subject.length < 3) {
+    return {
+      success: false,
+      error: "Subject line must be at least 3 characters.",
+    };
+  }
+
+  if (body.length < 10) {
+    return {
+      success: false,
+      error: "Pitch body must be at least 10 characters.",
+    };
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from("outbound_pitches")
+      .update({ subject, body })
+      .eq("id", params.pitchId)
+      .in("status", ["draft", "approved"])
+      .select("id");
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+
+    if (!data || data.length === 0) {
+      return {
+        success: false,
+        error:
+          "Pitch cannot be edited (only draft or approved pitches are editable).",
+      };
+    }
+
+    return { success: true };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error:
+        err instanceof Error ? err.message : "Failed to update pitch draft",
+    };
+  }
+}
+
+export async function updateLeadStatusAction(params: {
+  leadId: string;
+  status: Extract<OutboundLeadStatus, "responded" | "bounced">;
+}): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { error } = await supabase
+      .from("outbound_leads")
+      .update({ status: params.status })
+      .eq("id", params.leadId);
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+
+    return { success: true };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error:
+        err instanceof Error ? err.message : "Failed to update lead status",
+    };
+  }
+}
+
+export async function getOutboundLeadsAction(): Promise<{
+  success: boolean;
+  data: OutboundLeadRecord[];
+  error?: string;
+}> {
   try {
     const { data: leads, error } = await supabase
       .from("outbound_leads")
@@ -201,7 +303,12 @@ export async function getOutboundLeadsAction() {
       return { success: false, error: error.message, data: [] };
     }
 
-    return { success: true, data: leads || [] };
+    const sortedLeads: OutboundLeadRecord[] = (leads ?? []).map((lead) => ({
+      ...lead,
+      pitches: sortPitchesByNewest(lead.pitches),
+    }));
+
+    return { success: true, data: sortedLeads };
   } catch (err: unknown) {
     console.error("Get outbound leads error:", err);
     return {

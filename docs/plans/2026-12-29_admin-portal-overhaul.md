@@ -1,6 +1,6 @@
 # PLAN-012: Admin Portal Overhaul — Backend Alignment, Pitch Editing & Audit Logs
 
-> **Status:** 🟡 DRAFT  
+> **Status:** 🟣 COMPLETED  
 > **Owner(s):** RickSnap, VictorBravo9er  
 > **Created:** 2026-12-29  
 > **Last Updated:** 2026-12-29  
@@ -48,26 +48,26 @@ Existing shared components (such as `ThemeToggle`) may be **imported**, not modi
 
 ### Phase 1: Auth Alignment, Shared Types & Service Hardening
 
-- [ ] Replace `ALLOWED_ADMIN_EMAILS` session gating in [`AdminLoginGate.tsx`](../../src/components/AdminLoginGate.tsx) and [`AdminPage.tsx`](../../src/pages/AdminPage.tsx) with JWT `app_metadata?.role === "admin_user"` checks (matching `public.is_admin()`).
-- [ ] Export canonical row/enum types from [`inbound.ts`](../../src/lib/services/inbound.ts), [`outbound.ts`](../../src/lib/services/outbound.ts), and [`portfolio.ts`](../../src/lib/services/portfolio.ts) backed by `Database["public"]` in [`database.types.ts`](../../src/lib/supabase/database.types.ts).
-- [ ] Fix nested pitch ordering in `getOutboundLeadsAction()` (sort `outbound_pitches` by `created_at DESC`).
-- [ ] Add `updatePitchDraftAction()` (edit `subject`/`body` before send) and `updateLeadStatusAction()` (`responded`, `bounced`) in [`outbound.ts`](../../src/lib/services/outbound.ts).
-- [ ] Add [`src/lib/services/audit.ts`](../../src/lib/services/audit.ts) to query `automation_audit_logs` with optional `reference_table` and `status` filters and pagination.
-- [ ] Surface explicit error banners when any list fetch fails (no silent empty states).
+- [x] Replace `ALLOWED_ADMIN_EMAILS` session gating in [`AdminLoginGate.tsx`](../../src/components/AdminLoginGate.tsx) and [`AdminPage.tsx`](../../src/pages/AdminPage.tsx) with JWT `app_metadata?.role === "admin_user"` checks (matching `public.is_admin()`).
+- [x] Export canonical row/enum types from [`inbound.ts`](../../src/lib/services/inbound.ts), [`outbound.ts`](../../src/lib/services/outbound.ts), and [`portfolio.ts`](../../src/lib/services/portfolio.ts) backed by `Database["public"]` in [`database.types.ts`](../../src/lib/supabase/database.types.ts).
+- [x] Fix nested pitch ordering in `getOutboundLeadsAction()` (sort `outbound_pitches` by `created_at DESC`).
+- [x] Add `updatePitchDraftAction()` (edit `subject`/`body` before send) and `updateLeadStatusAction()` (`responded`, `bounced`) in [`outbound.ts`](../../src/lib/services/outbound.ts).
+- [x] Add [`src/lib/services/audit.ts`](../../src/lib/services/audit.ts) to query `automation_audit_logs` with optional `reference_table` and `status` filters and pagination.
+- [x] Surface explicit error banners when any list fetch fails (no silent empty states).
 
 ### Phase 2: Modular Admin Components
 
 Decompose `AdminPage.tsx` into focused tab modules under `src/components/admin/`:
 
-- [ ] `AdminHeader.tsx` — signed-in dev badge, `ThemeToggle` reuse, refresh, and sign-out.
-- [ ] `AdminStatsBar.tsx` — compact KPI strip (open inquiries, awaiting reply, pending pitch drafts, failed audit events, published portfolio items).
-- [ ] `AdminInboundTab.tsx`:
+- [x] `AdminHeader.tsx` — signed-in dev badge, `ThemeToggle` reuse, refresh, and sign-out.
+- [x] `AdminStatsBar.tsx` — compact KPI strip (open inquiries, awaiting reply, pending pitch drafts, failed audit events, published portfolio items).
+- [x] `AdminInboundTab.tsx`:
   - Status filter pills (`all`, `request`, `replied`, `in_progress`, `completed`, `closed`) and text search.
   - Inline/expandable `dev_notes` editor with save feedback.
   - Read-only view of sent proposal (`reply_email_subject`, `reply_email_body`, `replied_at`, `approved_at`).
   - Add `Close` action for `'closed'` status.
   - Preserve existing reply composer and "Promote to Portfolio" modal (validate `http://`/`https://` `live_url` and warn if publishing as `live` without one).
-- [ ] `AdminOutboundTab.tsx`:
+- [x] `AdminOutboundTab.tsx`:
   - Add `.csv` file upload alongside textarea paste; surface `insertedCount` and `invalidCount` details.
   - Status filter (`all`, `imported`, `pitch_generated`, `sent`, `responded`, `bounced`) and search.
   - Display `latestPitch.error_message` clearly on failed dispatch.
@@ -76,19 +76,32 @@ Decompose `AdminPage.tsx` into focused tab modules under `src/components/admin/`
   - Allow regenerating a pitch when prior draft is `rejected`.
   - Lead outcome controls (`Mark Responded`, `Mark Bounced`).
   - Confirm step before dispatching an email via Resend.
-- [ ] `AdminPortfolioTab.tsx` (move or keep in place) — show linked `inquiry_id` badge when promoted from an inquiry, quick sort-order adjustment, validate `http://`/`https://` `live_url` (warn when `status === "live"` and `is_published === true` without a `live_url`), and dark-mode-safe status badges.
-- [ ] `AdminAuditTab.tsx` — filterable table of `automation_audit_logs` (`reference_table`, `status`, `step`, `created_at`) with expandable JSON `response_payload` viewer and quick failure filter.
+- [x] `AdminPortfolioTab.tsx` (move or keep in place) — show linked `inquiry_id` badge when promoted from an inquiry, quick sort-order adjustment, validate `http://`/`https://` `live_url` (warn when `status === "live"` and `is_published === true` without a `live_url`), and dark-mode-safe status badges.
+- [x] `AdminAuditTab.tsx` — filterable table of `automation_audit_logs` (`reference_table`, `status`, `step`, `created_at`) with expandable JSON `response_payload` viewer and quick failure filter.
+
+### Phase 2.5: Toast Notifications & Bell Dropdown (`localStorage`)
+
+Replace per-tab inline `notice` banners with typed toast alerts and a header notification center backed by `localStorage` (no DB migration in this phase):
+
+- [x] Add `src/components/admin/adminNotifications.ts` (store helpers, types, `localStorage` persistence):
+  - Typed notification entries (`id`, `message`, `severity`: `"info" | "success" | "warning" | "error"`, `source`, `createdAt`, `read`).
+  - Persist history in `localStorage` (namespaced key, capped at a bounded recent window such as 50 items) with clear/mark-all-read support.
+- [x] Add a floating toast stack (`AdminToastStack.tsx`) with severity styling (dark-mode safe), manual dismiss, and auto-dismiss timer.
+- [x] Add a bell icon button (`AdminNotificationBell.tsx`) in [`AdminHeader.tsx`](../../src/components/admin/AdminHeader.tsx) with an unread count badge and dropdown list of stored notifications (mark read on open/click, mark all read, clear all).
+- [x] Replace `scene1Notice`, `scene2Notice`, and `portfolioNotice` inline banners in [`AdminPage.tsx`](../../src/pages/AdminPage.tsx), [`AdminInboundTab.tsx`](../../src/components/admin/AdminInboundTab.tsx), [`AdminOutboundTab.tsx`](../../src/components/admin/AdminOutboundTab.tsx), and [`AdminPortfolioTab.tsx`](../../src/components/AdminPortfolioTab.tsx) with calls to `notify(message, severity, source)`.
+- [x] Keep persistent `role="alert"` inline error banners strictly for failed list fetches (so empty states never look healthy).
 
 ### Phase 3: Verification & Doc Sync
 
-- [ ] Add/update unit tests for new service helpers (e.g., pitch sorting, CSV invalid-row reporting, audit filter builders).
-- [ ] Run `pnpm run check`, `pnpm run lint`, `pnpm run test`, and `pnpm run build`.
-- [ ] Verify dark and light mode contrast across all admin tabs, modals, and status badges.
-- [ ] Sync [`docs/systems/architecture-overview.md`](../systems/architecture-overview.md) and [`docs/systems/autonomous-pipelines.md`](../systems/autonomous-pipelines.md) once implemented.
+- [x] Add/update unit tests for new service helpers (e.g., pitch sorting, CSV invalid-row reporting, audit filter builders, and notification storage cap/read-state helpers).
+- [x] Run `pnpm run check`, `pnpm run lint`, `pnpm run test`, and `pnpm run build`.
+- [x] Verify dark and light mode contrast across all admin tabs, modals, and status badges.
+- [x] Sync [`docs/systems/architecture-overview.md`](../systems/architecture-overview.md) and [`docs/systems/autonomous-pipelines.md`](../systems/autonomous-pipelines.md) once implemented.
 
 ---
 
 ## 4. Non-Goals / Out of Scope
 
-- No database schema migrations or Edge Function behavior changes are required for Phase 1–2 (all columns and enums already exist after PLAN-010).
+- No database schema migrations or Edge Function behavior changes are required for Phase 1–2.5 (all columns and enums already exist after PLAN-010; notification history uses `localStorage` for now).
+- Long-term DB persistence for notifications (dedicated table vs. deriving from `automation_audit_logs`) is deferred pending decision after Phase 2.5.
 - No changes to public landing page (`PLAN-011`) or public intake form.
