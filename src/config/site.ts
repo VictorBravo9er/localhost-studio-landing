@@ -237,9 +237,9 @@ export const SITE_CONFIG = {
   // Local Upper Assam context is retained as a market note where relevant.
 
   positioning: {
-    headline: "Your business deserves better systems.",
+    headline: "Your business deserves better systems",
     supportingCopy:
-      "We improve websites, automate everyday workflows and connect the systems behind growing businesses — so your team spends less time managing processes and more time moving the business forward.",
+      "We improve websites, automate everyday workflows and connect the systems behind growing businesses so your team spends less time managing processes and more time moving the business forward.",
     primaryCta: "Book a Call",
     secondaryCta: "Explore Our Work",
   },
