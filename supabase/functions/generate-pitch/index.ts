@@ -1,4 +1,8 @@
-import { corsHeaders, requireAdminDev } from "../_shared/adminAuth.ts";
+import {
+  corsHeaders,
+  jsonResponse,
+  requireAdminDev,
+} from "../_shared/adminAuth.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
@@ -16,12 +20,9 @@ Deno.serve(async (req: Request) => {
     const { lead_id } = payload;
 
     if (!lead_id) {
-      return new Response(
-        JSON.stringify({ success: false, error: "lead_id is required" }),
-        {
-          status: 400,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        },
+      return jsonResponse(
+        { success: false, error: "lead_id is required" },
+        400,
       );
     }
 
@@ -35,13 +36,7 @@ Deno.serve(async (req: Request) => {
       .single();
 
     if (fetchErr || !lead) {
-      return new Response(
-        JSON.stringify({ success: false, error: "Lead not found" }),
-        {
-          status: 404,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        },
-      );
+      return jsonResponse({ success: false, error: "Lead not found" }, 404);
     }
 
     const pitch_angle = lead.has_website
@@ -54,7 +49,7 @@ Deno.serve(async (req: Request) => {
     const geminiApiKey = Deno.env.get("GEMINI_API_KEY");
     if (geminiApiKey) {
       try {
-        const prompt = `You are an elite, highly persuasive yet warm, concise agency copywriter for LocalHost Studio (founders: RickSnap & VictorBravo9er, https://localhoststudio.app).
+        const prompt = `You are an elite, highly persuasive yet warm, concise agency copywriter for LocalHost Studio (founders: Rupam Krishna Bharali & Vikramjit Borah, https://localhoststudio.app).
 You craft personalized cold outreach emails to local business owners.
 
 Target Prospect Metadata:
@@ -110,10 +105,10 @@ ${
     if (!subject || !body) {
       if (!lead.has_website) {
         subject = `Elevating ${lead.company_name}'s web presence & local footfall`;
-        body = `Hi ${lead.owner_name || "there"},\n\nWe noticed that ${lead.company_name} in ${lead.location} doesn't currently have a dedicated, mobile-optimized website for customers to explore your offerings and get directions easily.\n\nAt LocalHost Studio, we build fast, custom websites for local ${lead.business_type} businesses designed specifically to rank on Google Maps and convert local visitors into loyal clients.\n\nWould you be open to a quick 10-minute chat or seeing a complimentary interactive mockup we put together for ${lead.company_name}?\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`;
+        body = `Hi ${lead.owner_name || "there"},\n\nWe noticed that ${lead.company_name} in ${lead.location} doesn't currently have a dedicated, mobile-optimized website for customers to explore your offerings and get directions easily.\n\nAt LocalHost Studio, we build fast, custom websites for local ${lead.business_type} businesses designed specifically to rank on Google Maps and convert local visitors into loyal clients.\n\nWould you be open to a quick 10-minute chat or seeing a complimentary interactive mockup we put together for ${lead.company_name}?\n\nBest regards,\nRupam Krishna Bharali & Vikramjit Borah\nrupam.krishna999@gmail.com | vikramjitborah@gmail.com\nLocalHost Studio (localhoststudio.app)`;
       } else {
         subject = `Performance & modern revamp proposal for ${lead.company_name}`;
-        body = `Hi ${lead.owner_name || "there"},\n\nWe reviewed ${lead.company_name}'s current website (${lead.current_website_url || "online presence"})${lead.notes_and_pain_points ? ` and noticed a few quick wins around ${lead.notes_and_pain_points}` : ""}.\n\nAt LocalHost Studio, we help local ${lead.business_type} businesses in ${lead.location} modernize their web presence with instant load times, seamless mobile booking, and hands-off ongoing maintenance so you never have to worry about downtime.\n\nWe'd love to share a free performance readout and modernization plan with you this week.\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`;
+        body = `Hi ${lead.owner_name || "there"},\n\nWe reviewed ${lead.company_name}'s current website (${lead.current_website_url || "online presence"})${lead.notes_and_pain_points ? ` and noticed a few quick wins around ${lead.notes_and_pain_points}` : ""}.\n\nAt LocalHost Studio, we help local ${lead.business_type} businesses in ${lead.location} modernize their web presence with instant load times, seamless mobile booking, and hands-off ongoing maintenance so you never have to worry about downtime.\n\nWe'd love to share a free performance readout and modernization plan with you this week.\n\nBest regards,\nRupam Krishna Bharali & Vikramjit Borah\nrupam.krishna999@gmail.com | vikramjitborah@gmail.com\nLocalHost Studio (localhoststudio.app)`;
       }
     }
 
@@ -141,24 +136,29 @@ ${
       .update({ status: "pitch_generated" })
       .eq("id", lead.id);
 
-    return new Response(
-      JSON.stringify({ success: true, pitch: insertedPitch }),
-      {
-        status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+    // 4. Log audit event
+    await supabase.from("automation_audit_logs").insert({
+      reference_table: "outbound_pitches",
+      reference_id: insertedPitch.id,
+      step: "pitch_generated",
+      status: "success",
+      response_payload: {
+        lead_id: lead.id,
+        llm_model: model,
+        pitch_angle,
+        generated_by: dev.devName,
       },
-    );
+    });
+
+    return jsonResponse({ success: true, pitch: insertedPitch });
   } catch (err: unknown) {
     console.error("Generate pitch error:", err);
-    return new Response(
-      JSON.stringify({
+    return jsonResponse(
+      {
         success: false,
         error: err instanceof Error ? err.message : "Failed to generate pitch",
-      }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
       },
+      500,
     );
   }
 });

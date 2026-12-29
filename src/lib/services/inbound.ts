@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase/client";
+import type { Database } from "@/lib/supabase/database.types";
 import {
   type DevReplyInput,
   DevReplySchema,
@@ -7,13 +8,7 @@ import {
 } from "@/lib/validations/schemas";
 
 export type InquiryLifecycleStatus =
-  | "request"
-  | "pending_review"
-  | "reviewed"
-  | "replied"
-  | "in_progress"
-  | "completed"
-  | "closed";
+  Database["public"]["Enums"]["inquiry_status"];
 
 export async function submitInboundIntakeAction(formData: InboundIntakeInput) {
   try {
@@ -93,10 +88,11 @@ export async function updateInquiryStatusAction(params: {
   devNotes?: string;
 }) {
   try {
-    const updates: Record<string, unknown> = {
-      status: params.status,
-      reviewed_by: params.devName,
-    };
+    const updates: Database["public"]["Tables"]["inbound_inquiries"]["Update"] =
+      {
+        status: params.status,
+        reviewed_by: params.devName,
+      };
 
     if (params.devNotes !== undefined) {
       updates.dev_notes = params.devNotes;

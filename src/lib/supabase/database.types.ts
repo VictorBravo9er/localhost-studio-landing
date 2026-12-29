@@ -12,60 +12,35 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "17.2";
   };
-  graphql_public: {
-    Tables: {
-      [_ in never]: never;
-    };
-    Views: {
-      [_ in never]: never;
-    };
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json;
-          operationName?: string;
-          query?: string;
-          variables?: Json;
-        };
-        Returns: Json;
-      };
-    };
-    Enums: {
-      [_ in never]: never;
-    };
-    CompositeTypes: {
-      [_ in never]: never;
-    };
-  };
   public: {
     Tables: {
       automation_audit_logs: {
         Row: {
           created_at: string;
           id: string;
-          pipeline_scene: string;
           reference_id: string | null;
+          reference_table: Database["public"]["Enums"]["audit_reference_table"];
           response_payload: Json | null;
-          status: string;
+          status: Database["public"]["Enums"]["audit_status"];
           step: string;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
-          pipeline_scene: string;
           reference_id?: string | null;
+          reference_table: Database["public"]["Enums"]["audit_reference_table"];
           response_payload?: Json | null;
-          status: string;
+          status: Database["public"]["Enums"]["audit_status"];
           step: string;
         };
         Update: {
           created_at?: string;
           id?: string;
-          pipeline_scene?: string;
           reference_id?: string | null;
+          reference_table?: Database["public"]["Enums"]["audit_reference_table"];
           response_payload?: Json | null;
-          status?: string;
+          status?: Database["public"]["Enums"]["audit_status"];
           step?: string;
         };
         Relationships: [];
@@ -111,14 +86,14 @@ export type Database = {
           created_at: string;
           dev_notes: string | null;
           id: string;
-          project_type: string;
+          project_type: Database["public"]["Enums"]["project_type"];
           replied_at: string | null;
           replied_by: string | null;
           reply_email_body: string | null;
           reply_email_subject: string | null;
           reviewed_by: string | null;
           scope_details: string;
-          status: string;
+          status: Database["public"]["Enums"]["inquiry_status"];
           target_timeline: string | null;
         };
         ComputedFields: never;
@@ -131,14 +106,14 @@ export type Database = {
           created_at?: string;
           dev_notes?: string | null;
           id?: string;
-          project_type: string;
+          project_type: Database["public"]["Enums"]["project_type"];
           replied_at?: string | null;
           replied_by?: string | null;
           reply_email_body?: string | null;
           reply_email_subject?: string | null;
           reviewed_by?: string | null;
           scope_details: string;
-          status?: string;
+          status?: Database["public"]["Enums"]["inquiry_status"];
           target_timeline?: string | null;
         };
         Update: {
@@ -150,14 +125,14 @@ export type Database = {
           created_at?: string;
           dev_notes?: string | null;
           id?: string;
-          project_type?: string;
+          project_type?: Database["public"]["Enums"]["project_type"];
           replied_at?: string | null;
           replied_by?: string | null;
           reply_email_body?: string | null;
           reply_email_subject?: string | null;
           reviewed_by?: string | null;
           scope_details?: string;
-          status?: string;
+          status?: Database["public"]["Enums"]["inquiry_status"];
           target_timeline?: string | null;
         };
         Relationships: [
@@ -183,7 +158,7 @@ export type Database = {
           location: string;
           notes_and_pain_points: string | null;
           owner_name: string | null;
-          status: string;
+          status: Database["public"]["Enums"]["outbound_lead_status"];
         };
         ComputedFields: never;
         Insert: {
@@ -198,7 +173,7 @@ export type Database = {
           location: string;
           notes_and_pain_points?: string | null;
           owner_name?: string | null;
-          status?: string;
+          status?: Database["public"]["Enums"]["outbound_lead_status"];
         };
         Update: {
           business_type?: string;
@@ -212,7 +187,7 @@ export type Database = {
           location?: string;
           notes_and_pain_points?: string | null;
           owner_name?: string | null;
-          status?: string;
+          status?: Database["public"]["Enums"]["outbound_lead_status"];
         };
         Relationships: [];
       };
@@ -227,9 +202,9 @@ export type Database = {
           id: string;
           lead_id: string;
           llm_model: string;
-          pitch_angle: string;
+          pitch_angle: Database["public"]["Enums"]["pitch_angle"];
           sent_at: string | null;
-          status: string;
+          status: Database["public"]["Enums"]["outbound_pitch_status"];
           subject: string;
         };
         ComputedFields: never;
@@ -243,9 +218,9 @@ export type Database = {
           id?: string;
           lead_id: string;
           llm_model: string;
-          pitch_angle: string;
+          pitch_angle: Database["public"]["Enums"]["pitch_angle"];
           sent_at?: string | null;
-          status?: string;
+          status?: Database["public"]["Enums"]["outbound_pitch_status"];
           subject: string;
         };
         Update: {
@@ -258,9 +233,9 @@ export type Database = {
           id?: string;
           lead_id?: string;
           llm_model?: string;
-          pitch_angle?: string;
+          pitch_angle?: Database["public"]["Enums"]["pitch_angle"];
           sent_at?: string | null;
-          status?: string;
+          status?: Database["public"]["Enums"]["outbound_pitch_status"];
           subject?: string;
         };
         Relationships: [
@@ -284,7 +259,7 @@ export type Database = {
           location: string;
           slug: string;
           sort_order: number;
-          status: string;
+          status: Database["public"]["Enums"]["portfolio_status"];
           summary: string;
           tags: string[];
           title: string;
@@ -301,7 +276,7 @@ export type Database = {
           location: string;
           slug: string;
           sort_order?: number;
-          status: string;
+          status: Database["public"]["Enums"]["portfolio_status"];
           summary: string;
           tags?: string[];
           title: string;
@@ -317,7 +292,7 @@ export type Database = {
           location?: string;
           slug?: string;
           sort_order?: number;
-          status?: string;
+          status?: Database["public"]["Enums"]["portfolio_status"];
           summary?: string;
           tags?: string[];
           title?: string;
@@ -341,7 +316,34 @@ export type Database = {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
     };
     Enums: {
-      [_ in never]: never;
+      audit_reference_table:
+        | "clients"
+        | "inbound_inquiries"
+        | "outbound_leads"
+        | "outbound_pitches"
+        | "portfolio_items";
+      audit_status: "success" | "failed";
+      inquiry_status:
+        | "request"
+        | "replied"
+        | "in_progress"
+        | "completed"
+        | "closed";
+      outbound_lead_status:
+        | "imported"
+        | "pitch_generated"
+        | "sent"
+        | "responded"
+        | "bounced";
+      outbound_pitch_status: "draft" | "approved" | "sent" | "rejected";
+      pitch_angle: "new_website_creation" | "modernization_and_upkeep";
+      portfolio_status: "live" | "founding-slot" | "archived";
+      project_type:
+        | "new_app"
+        | "upgrade_redesign"
+        | "landing_optimization"
+        | "site_rescue"
+        | "other";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -470,10 +472,40 @@ export type CompositeTypes<
     : never;
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
   public: {
-    Enums: {},
+    Enums: {
+      audit_reference_table: [
+        "clients",
+        "inbound_inquiries",
+        "outbound_leads",
+        "outbound_pitches",
+        "portfolio_items",
+      ],
+      audit_status: ["success", "failed"],
+      inquiry_status: [
+        "request",
+        "replied",
+        "in_progress",
+        "completed",
+        "closed",
+      ],
+      outbound_lead_status: [
+        "imported",
+        "pitch_generated",
+        "sent",
+        "responded",
+        "bounced",
+      ],
+      outbound_pitch_status: ["draft", "approved", "sent", "rejected"],
+      pitch_angle: ["new_website_creation", "modernization_and_upkeep"],
+      portfolio_status: ["live", "founding-slot", "archived"],
+      project_type: [
+        "new_app",
+        "upgrade_redesign",
+        "landing_optimization",
+        "site_rescue",
+        "other",
+      ],
+    },
   },
 } as const;

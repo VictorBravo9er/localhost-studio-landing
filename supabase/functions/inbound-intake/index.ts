@@ -1,28 +1,22 @@
-import { corsHeaders, createServiceClient } from "../_shared/adminAuth.ts";
-
-const STUDIO_DEV_EMAILS = [
-  "ricksnap@localhoststudio.app",
-  "victorbravo9er@localhoststudio.app",
-  "hello@localhoststudio.app",
-];
-const STUDIO_SENDER_EMAIL =
-  Deno.env.get("RV_SENDER_EMAIL") || "onboarding@resend.dev";
+import {
+  corsHeaders,
+  createServiceClient,
+  jsonResponse,
+} from "../_shared/adminAuth.ts";
+import {
+  escapeHtml,
+  renderStudioEmailHtml,
+  STUDIO_DEV_EMAILS,
+  sendResendEmail,
+} from "../_shared/email.ts";
 
 const ALLOWED_PROJECT_TYPES = new Set([
   "new_app",
   "upgrade_redesign",
   "landing_optimization",
   "site_rescue",
+  "other",
 ]);
-
-function escapeHtml(input: string): string {
-  return input
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
@@ -37,17 +31,11 @@ Deno.serve(async (req: Request) => {
       typeof payload.website_hp === "string" &&
       payload.website_hp.trim().length > 0
     ) {
-      return new Response(
-        JSON.stringify({
-          success: true,
-          message:
-            "Inquiry received. Our engineering team will review and reply within 24 hours.",
-        }),
-        {
-          status: 200,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        },
-      );
+      return jsonResponse({
+        success: true,
+        message:
+          "Inquiry received. Our engineering team will review and reply within 24 hours.",
+      });
     }
 
     const name = typeof payload.name === "string" ? payload.name.trim() : "";
@@ -89,15 +77,12 @@ Deno.serve(async (req: Request) => {
       company_name.length < 2 ||
       scope_details.length < 15
     ) {
-      return new Response(
-        JSON.stringify({
+      return jsonResponse(
+        {
           success: false,
           error: "Missing or invalid required inquiry fields",
-        }),
-        {
-          status: 400,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
         },
+        400,
       );
     }
 
@@ -168,84 +153,70 @@ Deno.serve(async (req: Request) => {
 
     // 3. Log audit event
     await supabase.from("automation_audit_logs").insert({
-      pipeline_scene: "scene_1_inbound",
+      reference_table: "inbound_inquiries",
       reference_id: inquiryId,
       step: "intake_submission",
       status: "success",
       response_payload: { client_email: email, company: company_name },
     });
 
-    // 4. Send Internal Email Alert via Resend
-    const resendApiKey = Deno.env.get("RESEND_API_KEY");
-    if (resendApiKey) {
-      try {
-        await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${resendApiKey}`,
-          },
-          body: JSON.stringify({
-            from: STUDIO_SENDER_EMAIL,
-            to: STUDIO_DEV_EMAILS,
-            subject: `New Project Inquiry: ${company_name} (${project_type})`,
-            html: `
-              <div style="font-family: sans-serif; background-color: #F2E7CB; padding: 32px; border-radius: 8px; color: #4F4B42;">
-                <div style="background-color: #ffffff; padding: 24px; border-radius: 6px; border: 1px solid #9C9583;">
-                  <h2 style="color: #4F4B42; margin-top: 0;">New Inbound Inquiry Received</h2>
-                  <p><strong>Company:</strong> ${escapeHtml(company_name)}</p>
-                  <p><strong>Contact:</strong> ${escapeHtml(name)} (&lt;<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>&gt;)</p>
-                  <p><strong>Phone:</strong> ${escapeHtml(phone || "Not provided")}</p>
-                  <p><strong>Website:</strong> ${escapeHtml(website || "None")}</p>
-                  <hr style="border: 0; border-top: 1px solid #C9C0A9; margin: 16px 0;" />
-                  <p><strong>Business Category:</strong> ${escapeHtml(business_type)}</p>
-                  <p><strong>Project Type:</strong> ${escapeHtml(project_type)}</p>
-                  <p><strong>Budget Range:</strong> ${escapeHtml(budget_range)}</p>
-                  <p><strong>Target Timeline:</strong> ${escapeHtml(target_timeline)}</p>
-                  <p><strong>Scope / Requirements:</strong></p>
-                  <blockquote style="background-color: #F2E7CB; padding: 12px; border-left: 4px solid #787265; margin: 0 0 16px 0;">
-                    ${escapeHtml(scope_details)}
-                  </blockquote>
-                </div>
-                <p style="font-size: 12px; color: #787265; margin-top: 16px; text-align: center;">
-                  LocalHost Studio Inbound Pipeline &bull; RickSnap &amp; VictorBravo9er
-                </p>
-              </div>
-            `,
-          }),
-        });
-      } catch (emailErr) {
-        console.warn("Resend internal alert warning:", emailErr);
-      }
-    } else {
-      console.log(
-        `[SIMULATED EMAIL] Internal alert sent to Devs for ${company_name} (${email})`,
-      );
+    // 4. Send Internal Email Alert via Resend (non-blocking for persisted lead)
+    try {
+      await sendResendEmail({
+        to: STUDIO_DEV_EMAILS,
+        subject: `New Project Inquiry: ${company_name} (${project_type})`,
+        html: renderStudioEmailHtml({
+          heading: "New Inbound Inquiry Received",
+          bodyHtml: `
+            <p><strong>Company:</strong> ${escapeHtml(company_name)}</p>
+            <p><strong>Contact:</strong> ${escapeHtml(name)} (&lt;<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>&gt;)</p>
+            <p><strong>Phone:</strong> ${escapeHtml(phone || "Not provided")}</p>
+            <p><strong>Website:</strong> ${escapeHtml(website || "None")}</p>
+            <hr style="border: 0; border-top: 1px solid #C9C0A9; margin: 16px 0;" />
+            <p><strong>Business Category:</strong> ${escapeHtml(business_type)}</p>
+            <p><strong>Project Type:</strong> ${escapeHtml(project_type)}</p>
+            <p><strong>Budget Range:</strong> ${escapeHtml(budget_range)}</p>
+            <p><strong>Target Timeline:</strong> ${escapeHtml(target_timeline)}</p>
+            <p><strong>Scope / Requirements:</strong></p>
+            <blockquote style="background-color: #F2E7CB; padding: 12px; border-left: 4px solid #787265; margin: 0 0 16px 0;">
+              ${escapeHtml(scope_details)}
+            </blockquote>
+          `,
+          footerNote:
+            "LocalHost Studio Inbound Pipeline &bull; Rupam Krishna Bharali &amp; Vikramjit Borah",
+        }),
+      });
+    } catch (emailErr: unknown) {
+      const errorMessage =
+        emailErr instanceof Error ? emailErr.message : String(emailErr);
+      console.warn("Resend internal alert warning:", errorMessage);
+      await supabase.from("automation_audit_logs").insert({
+        reference_table: "inbound_inquiries",
+        reference_id: inquiryId,
+        step: "intake_alert_email",
+        status: "failed",
+        response_payload: {
+          client_email: email,
+          company: company_name,
+          error: errorMessage,
+        },
+      });
     }
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        inquiryId,
-        message:
-          "Inquiry received. Our engineering team will review and reply within 24 hours.",
-      }),
-      {
-        status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      },
-    );
+    return jsonResponse({
+      success: true,
+      inquiryId,
+      message:
+        "Inquiry received. Our engineering team will review and reply within 24 hours.",
+    });
   } catch (err: unknown) {
     console.error("Inbound intake error:", err);
-    return new Response(
-      JSON.stringify({
+    return jsonResponse(
+      {
         success: false,
         error: err instanceof Error ? err.message : "Failed to process inquiry",
-      }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
       },
+      500,
     );
   }
 });

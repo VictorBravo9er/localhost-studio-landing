@@ -1,5 +1,6 @@
 import Papa from "papaparse";
 import { supabase } from "@/lib/supabase/client";
+import type { Database } from "@/lib/supabase/database.types";
 import {
   type OutboundLeadCsvRow,
   OutboundLeadCsvSchema,
@@ -63,7 +64,8 @@ export async function parseAndIngestCsvAction(csvContent: string) {
     }
 
     await supabase.from("automation_audit_logs").insert({
-      pipeline_scene: "scene_2_outbound",
+      reference_table: "outbound_leads",
+      reference_id: null,
       step: "csv_ingestion",
       status: "success",
       response_payload: {
@@ -97,55 +99,21 @@ export async function generatePitchForLeadAction(leadId: string) {
       },
     );
 
-    if (!fnError && fnData?.success) {
-      return fnData;
+    if (fnError) {
+      return {
+        success: false,
+        error: fnError.message || "Failed to reach pitch generation service",
+      };
     }
 
-    console.warn(
-      "generate-pitch function warning, falling back to local deterministic generation:",
-      fnError,
-    );
-
-    // Fallback: Fetch lead and generate deterministic pitch locally
-    const { data: lead } = await supabase
-      .from("outbound_leads")
-      .select("*")
-      .eq("id", leadId)
-      .single();
-
-    if (!lead) {
-      return { success: false, error: "Lead not found" };
+    if (!fnData?.success) {
+      return {
+        success: false,
+        error: fnData?.error || "Failed to generate pitch",
+      };
     }
 
-    const pitch_angle = lead.has_website
-      ? "modernization_and_upkeep"
-      : "new_website_creation";
-    const subject = !lead.has_website
-      ? `Elevating ${lead.company_name}'s web presence & local footfall`
-      : `Performance & modern revamp proposal for ${lead.company_name}`;
-    const body = !lead.has_website
-      ? `Hi ${lead.owner_name || "there"},\n\nWe noticed that ${lead.company_name} in ${lead.location} doesn't currently have a dedicated, mobile-optimized website for customers to explore your offerings and get directions easily.\n\nAt LocalHost Studio, we build blazing-fast, custom websites for local ${lead.business_type} businesses designed specifically to rank on Google Maps and convert local visitors into loyal clients.\n\nWould you be open to a quick 10-minute chat or seeing a complimentary interactive mockup we put together for ${lead.company_name}?\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`
-      : `Hi ${lead.owner_name || "there"},\n\nWe reviewed ${lead.company_name}'s current website (${lead.current_website_url || "online presence"})${lead.notes_and_pain_points ? ` and noticed a few quick wins around ${lead.notes_and_pain_points}` : ""}.\n\nAt LocalHost Studio, we help local ${lead.business_type} businesses in ${lead.location} modernize their web presence with instant load times, seamless mobile booking, and hands-off ongoing maintenance so you never have to worry about plugin crashes or downtime.\n\nWe'd love to share a free performance readout and modernization plan with you this week.\n\nBest regards,\nRickSnap & VictorBravo9er\nLocalHost Studio (localhoststudio.app)`;
-
-    const { data: insertedPitch } = await supabase
-      .from("outbound_pitches")
-      .insert({
-        lead_id: lead.id,
-        llm_model: "deterministic-client-engine",
-        pitch_angle,
-        subject,
-        body,
-        status: "draft",
-      })
-      .select()
-      .single();
-
-    await supabase
-      .from("outbound_leads")
-      .update({ status: "pitch_generated" })
-      .eq("id", lead.id);
-
-    return { success: true, pitch: insertedPitch };
+    return fnData;
   } catch (err: unknown) {
     console.error("Generate pitch action error:", err);
     return {
@@ -164,40 +132,21 @@ export async function dispatchOutboundPitchAction(pitchId: string) {
       },
     );
 
-    if (!fnError && fnData?.success) {
-      return fnData;
+    if (fnError) {
+      return {
+        success: false,
+        error: fnError.message || "Failed to reach pitch dispatch service",
+      };
     }
 
-    console.warn(
-      "dispatch-pitch function warning, falling back to direct update:",
-      fnError,
-    );
-
-    // Fallback: update status directly in Supabase
-    const { data: pitch } = await supabase
-      .from("outbound_pitches")
-      .select("*")
-      .eq("id", pitchId)
-      .single();
-
-    if (!pitch) {
-      return { success: false, error: "Pitch not found" };
+    if (!fnData?.success) {
+      return {
+        success: false,
+        error: fnData?.error || "Failed to dispatch email",
+      };
     }
 
-    await supabase
-      .from("outbound_pitches")
-      .update({
-        status: "sent",
-        sent_at: new Date().toISOString(),
-      })
-      .eq("id", pitch.id);
-
-    await supabase
-      .from("outbound_leads")
-      .update({ status: "sent" })
-      .eq("id", pitch.lead_id);
-
-    return { success: true, message: "Pitch marked as sent in database." };
+    return fnData;
   } catch (err: unknown) {
     console.error("Dispatch outbound pitch action error:", err);
     return {
@@ -213,9 +162,10 @@ export async function updatePitchStatusAction(params: {
   devName: string;
 }) {
   try {
-    const updates: Record<string, unknown> = {
-      status: params.status,
-    };
+    const updates: Database["public"]["Tables"]["outbound_pitches"]["Update"] =
+      {
+        status: params.status,
+      };
     if (params.status === "approved") {
       updates.approved_by = params.devName;
       updates.approved_at = new Date().toISOString();

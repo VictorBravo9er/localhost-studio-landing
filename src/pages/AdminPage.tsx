@@ -260,7 +260,7 @@ export default function AdminPage() {
       `LocalHost Studio Technical Proposal: ${company} Web Project`,
     );
     setReplyBody(
-      `Hi ${clientName},\n\nThank you for reaching out to LocalHost Studio. RickSnap and VictorBravo9er have reviewed your requirements for ${company}.\n\nBased on your project scope, we recommend a fast, mobile-first Vite & React architecture with clean WhatsApp/UPI workflows and streamlined client capture.\n\nWe would be glad to share a proposal roadmap with you. Are you available for a brief 15-minute call this week?\n\nBest regards,\n${devName} (LocalHost Studio)\nhttps://localhoststudio.app`,
+      `Hi ${clientName},\n\nThank you for reaching out to LocalHost Studio. Rupam Krishna Bharali and Vikramjit Borah have reviewed your requirements for ${company}.\n\nBased on your project scope, we recommend a fast, mobile-first Vite & React architecture with clean WhatsApp/UPI workflows and streamlined client capture.\n\nWe would be glad to share a proposal roadmap with you. Are you available for a brief 15-minute call this week?\n\nBest regards,\n${devName} (LocalHost Studio)\n${session?.user?.email || "hello@localhoststudio.app"}\nhttps://localhoststudio.app`,
     );
   };
 
@@ -963,8 +963,8 @@ export default function AdminPage() {
                 Outbound Leads &amp; AI Pitch Approvals ({leads.length})
               </h3>
               <p className="mb-6 text-xs text-(--text-secondary)">
-                Shared queue across RickSnap &amp; VictorBravo9er. Approve
-                drafts before dispatching.
+                Shared queue across Rupam Krishna Bharali &amp; Vikramjit Borah.
+                Approve drafts before dispatching.
               </p>
 
               {loadingLeads ? (

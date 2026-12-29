@@ -10,35 +10,38 @@ Agency platform and autonomous client intake engine for **LocalHost Studio**.
 
 ## Getting Started
 
-### Local Development (Direct)
+### Local Development
 
 ```bash
 pnpm install
-make dev
-# or: pnpm run dev
+pnpm run dev:local   # Starts local Supabase stack + Vite dev server (port 3001)
+# or separately:
+pnpm run db:start    # Starts local Supabase containers
+pnpm run dev         # Starts Vite dev server at http://localhost:3001
 ```
 
-Runs the Vite dev server at `http://localhost:5173`.
-
-### Local Docker Stack (Vite + Supabase Lifecycle)
+For local Edge Function runtime testing (required for `generate-pitch` and `dispatch-pitch`):
 
 ```bash
-make docker-dev
+pnpm exec supabase functions serve
 ```
-
-Spins up the rootless Docker dev stack with local Supabase and Vite HMR.
 
 ---
 
 ## Available Commands
 
 ```bash
-make check        # Run linter
-make build        # TypeScript typecheck & production build
-make test         # Run test suites
-make dev          # Start local Vite dev server
-make docker-dev   # Start containerized dev stack
-make docker-prod  # Build and serve production container
+pnpm run check                  # Biome check
+pnpm run lint                   # ESLint
+pnpm run build                  # TypeScript typecheck & production build
+pnpm run test                   # Vitest unit tests
+pnpm run functions:check        # Deno type-check Edge Functions & _shared helpers
+pnpm run db:reset               # Reset local DB (baseline migration + seed.sql)
+pnpm run db:types               # Regenerate database.types.ts from local DB
+pnpm run db:status              # Check remote migration status
+pnpm run db:push                # Push migrations to remote DB
+pnpm run functions:deploy:remote # Deploy Edge Functions to remote project
+pnpm run docker:prod            # Optional local Nginx SPA preview container
 ```
 
 ---

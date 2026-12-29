@@ -1,4 +1,7 @@
 import { supabase } from "@/lib/supabase/client";
+import type { Database } from "@/lib/supabase/database.types";
+
+export type PortfolioStatus = Database["public"]["Enums"]["portfolio_status"];
 
 export interface PortfolioItemRecord {
   id: string;
@@ -7,7 +10,7 @@ export interface PortfolioItemRecord {
   title: string;
   category: string;
   location: string;
-  status: "live" | "founding-slot" | "archived";
+  status: PortfolioStatus;
   summary: string;
   tags: string[];
   live_url: string | null;
@@ -23,7 +26,7 @@ export interface PortfolioItemInput {
   title: string;
   category: string;
   location: string;
-  status: "live" | "founding-slot" | "archived";
+  status: PortfolioStatus;
   summary: string;
   tags: string[];
   live_url?: string | null;

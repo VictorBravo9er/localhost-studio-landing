@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   DevReplySchema,
   InboundIntakeSchema,
+  InquiryStatusSchema,
   OutboundLeadCsvSchema,
 } from "./schemas";
 
@@ -18,6 +19,19 @@ describe("InboundIntakeSchema", () => {
     };
 
     const parsed = InboundIntakeSchema.safeParse(validData);
+    expect(parsed.success).toBe(true);
+  });
+
+  it("accepts project_type 'other'", () => {
+    const parsed = InboundIntakeSchema.safeParse({
+      name: "Ankur Saikia",
+      email: "ankur@example.in",
+      company_name: "Brahmaputra Crafts",
+      business_type: "Other Commercial",
+      project_type: "other",
+      budget_range: "₹21k–₹30k (Business)",
+      scope_details: "Need a custom inquiry portal for wholesale buyers.",
+    });
     expect(parsed.success).toBe(true);
   });
 
@@ -78,5 +92,14 @@ describe("DevReplySchema", () => {
 
     const result = DevReplySchema.safeParse(validReply);
     expect(result.success).toBe(true);
+  });
+});
+
+describe("InquiryStatusSchema", () => {
+  it("accepts only active lifecycle statuses", () => {
+    expect(InquiryStatusSchema.safeParse("request").success).toBe(true);
+    expect(InquiryStatusSchema.safeParse("closed").success).toBe(true);
+    expect(InquiryStatusSchema.safeParse("pending_review").success).toBe(false);
+    expect(InquiryStatusSchema.safeParse("reviewed").success).toBe(false);
   });
 });

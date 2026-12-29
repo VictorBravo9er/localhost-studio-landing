@@ -14,7 +14,20 @@
     "check:fix-unsafe": "biome check --write --unsafe .",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "prepare": "node scripts/setup-git-hooks.mjs"
+    "prepare": "node scripts/setup-git-hooks.mjs",
+    "dev:local": "supabase start && vite --port 3001",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:reset:remote": "supabase db reset --remote",
+    "db:types": "supabase gen types typescript --local --schema public > src/lib/supabase/database.types.ts && biome format --write src/lib/supabase/database.types.ts",
+    "db:status": "supabase migration list --remote",
+    "db:push": "supabase db push --remote",
+    "db:types:remote": "supabase gen types typescript --remote --schema public > src/lib/supabase/database.types.ts && biome format --write src/lib/supabase/database.types.ts",
+    "functions:check": "deno check --config supabase/functions/deno.jsonc supabase/functions/*/index.ts supabase/functions/_shared/*.ts",
+    "functions:deploy": "supabase functions deploy --local",
+    "functions:deploy:remote": "supabase functions deploy --remote",
+    "docker:prod": "docker compose up --build -d"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

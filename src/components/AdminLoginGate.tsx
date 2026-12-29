@@ -5,8 +5,8 @@ import { Link } from "react-router-dom";
 import { supabase } from "@/lib/supabase/client";
 
 export const ALLOWED_ADMIN_EMAILS = new Set([
-  "ricksnap@localhoststudio.app",
-  "victorbravo9er@localhoststudio.app",
+  "rupam.krishna999@gmail.com",
+  "vikramjitborah@gmail.com",
 ]);
 
 export function resolveDevDisplayName(
@@ -14,8 +14,8 @@ export function resolveDevDisplayName(
   metadataName?: unknown,
 ): string {
   const lower = (email || "").toLowerCase();
-  if (lower === "ricksnap@localhoststudio.app") return "RickSnap";
-  if (lower === "victorbravo9er@localhoststudio.app") return "VictorBravo9er";
+  if (lower === "rupam.krishna999@gmail.com") return "Rupam Krishna Bharali";
+  if (lower === "vikramjitborah@gmail.com") return "Vikramjit Borah";
   if (typeof metadataName === "string" && metadataName.trim()) {
     return metadataName.trim();
   }
@@ -103,7 +103,7 @@ export default function AdminLoginGate({
               type="email"
               required
               autoComplete="email"
-              placeholder="ricksnap@localhoststudio.app"
+              placeholder="rupam.krishna999@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded-md border border-(--border-line) bg-(--bg-canvas) px-3.5 py-2.5 text-sm text-(--text-primary) outline-none focus:ring-1 focus:ring-(--text-primary)"

@@ -26,9 +26,9 @@ Operating procedures and mandatory rules for AI agents in **LocalHost Studio**.
 
 ## 3. Database & Migration Rules (Mandatory)
 
-1. **Single Source of Truth**: [`supabase/migrations/`](./supabase/migrations/) is the sole source of truth for database state (starting with [`20261017000001_initial_schema.sql`](./supabase/migrations/20261017000001_initial_schema.sql)). Never create or maintain loose `schema.sql` files outside migrations.
-2. **Incremental Migrations**: Generate all schema changes via `npx supabase migration new <name>`. After adding migrations, update [`supabase/migrations/README.md`](./supabase/migrations/README.md) and [`docs/systems/database-schema.md`](./docs/systems/database-schema.md).
-3. **Database Descriptions (`COMMENT ON`)**: Every migration that adds or modifies a type, function, table, column, index, constraint, or RLS policy must include or update the matching PostgreSQL `COMMENT ON` statement in the same migration so database metadata stays accurate in Supabase Studio, `psql`, and PostgREST OpenAPI specs.
+1. **Single Source of Truth**: [`supabase/migrations/`](./supabase/migrations/) is the sole source of truth for database state (starting with the squashed baseline migration [`20261228000001_baseline_schema.sql`](./supabase/migrations/20261228000001_baseline_schema.sql)). Never create or maintain loose `schema.sql` files or `supabase/schemas/` dumps outside migrations.
+2. **Incremental Migrations**: Generate all schema changes via `pnpm exec supabase migration new <name>`. After adding migrations, update [`supabase/migrations/README.md`](./supabase/migrations/README.md) and [`docs/systems/database-schema.md`](./docs/systems/database-schema.md).
+3. **Database Descriptions (`COMMENT ON`)**: Add or update concise PostgreSQL `COMMENT ON` statements for new or modified `ENUM` types, tables, and non-obvious columns or functions in the same migration (repetitive policy, index, and constraint comments are optional per [ADR-0005](./docs/adr/0005-simplify-supabase-stack.md)).
 4. **No Mock Fallbacks**: Database queries and mutations must connect directly to Supabase and handle errors explicitly. Never inject fake/mock records or fall back to synthetic IDs.
 
 ---
