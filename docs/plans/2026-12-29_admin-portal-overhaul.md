@@ -103,5 +103,5 @@ Replace per-tab inline `notice` banners with typed toast alerts and a header not
 ## 4. Non-Goals / Out of Scope
 
 - No database schema migrations or Edge Function behavior changes are required for Phase 1–2.5 (all columns and enums already exist after PLAN-010; notification history uses `localStorage` for now).
-- Long-term DB persistence for notifications (dedicated table vs. deriving from `automation_audit_logs`) is deferred pending decision after Phase 2.5.
+- Long-term DB persistence for notifications (dedicated table vs. deriving from `automation_audit_logs`) is **dropped**; notifications remain `localStorage`-only.
 - No changes to public landing page (`PLAN-011`) or public intake form.
