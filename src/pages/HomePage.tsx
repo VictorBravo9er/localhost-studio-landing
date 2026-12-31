@@ -6,26 +6,17 @@ import {
   Loader2,
   MessageCircle,
   Target,
-  Terminal,
   Zap,
 } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import InboundIntakeForm from "@/components/InboundIntakeForm";
-import ThemeToggle from "@/components/ThemeToggle";
+import Header from "@/components/theme/header";
 import { SITE_CONFIG } from "@/config/site";
 import {
   getPublishedPortfolioItems,
   type PortfolioItemRecord,
 } from "@/lib/services/portfolio";
-
-const NAV = [
-  ["#services", "Services"],
-  ["#pricing", "Pricing"],
-  ["#portfolio", "Portfolio"],
-  ["#team", "Founders"],
-  ["#intake", "Project Intake"],
-] as const;
 
 const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent-gold)";
@@ -110,7 +101,7 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  const { brand, positioning, performanceProof: proof, pricing } = SITE_CONFIG;
+  const { brand, positioning, pricing } = SITE_CONFIG;
   const serviceArea = SITE_CONFIG.location.serviceAreaText;
   const whatsapp = {
     href: brand.whatsappUrl,
@@ -120,77 +111,26 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-(--bg-canvas) text-(--text-primary)">
-      <header className="sticky top-0 z-50 border-b border-(--border-subtle) bg-(--bg-canvas)/85 backdrop-blur-md">
-        <div
-          className={`${WRAP} flex min-h-16 items-center justify-between gap-4`}
-        >
-          <button
-            type="button"
-            onClick={() => scrollToSection("#")}
-            className={`flex cursor-pointer items-center gap-2.5 ${FOCUS}`}
-          >
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-(--border-line) bg-(--bg-card) px-2 py-1 font-mono text-xs font-semibold">
-              <Terminal className="size-3.5 text-[#B8860B]" />
-              {brand.promptPrefix}
-              <span
-                className="h-3.5 w-1.5 bg-[#B8860B] motion-safe:animate-pulse"
-                aria-hidden="true"
-              />
-            </span>
-            <span className="font-serif text-lg hidden sm:block font-bold">
-              {brand.name}
-            </span>
-          </button>
-
-          <nav aria-label="Main" className="hidden gap-7 text-sm md:flex">
-            {NAV.slice(0, 4).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => scrollToSection(id)}
-                className={`cursor-pointer text-(--text-secondary) hover:text-(--text-primary) ${FOCUS}`}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => scrollToSection("#intake")}
-              className={`${PRIMARY} hidden! sm:block! min-h-10! px-5! md:inline-flex`}
-            >
-              Project Intake
-            </button>
-          </div>
-        </div>
-        <nav
-          aria-label="Mobile"
-          className="flex gap-5 overflow-x-auto px-5 pb-3 text-sm whitespace-nowrap text-(--text-secondary) md:hidden"
-        >
-          {NAV.map(([id, label]) => (
-            <button key={id} type="button" onClick={() => scrollToSection(id)}>
-              {label}
-            </button>
-          ))}
-        </nav>
-      </header>
+      <Header
+        FOCUS={FOCUS}
+        WRAP={WRAP}
+        scrollToSection={scrollToSection}
+        PRIMARY={PRIMARY}
+      />
 
       <main>
         {/* Hero: dark spotlight stage, centred promise, glass proof panel */}
-        <section className="relative isolate overflow-hidden bg-[#0b0d12] text-white">
+        <section className="relative isolate m-4 overflow-hidden rounded-4xl bg-(--bg-hero) text-white">
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#ffffff12_1px,transparent_1px),linear-gradient(to_bottom,#ffffff12_1px,transparent_1px)] bg-size-[56px_56px] mask-[radial-gradient(ellipse_at_top,black_20%,transparent_72%)]"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#ffffff12_1px,transparent_1px),linear-gradient(to_bottom,#ffffff12_1px,transparent_1px)] mask-[radial-gradient(ellipse_at_top,black_20%,transparent_72%)] bg-size-[56px_56px]"
           />
           <div
             aria-hidden="true"
             className="absolute -top-72 left-1/2 -z-10 size-176 -translate-x-1/2 rounded-full bg-[#B8860B]/35 blur-[130px]"
           />
 
-          <div className={`${WRAP} pt-16 pb-16 text-center md:pt-24 md:pb-24`}>
+          <div className={`${WRAP} py-16 text-center md:py-24`}>
             <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/80 backdrop-blur">
               Business Systems &amp; Digital Experience
             </p>
@@ -274,7 +214,7 @@ export default function HomePage() {
             <p className="mb-3 text-sm font-semibold text-[#B8860B]">
               The friction we remove
             </p>
-            <h2 className="max-w-2xl font-serif text-(--text-primary) text-3xl font-bold text-balance md:text-5xl">
+            <h2 className="max-w-2xl font-serif text-3xl font-bold text-balance text-(--text-primary) md:text-5xl">
               Stop wrestling with broken processes
             </h2>
             <ul className="mt-12 grid gap-8 md:grid-cols-3">

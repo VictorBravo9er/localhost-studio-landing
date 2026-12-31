@@ -48,18 +48,21 @@
         ]
       }
     </script>
-    <script>
+    <!-- <script>
       (() => {
+
+        let savedTheme = null;
         try {
-          const savedTheme = localStorage.getItem("theme");
-          if (savedTheme === "dark" || savedTheme === "light") {
-            document.documentElement.dataset.theme = savedTheme;
-          }
+          savedTheme = localStorage.getItem("theme");
         } catch {
-          delete document.documentElement.dataset.theme;
-        }
+          // watch what happens :P
+        } 
+        const resolved = savedTheme ? savedTheme : window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        document.documentElement.dataset.theme = resolved;
       })();
-    </script>
+    </script> -->
   </head>
   <body class="flex min-h-full flex-col antialiased">
     <div id="root"></div>

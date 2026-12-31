@@ -1,5 +1,5 @@
 import { Moon, Sun } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Theme = "auto" | "dark" | "light";
 
@@ -9,34 +9,17 @@ const THEME_OPTIONS: { label: string; value: Theme }[] = [
   { label: "Light", value: "light" },
 ];
 
-function getCurrentTheme(): Theme {
-  try {
-    const savedTheme = window.localStorage.getItem("theme");
-    return savedTheme === "dark" || savedTheme === "light"
-      ? savedTheme
-      : "auto";
-  } catch {
-    return "auto";
-  }
-}
-
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(getCurrentTheme);
+  const [theme, setTheme] = useState<Theme>(
+    (window.localStorage.getItem("theme") as Theme) || "auto",
+  );
 
-  const selectTheme = (nextTheme: Theme) => {
-    if (nextTheme === "auto") {
-      delete document.documentElement.dataset.theme;
-    } else {
-      document.documentElement.dataset.theme = nextTheme;
-    }
+  useEffect(() => {
+    if (theme === "auto") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
 
-    try {
-      window.localStorage.setItem("theme", nextTheme);
-    } catch {
-      // The theme still works for this visit when browser storage is blocked.
-    }
-    setTheme(nextTheme);
-  };
+    window.localStorage.setItem("theme", theme);
+  }, [theme]);
 
   return (
     <fieldset className="inline-flex items-center rounded-full border border-(--border-line) bg-(--bg-card) p-0.5 text-(--text-secondary)">
@@ -47,7 +30,7 @@ export default function ThemeToggle() {
           <button
             key={option.value}
             type="button"
-            onClick={() => selectTheme(option.value)}
+            onClick={() => setTheme(option.value)}
             className={`inline-flex h-8 cursor-pointer items-center justify-center rounded-full text-[10px] font-semibold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--accent-gold) ${
               option.value === "auto" ? "px-2.5" : "size-8"
             } ${

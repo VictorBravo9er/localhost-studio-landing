@@ -28,50 +28,29 @@ html {
 }
 
 :root {
-  /* Warm Parchment Light Mode */
-  --bg-canvas: #f2e7cb;
-  --bg-surface: #e8dcc0;
-  --bg-card: #faf6ed;
-  --border-line: #9c9583;
-  --border-subtle: #c9c0a9;
-  --text-primary: #4f4b42;
-  --text-secondary: #787265;
+  color-scheme: light dark;
+  /* auto: follow the OS */
+
+  --bg-canvas: light-dark(#f2e7cb, #1a1917);
+  --bg-surface: light-dark(#e8dcc0, #22201d);
+  --bg-card: light-dark(#faf6ed, #282622);
+  --bg-hero: light-dark(#0b0d12f4, #bdcfff31);
+  --bg-header: light-dark(#bdcfff, #0b0d12f4);
+  --border-line: light-dark(#9c9583, #4f4b42);
+  --border-subtle: light-dark(#c9c0a9, #383530);
+  --text-primary: light-dark(#4f4b42, #f2e7cb);
+  --text-secondary: light-dark(#787265, #c9c0a9);
   --text-muted: #9c9583;
-  --accent-gold: #b8860b;
-  --accent-hover: #3e3b34;
+  --accent-gold: light-dark(#b8860b, #d4af37);
+  --accent-hover: light-dark(#3e3b34, #f2e7cb);
+}
+
+:root[data-theme="light"] {
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  /* Obsidian Taupe Dark Mode */
-  --bg-canvas: #1a1917;
-  --bg-surface: #22201d;
-  --bg-card: #282622;
-  --border-line: #4f4b42;
-  --border-subtle: #383530;
-  --text-primary: #f2e7cb;
-  --text-secondary: #c9c0a9;
-  --text-muted: #9c9583;
-  --accent-gold: #d4af37;
-  --accent-hover: #f2e7cb;
   color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    /* Obsidian Taupe Dark Mode */
-    --bg-canvas: #1a1917;
-    --bg-surface: #22201d;
-    --bg-card: #282622;
-    --border-line: #4f4b42;
-    --border-subtle: #383530;
-    --text-primary: #f2e7cb;
-    --text-secondary: #c9c0a9;
-    --text-muted: #9c9583;
-    --accent-gold: #d4af37;
-    --accent-hover: #f2e7cb;
-    color-scheme: dark;
-  }
 }
 
 body {
